@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Học điện tử cơ bản</title>
+<style>
+:root{
+  --bg:#eef2f6; --panel:#ffffff; --panel2:#f4f7fa; --ink:#14202e; --muted:#5b6b7c;
+  --line:#d7e0ea; --navy:#0d2b45; --blue:#1463a5; --cyan:#0e8fa8; --amber:#e8a00c;
+  --amber-soft:#fdf3dc; --green:#178a4c; --green-soft:#e2f4e9; --red:#c0392b; --red-soft:#fdecea;
+  --chip:#e6eef6; --shadow:0 2px 14px rgba(13,43,69,.10); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --panel:#12202f; --panel2:#0f1b29; --ink:#e8f0f8; --muted:#9db2c6;
+    --line:#24384d; --navy:#0d2b45; --blue:#4da3e0; --cyan:#2fc3dd; --amber:#f2b52a;
+    --amber-soft:#2c2410; --green:#3ecf7f; --green-soft:#12301f; --red:#ff7a6b; --red-soft:#381a16;
+    --chip:#1a2f44; --shadow:0 2px 14px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Be Vietnam Pro","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17.5px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role=button],select,summary{min-height:44px}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+
+/* ---------- header ---------- */
+header.hero{background:
+  radial-gradient(circle at 88% 18%, rgba(47,195,221,.35) 0 3px, transparent 4px),
+  radial-gradient(circle at 78% 62%, rgba(242,181,42,.5) 0 3px, transparent 4px),
+  radial-gradient(circle at 94% 74%, rgba(47,195,221,.3) 0 2px, transparent 3px),
+  linear-gradient(135deg,#0a243c 0%,#0d3a5c 62%,#0e5a74 100%);
+  color:#fff;padding:30px 0 22px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;inset:auto -40px -70px auto;width:280px;height:280px;
+  border:2px solid rgba(255,255,255,.14);border-radius:50%;
+  box-shadow:0 0 0 34px rgba(255,255,255,.05),0 0 0 72px rgba(255,255,255,.04)}
+.hero .wrap{padding-bottom:0;position:relative;z-index:1}
+.hero .khoa{display:inline-block;background:rgba(242,181,42,.18);border:1px solid rgba(242,181,42,.55);
+  color:#ffd873;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
+.hero h1{margin:12px 0 6px;font-size:clamp(30px,7vw,44px);line-height:1.18;font-weight:800}
+.hero p{margin:0;color:#cfe2f2;max-width:620px;font-size:17px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-stats .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  border-radius:12px;padding:8px 14px;font-size:15px}
+.hero-stats .stat b{display:block;font-size:20px;line-height:1.25;color:#fff}
+
+/* ---------- nav ---------- */
+nav.tabs{position:sticky;top:0;z-index:50;background:var(--bg);
+  border-bottom:1px solid var(--line);padding:10px 0 8px}
+nav.tabs .row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 16px;max-width:880px;margin:0 auto}
+@media(min-width:760px){nav.tabs .row{grid-template-columns:repeat(8,1fr)}}
+nav.tabs button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:700;line-height:1.25;padding:8px 4px;border-radius:12px;cursor:pointer}
+nav.tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){nav.tabs button.active{background:var(--blue);border-color:var(--blue);color:#06121e}}
+
+/* ---------- generic ---------- */
+section.page{display:none;padding-top:22px}
+section.page.active{display:block}
+h2.sec{font-size:26px;margin:6px 0 4px;line-height:1.3}
+p.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.card h3{margin:0 0 10px;font-size:20px;line-height:1.35}
+.card h4{margin:18px 0 6px;font-size:18px}
+.card p{margin:8px 0}
+.card ul,.card ol{margin:8px 0;padding-left:24px}
+.card li{margin:6px 0}
+.tag{display:inline-block;background:var(--chip);color:var(--blue);font-weight:700;font-size:13.5px;
+  padding:2px 10px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.tag.amber{background:var(--amber-soft);color:#9a6a00}
+@media (prefers-color-scheme:dark){.tag.amber{color:var(--amber)}}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.note{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:16.5px}
+.note.warn{background:var(--amber-soft);border:1px solid var(--amber)}
+.note.good{background:var(--green-soft);border:1px solid var(--green)}
+.note.info{background:var(--chip);border:1px solid var(--line)}
+.note b:first-child{display:block;margin-bottom:2px}
+.formula{background:var(--navy);color:#fff;text-align:center;font-size:24px;font-weight:800;
+  border-radius:12px;padding:16px 10px;margin:14px 0;letter-spacing:.02em}
+.formula small{display:block;font-size:14.5px;font-weight:500;color:#bcd6ec;margin-top:4px}
+.step{display:flex;gap:12px;margin:12px 0}
+.step .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;
+  font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:2px}
+.step .t{flex:1}
+.step .t b{display:block}
+.bigbtn{display:block;width:100%;text-align:center;background:var(--blue);color:#fff;border:0;
+  font:inherit;font-weight:800;font-size:18px;padding:15px;border-radius:14px;cursor:pointer;text-decoration:none}
+.bigbtn.amber{background:var(--amber);color:#2a1d00}
+.bigbtn.ghost{background:var(--panel);color:var(--blue);border:2px solid var(--blue)}
+.btnrow{display:grid;gap:10px;margin:14px 0}
+@media(min-width:640px){.btnrow{grid-template-columns:1fr 1fr}}
+
+/* progress */
+.pbar{height:16px;background:var(--chip);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));
+  border-radius:999px;transition:width .5s ease}
+@media (prefers-reduced-motion:reduce){.pbar>i{transition:none} html{scroll-behavior:auto}}
+
+/* lesson cards on home */
+.lesson-card{display:block;text-decoration:none;color:inherit}
+.lesson-card .head{display:flex;align-items:flex-start;gap:14px}
+.lesson-num{flex:0 0 52px;height:52px;border-radius:14px;background:var(--navy);color:#ffd873;
+  font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lesson-num.soon{background:var(--chip);color:var(--muted)}
+.lesson-card h3{margin:2px 0 2px}
+.lesson-card .meta{color:var(--muted);font-size:15.5px;margin:0}
+.lesson-card .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.score-pill{font-weight:800;font-size:15px;background:var(--chip);padding:5px 12px;border-radius:999px}
+.score-pill.pass{background:var(--green-soft);color:var(--green)}
+
+/* roadmap */
+.stage{position:relative;padding-left:26px}
+.stage::before{content:"";position:absolute;left:9px;top:34px;bottom:-18px;width:3px;background:var(--line);border-radius:3px}
+.stage:last-child::before{display:none}
+.stage .dot{position:absolute;left:0;top:24px;width:21px;height:21px;border-radius:50%;
+  background:var(--panel);border:4px solid var(--muted)}
+.stage.now .dot{border-color:var(--amber);background:var(--amber)}
+.stage .card{margin-bottom:18px}
+.kv{display:grid;gap:8px;margin:12px 0}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kv b{display:block;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* video */
+.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin:12px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vidlink{font-size:15.5px}
+
+/* terms */
+.term{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--panel2);overflow:hidden}
+.term>button{width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;
+  font-weight:800;font-size:17.5px;padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.term>button .en{font-weight:500;color:var(--muted);font-size:15px}
+.term>button .chev{color:var(--blue);font-size:20px;flex:0 0 auto}
+.term .body{display:none;padding:0 16px 16px}
+.term.open .body{display:block}
+.term .body p{margin:6px 0}
+.term .like{background:var(--amber-soft);border-radius:10px;padding:10px 13px;margin-top:10px}
+.term .like b{color:#9a6a00}
+@media (prefers-color-scheme:dark){.term .like b{color:var(--amber)}}
+
+/* practice checklist */
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);
+  border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:10px 0;cursor:pointer}
+.check input{width:26px;height:26px;flex:0 0 auto;margin-top:2px;accent-color:var(--green)}
+.check.done{border-color:var(--green);background:var(--green-soft)}
+.check .t b{display:block}
+.check .t span{color:var(--muted);font-size:15.5px}
+
+/* quiz */
+.quiz-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.quiz-modes button{font:inherit;font-weight:800;font-size:16.5px;padding:13px 8px;border-radius:12px;
+  border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.quiz-modes button.active{border-color:var(--blue);background:var(--chip);color:var(--blue)}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:var(--panel2)}
+.q .qhead{font-weight:800;margin:0 0 10px}
+.q .qhead .qn{color:var(--blue)}
+.opts{display:grid;gap:9px}
+.opts button{text-align:left;font:inherit;font-size:17px;padding:13px 15px;border-radius:12px;
+  border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;line-height:1.45}
+.opts button .letter{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--chip);
+  font-weight:800;align-items:center;justify-content:center;margin-right:10px;font-size:15px;vertical-align:-6px}
+.opts button.picked{border-color:var(--blue);background:var(--chip)}
+.opts button.right{border-color:var(--green);background:var(--green-soft)}
+.opts button.wrong{border-color:var(--red);background:var(--red-soft)}
+.opts button:disabled{cursor:default;opacity:.92}
+.explain{display:none;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:16px}
+.explain.show{display:block}
+.explain.ok{background:var(--green-soft)}
+.explain.no{background:var(--red-soft)}
+.quiz-result{display:none;text-align:center;border-radius:14px;padding:20px;margin:16px 0}
+.quiz-result.show{display:block}
+.quiz-result .big{font-size:44px;font-weight:800;line-height:1.1}
+.quiz-result.pass{background:var(--green-soft);border:2px solid var(--green)}
+.quiz-result.fail{background:var(--amber-soft);border:2px solid var(--amber)}
+
+/* glossary + books */
+.search{width:100%;font:inherit;font-size:17.5px;padding:14px 16px;border-radius:12px;
+  border:2px solid var(--line);background:var(--panel);color:var(--ink);margin:6px 0 14px}
+.book .author{color:var(--muted);font-size:15.5px;margin:0 0 8px}
+table.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--chip)}
+@media(max-width:560px){
+  table.tbl,table.tbl tbody,table.tbl tr,table.tbl td{display:block;width:100%}
+  table.tbl thead{display:none}
+  table.tbl tr{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 4px;background:var(--panel2)}
+  table.tbl td{border:0;padding:6px 12px}
+  table.tbl td::before{content:attr(data-h);display:block;font-size:13px;font-weight:800;
+    color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+}
+
+/* ohm calc */
+.calc-grid{display:grid;gap:12px}
+@media(min-width:640px){.calc-grid{grid-template-columns:1fr 1fr 1fr}}
+.calc-grid label{font-weight:800;display:block}
+.calc-grid input{width:100%;font:inherit;font-size:20px;padding:13px;border-radius:12px;margin-top:6px;
+  border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
+.calc-out{font-size:19px;font-weight:800;text-align:center;background:var(--chip);
+  border-radius:12px;padding:16px;margin-top:14px;min-height:60px}
+/* mindmap */
+.mm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.mm-tabs button{font:inherit;font-weight:800;font-size:15.5px;padding:12px 6px;border-radius:12px;
+  border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.mm-tabs button.active{border-color:var(--blue);background:var(--chip);color:var(--blue)}
+.mm-stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.mm-tools{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mm-tools button{font:inherit;font-weight:800;font-size:17px;min-width:48px;padding:8px 14px;border-radius:10px;
+  border:2px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.mm-tools span{color:var(--muted);font-size:14.5px}
+.mm-view{height:min(74vh,620px);touch-action:none;cursor:grab;background:
+  radial-gradient(circle,var(--line) 1.2px,transparent 1.3px) 0 0/26px 26px,var(--panel2)}
+.mm-view:active{cursor:grabbing}
+.mm-view svg{width:100%;height:100%;display:block}
+.mm-node{cursor:pointer}
+.mm-node rect{fill:var(--panel);stroke:var(--blue);stroke-width:2}
+.mm-node text{fill:var(--ink);font-weight:700;pointer-events:none}
+.mm-node.branch rect{fill:var(--navy);stroke:var(--navy)}
+.mm-node.branch text{fill:#fff}
+.mm-node.center rect{fill:var(--amber);stroke:#b97e00}
+.mm-node.center text{fill:#2a1d00;font-weight:800}
+.mm-node.learned rect{fill:var(--green-soft);stroke:var(--green)}
+.mm-node.selected rect{stroke:var(--amber);stroke-width:4}
+.mm-line{stroke:var(--muted);stroke-width:2;fill:none;opacity:.65}
+.mm-detail{margin-top:14px}
+.book-card{cursor:pointer}
+.book-detail{display:none}
+.book-detail.show{display:block}
+.readalong{background:var(--amber-soft);border:1px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
+.readalong b:first-child{display:block;margin-bottom:6px}
+.readalong ul{margin:6px 0;padding-left:22px}
+footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10px}
+.selfq details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0;background:var(--panel2)}
+.selfq summary{font-weight:700;cursor:pointer;padding:10px 0}
+.selfq details p{margin:0 0 14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="khoa">Khóa học điện tử cơ bản</span>
+    <h1>Học điện tử cơ bản</h1>
+    <p>Ôn tập theo từng video của khóa: xem video, hiểu thuật ngữ bằng ví dụ đời thường, thực hành với đồ nghề của mình, rồi làm trắc nghiệm như luyện Tokutei Gino 2.</p>
+    <div class="hero-stats">
+      <div class="stat"><b id="stat-lessons">0/2</b>buổi đã học</div>
+      <div class="stat"><b id="stat-practice">0/0</b>bài thực hành</div>
+      <div class="stat"><b id="stat-quiz">—</b>điểm trắc nghiệm tốt nhất</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Mục lục">
+  <div class="row" id="tabrow">
+    <button data-page="home" class="active">Trang chủ</button>
+    <button data-page="roadmap">Lộ trình</button>
+    <button data-page="lesson1">Buổi 1</button>
+    <button data-page="lesson2">Buổi 2</button>
+    <button data-page="mindmap">Mindmap</button>
+    <button data-page="glossary">Thuật ngữ</button>
+    <button data-page="books">Sách</button>
+    <button data-page="tools">Tính Ohm</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= TRANG CHỦ ================= -->
+<section class="page active" id="page-home">
+  <h2 class="sec">Tiến độ của anh</h2>
+  <p class="lead">Tiến độ, bài thực hành đã tick và điểm trắc nghiệm được lưu ngay trên trình duyệt của máy này. Đổi máy khác thì bắt đầu lại từ đầu.</p>
+  <div class="card">
+    <h3>Giai đoạn 1 — Nền tảng <span class="tag amber">đang học</span></h3>
+    <div class="pbar"><i id="home-progress"></i></div>
+    <p id="home-progress-text" style="margin:4px 0 0;color:var(--muted)"></p>
+    <p style="margin:10px 0 0">Điều kiện qua giai đoạn: trắc nghiệm buổi 1 và buổi 2 đều đạt từ <b>8/10</b>, thực hành đủ các mục đo cơ bản. Xem toàn bộ lộ trình ở mục <a href="#" data-goto="roadmap">Lộ trình học</a>.</p>
+  </div>
+
+  <h2 class="sec" style="margin-top:26px">Bài học theo buổi</h2>
+  <p class="lead">Học lần lượt buổi 1 rồi buổi 2. Mỗi buổi: xem video → đọc ôn tập → chạm thuật ngữ chưa hiểu → thực hành → trắc nghiệm.</p>
+
+  <a class="card lesson-card" href="#" data-goto="lesson1">
+    <div class="head">
+      <div class="lesson-num">1</div>
+      <div>
+        <h3>An toàn điện · Đại lượng điện · Định luật Ohm</h3>
+        <p class="meta">Buổi 14/12 · Video + ôn tập + thực hành + trắc nghiệm 10 câu</p>
+      </div>
+    </div>
+    <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson1">Chưa làm trắc nghiệm</span></div>
+  </a>
+
+  <a class="card lesson-card" href="#" data-goto="lesson2">
+    <div class="head">
+      <div class="lesson-num">2</div>
+      <div>
+        <h3>Đồng hồ kim VOM · Đo điện áp · Đọc thang đo</h3>
+        <p class="meta">Buổi 16/12 · Video + ôn tập + thực hành + trắc nghiệm 10 câu</p>
+      </div>
+    </div>
+    <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson2">Chưa làm trắc nghiệm</span></div>
+  </a>
+
+  <div class="card lesson-card" aria-disabled="true">
+    <div class="head">
+      <div class="lesson-num soon">3</div>
+      <div>
+        <h3>Điện trở · Thông mạch · Dòng điện</h3>
+        <p class="meta">Buổi 18/12 · Đang chờ link video — sắp có</p>
+      </div>
+    </div>
+    <div class="foot"><span class="tag">Giai đoạn 1 → 2</span><span class="score-pill">Sắp có</span></div>
+  </div>
+
+  <div class="card lesson-card" aria-disabled="true">
+    <div class="head">
+      <div class="lesson-num soon">4</div>
+      <div>
+        <h3>Buổi học trực tiếp qua Zoom</h3>
+        <p class="meta">Thứ Hai 21/12/2026 · 21:30 giờ Nhật · Học xong sẽ bổ sung bài ôn tập</p>
+      </div>
+    </div>
+    <div class="foot"><span class="tag amber">Trực tiếp</span><span class="score-pill">Sắp có</span></div>
+  </div>
+
+  <div class="note info"><b>Cách học hiệu quả nhất</b>
+  Xem video một lượt không cần hiểu hết. Sau đó đọc phần ôn tập, chạm vào từng thuật ngữ để xem giải thích kiểu ống nước. Cuối cùng làm thực hành trên breadboard và trắc nghiệm — sai câu nào đọc kỹ giải thích câu đó.</div>
+</section>
+
+<!-- ================= LỘ TRÌNH ================= -->
+<section class="page" id="page-roadmap">
+  <h2 class="sec">Lộ trình học toàn khóa</h2>
+  <p class="lead">Bốn giai đoạn đi từ nền tảng đến sửa bo mạch. Mỗi giai đoạn ghi rõ mục tiêu, buổi học tương ứng, bài thực hành và điều kiện để qua giai đoạn sau.</p>
+
+  <div class="stage now">
+    <span class="dot"></span>
+    <div class="card">
+      <h3>Giai đoạn 1 — Nền tảng <span class="tag amber">đang học</span></h3>
+      <p>An toàn điện, các đại lượng điện cơ bản, định luật Ohm, đo kiểm bằng đồng hồ kim VOM và đồng hồ số.</p>
+      <div class="kv">
+        <div><b>Mục tiêu đạt được</b>Giải thích được điện áp, dòng điện, điện trở bằng lời của mình; tính được V = I × R; đo đúng điện áp DC/AC, không đo nhầm thang làm hỏng đồng hồ; biết xả tụ và dùng bóng đèn nối tiếp khi thử mạch.</div>
+        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12, sắp có) · Buổi 4 Zoom trực tiếp 21/12</div>
+        <div><b>Bài thực hành</b>Đo áp hộp pin 4,5V bằng cả hai đồng hồ; mạch LED + điện trở trên breadboard, đo áp trên LED và trên điện trở, tính dòng bằng định luật Ohm.</div>
+        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1 và buổi 2 đều đạt từ 8/10; tick đủ bài thực hành đo điện áp.</div>
+      </div>
+      <div class="btnrow">
+        <button class="bigbtn" data-goto="lesson1">Học buổi 1</button>
+        <button class="bigbtn ghost" data-goto="lesson2">Học buổi 2</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="dot"></span>
+    <div class="card">
+      <h3>Giai đoạn 2 — Linh kiện <span class="tag">sắp có</span></h3>
+      <p>Điện trở, tụ điện, diode, transistor, LED: nhận dạng, đọc trị số, đo kiểm sống/chết bằng đồng hồ.</p>
+      <div class="kv">
+        <div><b>Mục tiêu đạt được</b>Đọc được vòng màu điện trở và mã tụ; phân biệt tụ hóa, tụ gốm, tụ film; đo diode và mối nối transistor; biết linh kiện nào hay hỏng trên bo mạch thật.</div>
+        <div><b>Buổi học</b>Các buổi sau của khóa (bổ sung khi có video)</div>
+        <div><b>Bài thực hành</b>Phân loại điện trở theo vòng màu; đo tụ gốm trong bộ 480 con; tháo linh kiện từ bo cũ gom được và đo kiểm.</div>
+        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm mỗi buổi từ 8/10; tự đo và kết luận đúng sống/chết cho 10 linh kiện tháo từ bo cũ.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="dot"></span>
+    <div class="card">
+      <h3>Giai đoạn 3 — Mạch cơ bản <span class="tag">sắp có</span></h3>
+      <p>Mạch nguồn, mạch khuếch đại, mạch dao động: hiểu từng khối mạch làm nhiệm vụ gì và tín hiệu đi qua ra sao.</p>
+      <div class="kv">
+        <div><b>Mục tiêu đạt được</b>Vẽ và giải thích được sơ đồ khối một mạch nguồn; hiểu transistor đóng/mở và khuếch đại; nhận biết mạch dao động tạo xung.</div>
+        <div><b>Buổi học</b>Các buổi sau của khóa (bổ sung khi có video)</div>
+        <div><b>Bài thực hành</b>Lắp mạch nguồn đơn giản trên breadboard; mạch transistor bật/tắt LED; đo áp từng điểm và đối chiếu lý thuyết.</div>
+        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm mỗi buổi từ 8/10; tự lắp và đo kiểm được mạch nguồn + mạch đóng cắt transistor không cần nhìn mẫu.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="dot"></span>
+    <div class="card">
+      <h3>Giai đoạn 4 — Nguồn xung &amp; sửa bo mạch <span class="tag">sắp có</span></h3>
+      <p>Cấu tạo bo nguồn xung, quy trình kiểm tra an toàn, tìm pan bệnh thực tế — nền cho hướng sửa bo inverter sau này.</p>
+      <div class="kv">
+        <div><b>Mục tiêu đạt được</b>Chỉ được các khối trên bo nguồn xung thật: lọc nhiễu, chỉnh lưu, tụ nguồn, IC dao động, biến áp xung, hồi tiếp; áp dụng quy trình thử mạch bằng bóng đèn nối tiếp.</div>
+        <div><b>Buổi học</b>Phần thực hành bo nguồn xung với thầy Điệp (đã giới thiệu ở buổi 1) và các buổi sau</div>
+        <div><b>Bài thực hành</b>Đo kiểm nguội một bo nguồn xung cũ: cầu diode, tụ nguồn, MOSFET/IC nguồn; ghi lại số đo và kết luận.</div>
+        <div><b>Điều kiện hoàn thành</b>Trắc nghiệm mỗi buổi từ 8/10; tự trình bày được quy trình kiểm tra một bo nguồn xung từ lúc cắm điện đến lúc kết luận pan.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note good"><b>Nhịp học gợi ý</b>
+  Mỗi buổi Zoom học trực tiếp, hôm sau ôn lại bằng trang này: xem lại đoạn video chưa hiểu, làm trắc nghiệm chế độ luyện tập, cuối tuần làm chế độ thi thử để kiểm tra thật.</div>
+</section>
+
+<!-- ================= BUỔI 1 ================= -->
+<section class="page" id="page-lesson1">
+  <span class="tag">Giai đoạn 1 · Nền tảng</span><span class="tag amber">Buổi 14/12</span>
+  <h2 class="sec">Buổi 1 — An toàn điện, đại lượng điện, định luật Ohm</h2>
+  <p class="lead">Buổi đầu tiên của khóa: cách làm việc an toàn với mạch điện, ba đại lượng điện cơ bản nhất và định luật Ohm — công thức dùng suốt nghề sửa chữa. Cuối buổi có phần thầy Điệp thực hành trên bo nguồn xung.</p>
+
+  <div class="card">
+    <h3>Mục tiêu bài học</h3>
+    <ul>
+      <li>Nói được vì sao phải <b>xả tụ</b> trước khi chạm vào bo mạch và xả thế nào cho an toàn.</li>
+      <li>Giải thích được <b>điện áp, dòng điện, điện trở</b> bằng ví dụ ống nước.</li>
+      <li>Dùng được công thức <b>V = I × R</b> để tính đại lượng còn thiếu.</li>
+      <li>Hiểu <b>bóng đèn nối tiếp</b> bảo vệ mạch khi thử bo nguồn xung ra sao.</li>
+    </ul>
+  </div>
+
+  <div class="readalong">
+    <b>Đọc kèm sách — buổi 1</b>
+    <ul>
+      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần an toàn điện và các đại lượng điện cơ bản — đọc trước khi xem video.</li>
+      <li><b>Getting Started in Electronics (Forrest M. Mims III):</b> phần đầu về pin, LED, điện trở và định luật Ohm — đọc kèm bài thực hành mạch LED.</li>
+      <li><b>Practical Electronics for Inventors:</b> phần nền tảng điện học (điện áp, dòng, điện trở, công suất) — đọc thêm khi muốn hiểu sâu vì sao V = I × R.</li>
+    </ul>
+    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  </div>
+
+  <div class="card">
+    <h3>1 · Xem video buổi 1</h3>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/he45lZaIHTE" title="Video buổi 1 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/he45lZaIHTE" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
+    <label class="check" data-check="l1-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 1</b><span>Xem một lượt liền mạch trước, chưa cần hiểu hết mọi thuật ngữ.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>2 · Nội dung chính</h3>
+
+    <h4>2.1 An toàn điện — việc đầu tiên của người thợ</h4>
+    <p>Bo mạch đã rút điện <b>chưa chắc đã hết điện</b>. Tụ điện lớn ở phần nguồn (tụ lọc nguồn) giữ điện tích rất lâu, chạm tay vào hai chân tụ có thể bị giật mạnh và làm hỏng linh kiện. Vì vậy trước khi đo kiểm hay tháo linh kiện, thợ luôn <b>xả tụ</b>: dùng điện trở công suất hoặc bóng đèn nối hai chân tụ để điện tích thoát ra từ từ, tuyệt đối không chập hai chân tụ bằng tua vít (tia lửa, hỏng tụ, nguy hiểm).</p>
+    <p>Khi cấp điện thử một bo mạch chưa rõ sống/chết, thợ mắc <b>bóng đèn sợi đốt nối tiếp</b> với nguồn vào. Nếu bo bị chập, bóng đèn sáng rực và "gánh" hết điện áp, dòng qua bo bị giới hạn nên không cháy nổ thêm. Nếu bo bình thường, đèn chỉ sáng mờ rồi tắt.</p>
+
+    <h4>2.2 Ba đại lượng điện cơ bản</h4>
+    <p>Mọi mạch điện đều xoay quanh ba đại lượng: <b>điện áp (V)</b> là "sức đẩy" làm điện chạy, <b>dòng điện (I)</b> là lượng điện chạy qua trong một giây, <b>điện trở (R)</b> là mức cản trở dòng điện. Đơn vị lần lượt là vôn (V), ampe (A) và ôm (Ω).</p>
+
+    <h4>2.3 Định luật Ohm</h4>
+    <div class="formula">V = I × R<small>Điện áp = Dòng điện × Điện trở</small></div>
+    <p>Ba cách dùng: biết dòng và trở thì nhân ra áp <b>V = I × R</b>; biết áp và trở thì <b>I = V ÷ R</b>; biết áp và dòng thì <b>R = V ÷ I</b>. Đây là công thức tính điện trở hạn dòng cho LED, ước lượng dòng qua tải, và kiểm tra số đo trên mạch có hợp lý không.</p>
+
+    <h4>2.4 Thực hành bo nguồn xung với thầy Điệp</h4>
+    <p>Phần cuối video, thầy Điệp thao tác trên bo nguồn xung thật: xả tụ nguồn, cấp điện qua bóng đèn nối tiếp, quan sát hiện tượng đèn sáng để phán đoán bo có chập hay không trước khi đo sâu hơn. Đây là quy trình anh sẽ dùng lại ở giai đoạn 4.</p>
+  </div>
+
+  <div class="card">
+    <h3>3 · Thuật ngữ buổi 1 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <div data-terms="l1"></div>
+  </div>
+
+  <div class="card">
+    <h3>4 · Ví dụ tính toán mẫu</h3>
+    <p><b>Bài toán:</b> Hộp pin 4,5V cấp cho LED đỏ. LED đỏ cần khoảng 2V, dòng qua LED muốn là 10mA (0,01A). Cần điện trở hạn dòng bao nhiêu ôm?</p>
+    <div class="step"><span class="n">1</span><span class="t"><b>Áp rơi trên điện trở</b>Pin 4,5V trừ phần LED dùng 2V, còn lại trên điện trở: 4,5 − 2 = <b>2,5V</b>.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Áp dụng định luật Ohm</b>R = V ÷ I = 2,5 ÷ 0,01 = <b>250Ω</b>.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Chọn trị số thực tế</b>Không có đúng 250Ω thì lấy trị gần nhất lớn hơn một chút, ví dụ <b>270Ω hoặc 330Ω</b> — LED sáng hơi yếu hơn nhưng bền và an toàn.</span></div>
+    <div class="note info"><b>Nhớ nhanh</b>Điện trở hạn dòng luôn mắc <b>nối tiếp</b> với LED. Không có điện trở, dòng qua LED tăng vọt và LED cháy ngay.</div>
+  </div>
+
+  <div class="card">
+    <h3>5 · Đọc thêm chuyên sâu</h3>
+    <p style="color:var(--muted);font-size:15.5px">Nội dung hệ thống hóa từ kiến thức nền tảng trong <i>Điện Tử Căn Bản</i> và <i>Practical Electronics for Inventors</i>, viết lại bằng lời của app.</p>
+    <h4>Vì sao tụ điện giữ điện tích sau khi rút điện?</h4>
+    <p>Tụ điện gồm hai bản cực cách nhau bằng lớp cách điện. Khi cấp điện, điện tích dồn về hai bản cực và bị "khóa" ở đó; rút nguồn ra, điện tích không có đường thoát nên vẫn nằm nguyên, hai chân tụ vẫn có điện áp. Tụ lọc nguồn trong bo xung có trị số lớn (hàng chục đến hàng trăm µF) và điện áp làm việc cao (400V với điện lưới 220V; ở Nhật điện lưới 100V thì áp sau chỉnh lưu khoảng 140V) nên năng lượng tích trữ đủ gây giật đau và phá linh kiện. Xả qua điện trở/bóng đèn giúp điện tích thoát có kiểm soát, dòng xả nhỏ dần thay vì phóng một tia lửa như khi chập bằng tua vít.</p>
+    <h4>Bóng đèn nối tiếp giới hạn dòng thế nào?</h4>
+    <p>Bóng đèn sợi đốt có điện trở dây tóc thay đổi theo nhiệt độ: nguội thì trở nhỏ, nóng sáng thì trở lớn. Khi bo mạch bị chập, dòng lớn làm dây tóc nóng lên, điện trở đèn tăng mạnh và chiếm gần hết điện áp nguồn — dòng qua bo bị chặn ở mức đèn cho phép. Khi bo bình thường, dòng nhỏ, đèn nguội, điện trở thấp nên bo vẫn nhận gần đủ điện áp để khởi động. Nhờ vậy đèn vừa là "cầu chì thông minh" vừa là đèn báo: sáng rực = chập, chớp sáng rồi mờ = bo có vẻ ổn.</p>
+    <h4>Định luật Ohm và điện trở hạn dòng cho LED</h4>
+    <p>LED không tuân theo định luật Ohm như điện trở: áp trên LED gần như cố định theo màu (đỏ ~2V, trắng ~3,2V), dòng tăng rất nhanh khi áp tăng nhẹ. Vì vậy người ta luôn đặt điện trở nối tiếp để "ăn" phần áp thừa và ấn định dòng: R = (V<sub>nguồn</sub> − V<sub>LED</sub>) ÷ I. Cũng cần kiểm tra công suất điện trở: P = V × I; ví dụ trên P = 2,5V × 0,01A = 0,025W, điện trở 1/4W thông thường dư sức.</p>
+  </div>
+
+  <div class="card">
+    <h3>6 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <p>Dùng đúng đồ nghề anh đang có: đồng hồ số ANENG M118A, đồng hồ kim DE-960TR, breadboard 850 lỗ, LED, điện trở, hộp pin 4,5V, dây jumper.</p>
+    <label class="check" data-check="l1-p1"><input type="checkbox"><span class="t"><b>Đo áp hộp pin</b><span>Lắp 3 viên AA, đo bằng M118A thang V⎓ (DC). Ghi lại số đo — pin mới khoảng 4,5–4,8V.</span></span></label>
+    <label class="check" data-check="l1-p2"><input type="checkbox"><span class="t"><b>Lắp mạch LED + điện trở 330Ω</b><span>Chân dài LED là cực dương (+). Mắc nối tiếp: pin (+) → điện trở → LED → pin (−). LED sáng là đúng.</span></span></label>
+    <label class="check" data-check="l1-p3"><input type="checkbox"><span class="t"><b>Đo áp trên LED và trên điện trở</b><span>Đo song song từng linh kiện. Cộng hai số đo phải xấp xỉ áp hộp pin.</span></span></label>
+    <label class="check" data-check="l1-p4"><input type="checkbox"><span class="t"><b>Tính dòng qua mạch</b><span>I = V<sub>điện trở</sub> ÷ 330. So với cảm nhận độ sáng của LED, ghi vào sổ.</span></span></label>
+    <label class="check" data-check="l1-p5"><input type="checkbox"><span class="t"><b>Thử đổi điện trở 1kΩ</b><span>LED mờ đi rõ rệt — tự mình thấy điện trở lớn thì dòng nhỏ, đúng định luật Ohm.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>7 · Trắc nghiệm buổi 1 (10 câu)</h3>
+    <p><b>Luyện tập:</b> chạm đáp án, biết đúng/sai và đọc giải thích ngay. <b>Thi thử:</b> làm hết 10 câu rồi mới chấm điểm, giống thi thật.</p>
+    <div data-quiz="l1"></div>
+  </div>
+
+  <div class="card selfq">
+    <h3>8 · Tự kiểm tra cuối buổi</h3>
+    <p>Tự trả lời thành tiếng trước, rồi chạm để đối chiếu.</p>
+    <details><summary>1. Rút điện rồi, vì sao bo mạch vẫn có thể giật?</summary><p>Tụ lọc nguồn còn giữ điện tích, hai chân tụ vẫn có điện áp. Phải xả tụ qua điện trở/bóng đèn trước khi chạm vào.</p></details>
+    <details><summary>2. Điện áp, dòng điện, điện trở giống bộ phận nào của ống nước?</summary><p>Điện áp như áp lực nước, dòng điện như lượng nước chảy qua trong một giây, điện trở như chỗ ống bị hẹp cản dòng chảy.</p></details>
+    <details><summary>3. Pin 4,5V, LED 2V, muốn dòng 10mA thì điện trở bao nhiêu?</summary><p>R = (4,5 − 2) ÷ 0,01 = 250Ω, chọn trị thực tế 270Ω hoặc 330Ω.</p></details>
+    <details><summary>4. Bóng đèn nối tiếp sáng rực khi thử bo nghĩa là gì?</summary><p>Bo đang bị chập (dòng quá lớn), đèn gánh hết điện áp để bảo vệ. Rút điện, kiểm tra nguội trước khi cấp điện lại.</p></details>
+  </div>
+</section>
+
+<!-- ================= BUỔI 2 ================= -->
+<section class="page" id="page-lesson2">
+  <span class="tag">Giai đoạn 1 · Nền tảng</span><span class="tag amber">Buổi 16/12</span>
+  <h2 class="sec">Buổi 2 — Đồng hồ kim VOM, đo điện áp, đọc thang đo</h2>
+  <p class="lead">Buổi học về đồng hồ vạn năng kim (VOM): đo điện áp một chiều và xoay chiều, đọc thang đo cho đúng, đo biến áp, và nguyên tắc vàng — đo áp song song, đo dòng nối tiếp.</p>
+
+  <div class="card">
+    <h3>Mục tiêu bài học</h3>
+    <ul>
+      <li>Chọn đúng thang đo DCV/ACV và đúng dải đo trước khi đo.</li>
+      <li>Đọc được kim chỉ trên thang chia độ, quy đổi theo dải đo đã chọn.</li>
+      <li>Phân biệt đo <b>điện áp (song song)</b> và đo <b>dòng điện (nối tiếp)</b>.</li>
+      <li>Đo được điện áp ra của biến áp và hiểu tỉ số vòng dây.</li>
+    </ul>
+  </div>
+
+  <div class="readalong">
+    <b>Đọc kèm sách — buổi 2</b>
+    <ul>
+      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần đồng hồ vạn năng và cách đo điện áp — đọc trước khi xem video.</li>
+      <li><b>Beginner's Guide to Reading Schematics:</b> phần ký hiệu linh kiện và cách đọc sơ đồ mạch — bắt đầu làm quen để các buổi sau đọc sơ đồ bo.</li>
+      <li><b>Giáo trình Sửa chữa Điện tử Dân dụng:</b> phần dụng cụ đo kiểm và quy trình kiểm tra cơ bản — đọc thêm về thói quen đo an toàn của người thợ.</li>
+    </ul>
+    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  </div>
+
+  <div class="card">
+    <h3>1 · Xem video buổi 2</h3>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/MljLpOk692A" title="Video buổi 2 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/MljLpOk692A" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
+    <label class="check" data-check="l2-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 2</b><span>Chú ý đoạn cô/thầy đọc thang đo — phần dễ nhầm nhất của buổi này.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>2 · Nội dung chính</h3>
+
+    <h4>2.1 Đồng hồ kim VOM là gì</h4>
+    <p>VOM (Volt–Ohm–Milliampere) là đồng hồ vạn năng dùng kim chỉ thị: đo được điện áp (V), điện trở (Ω) và dòng điện (mA/A). Kim quay nhờ cuộn dây trong từ trường; dòng qua cuộn càng lớn, kim lệch càng nhiều. Đồng hồ kim vẫn được thợ sửa bo ưa dùng vì kim phản ứng nhanh, nhìn được dao động và đo thông mạch "cảm" được độ tốt của mối nối.</p>
+
+    <h4>2.2 Đo điện áp DC và AC</h4>
+    <p>Điện áp một chiều (DC, từ pin, nguồn adapter) đo ở thang <b>DCV</b>, que đỏ vào cực dương, que đen vào cực âm — ngược que kim sẽ quay ngược đập vào chốt chặn. Điện áp xoay chiều (AC, điện lưới, đầu ra biến áp) đo ở thang <b>ACV</b>, không phân biệt cực. Luôn chọn dải đo <b>lớn hơn</b> điện áp dự kiến trước (ví dụ đo pin 4,5V chọn dải 10V), kim lên ít thì hạ dải dần để đọc chính xác hơn.</p>
+
+    <h4>2.3 Đọc thang đo</h4>
+    <p>Mặt đồng hồ có nhiều hàng số chồng nhau; mỗi dải đo đọc theo hàng tương ứng rồi nhân hệ số. Ví dụ dải 50V: đọc hàng 0–50, kim chỉ 30 nghĩa là 30V. Dải 10V: đọc hàng 0–10. Đọc nhầm hàng là sai số gấp nhiều lần — lỗi phổ biến nhất của người mới.</p>
+
+    <h4>2.4 Đo biến áp</h4>
+    <p>Biến áp hạ điện áp AC xuống thấp hơn (hoặc nâng lên) nhờ hai cuộn dây quấn trên lõi sắt. Đo áp cuộn thứ cấp bằng thang ACV để biết biến áp còn tốt và cho ra bao nhiêu vôn. Tỉ số điện áp hai cuộn bằng tỉ số số vòng dây của chúng.</p>
+
+    <h4>2.5 Nguyên tắc vàng: áp song song — dòng nối tiếp</h4>
+    <p>Đo <b>điện áp</b>: mắc đồng hồ <b>song song</b> với linh kiện (hai que chạm hai đầu linh kiện, mạch vẫn nguyên). Đo <b>dòng điện</b>: phải ngắt mạch và mắc đồng hồ <b>nối tiếp</b> để dòng chạy qua đồng hồ. Mắc đồng hồ thang dòng song song với nguồn là chập mạch, cháy cầu chì đồng hồ ngay.</p>
+
+    <div class="note warn"><b>Bài tập về nhà của buổi 2</b>
+    Đo điện áp các viên pin ở nhà và ghi lại; gom các bo mạch cũ (bo nguồn, bo điều hòa, máy giặt hỏng) để dành tháo linh kiện và đo kiểm ở các buổi sau.</div>
+  </div>
+
+  <div class="card">
+    <h3>3 · Thuật ngữ buổi 2 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <div data-terms="l2"></div>
+  </div>
+
+  <div class="card">
+    <h3>4 · Ví dụ đọc thang đo mẫu</h3>
+    <p><b>Tình huống:</b> Đo hộp pin 4,5V bằng đồng hồ kim DE-960TR.</p>
+    <div class="step"><span class="n">1</span><span class="t"><b>Chọn thang và dải</b>Xoay núm về DCV, dải 10V (lớn hơn 4,5V dự kiến, kim lên gần nửa thang — dễ đọc).</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Chạm que đo</b>Que đỏ vào cực (+), que đen vào cực (−) của hộp pin. Kim quay lên và dừng.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Đọc hàng số 0–10</b>Kim chỉ khoảng 4,5 trên hàng 0–10 → điện áp là <b>4,5V</b>. Nếu kim chỉ 4,5 mà đang ở dải 50V thì phải đọc hàng 0–50: kim ở vị trí đó tương ứng khoảng 22,5V — sai hẳn, nên dải đo và hàng số luôn đi cặp với nhau.</span></div>
+    <div class="note info"><b>Mẹo đọc kim</b>Đặt mắt thẳng góc với mặt đồng hồ (tránh lệch thị sai), chờ kim đứng yên mới đọc, và luôn tự hỏi: "mình đang ở dải nào, đọc hàng nào?"</div>
+  </div>
+
+  <div class="card">
+    <h3>5 · Đọc thêm chuyên sâu</h3>
+    <p style="color:var(--muted);font-size:15.5px">Nội dung hệ thống hóa từ kiến thức đo kiểm trong <i>Điện Tử Căn Bản</i> và <i>Giáo trình Sửa chữa Điện tử Dân dụng</i>, viết lại bằng lời của app.</p>
+    <h4>Nguyên lý cơ cấu kim chỉ thị</h4>
+    <p>Trong đồng hồ kim là một cuộn dây nhẹ quấn quanh khung, đặt trong từ trường của nam châm vĩnh cửu, gắn với kim và lò xo xoắn. Dòng điện qua cuộn tạo lực từ làm cuộn quay; lò xo kéo ngược lại; kim dừng ở vị trí lực từ cân bằng lực lò xo — dòng càng lớn kim lệch càng xa. Vì cơ cấu chỉ chịu dòng rất nhỏ (cỡ chục µA), các thang đo điện áp dùng điện trở nối tiếp lớn để giảm dòng: đó cũng là lý do đồng hồ kim "ăn" dòng của mạch nhiều hơn đồng hồ số, đo mạch trở kháng cao sẽ làm sụt áp và sai số.</p>
+    <h4>Thang đo Ω không tuyến tính</h4>
+    <p>Thang điện trở trên đồng hồ kim chạy ngược (0Ω ở bên phải, ∞ ở bên trái) và các vạch chia không đều: phía phải vạch thưa, phía trái vạch dồn sát nhau. Nguyên nhân là dòng qua cơ cấu kim tỉ lệ nghịch với tổng điện trở mạch đo, không tỉ lệ thuận. Hệ quả thực tế: đo điện trở nhỏ đọc khá chính xác, đo điện trở lớn (hàng trăm kΩ) kim chỉ nhích ở vùng vạch dày, sai số rất lớn — lúc đó nên dùng đồng hồ số.</p>
+    <h4>Sai số khi đọc thang và cách giảm</h4>
+    <p>Ba nguồn sai số chính: chọn dải quá lớn (kim lên ít, đọc thô), lệch thị sai (mắt nhìn xiên), và kim chưa ổn định đã đọc. Cách giảm: chọn dải sao cho kim lên quá nửa thang, nhìn thẳng góc (nhiều đồng hồ có gương soi dưới kim — kim và bóng trùng nhau là đúng góc), gõ nhẹ vỏ đồng hồ nếu kim kẹt. Đồng hồ số M118A tránh được các lỗi này nhưng lại phản ứng chậm với tín hiệu dao động — thợ giỏi dùng cả hai, mỗi loại một việc.</p>
+    <h4>Đo biến áp và tỉ số vòng dây</h4>
+    <p>Biến áp hoạt động nhờ cảm ứng điện từ: dòng AC ở cuộn sơ cấp tạo từ trường biến thiên trong lõi sắt, từ trường này sinh điện áp ở cuộn thứ cấp. Điện áp thứ cấp = điện áp sơ cấp × (số vòng thứ cấp ÷ số vòng sơ cấp). Ví dụ biến áp vào 100V (điện lưới Nhật), ra 12V thì tỉ số vòng là 12:100. Đo kiểm nhanh: đo thông mạch hai cuộn (đứt dây thì ∞), đo áp ra AC khi cấp điện — áp ra thấp hơn hẳn ghi trên nhãn thường do chập vòng dây bên trong.</p>
+  </div>
+
+  <div class="card">
+    <h3>6 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <label class="check" data-check="l2-p1"><input type="checkbox"><span class="t"><b>Đo hộp pin bằng đồng hồ kim</b><span>DE-960TR thang DCV dải 10V, đọc hàng 0–10. So với số đo của M118A ở buổi 1.</span></span></label>
+    <label class="check" data-check="l2-p2"><input type="checkbox"><span class="t"><b>Đo từng viên pin AA</b><span>Đo riêng 3 viên, ghi lại từng viên — viên nào dưới 1,2V là yếu. Đây là bài tập về nhà của buổi 2.</span></span></label>
+    <label class="check" data-check="l2-p3"><input type="checkbox"><span class="t"><b>Đảo que đo có chủ ý</b><span>Chạm ngược que vào pin một thoáng, thấy kim quay ngược — nhớ cảm giác này để tránh khi đo mạch thật. Chỉ thử với pin, không thử với nguồn lớn.</span></span></label>
+    <label class="check" data-check="l2-p4"><input type="checkbox"><span class="t"><b>Đo áp trên LED bằng đồng hồ kim</b><span>Lắp lại mạch LED buổi 1, đo song song hai đầu LED bằng DE-960TR, so với đồng hồ số.</span></span></label>
+    <label class="check" data-check="l2-p5"><input type="checkbox"><span class="t"><b>Gom bo mạch cũ</b><span>Tìm/gom ít nhất một bo cũ (nguồn, điều hòa, máy giặt) để dành cho các buổi đo linh kiện sau.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>7 · Trắc nghiệm buổi 2 (10 câu)</h3>
+    <p><b>Luyện tập:</b> chạm đáp án, biết đúng/sai và đọc giải thích ngay. <b>Thi thử:</b> làm hết 10 câu rồi mới chấm điểm, giống thi thật.</p>
+    <div data-quiz="l2"></div>
+  </div>
+
+  <div class="card selfq">
+    <h3>8 · Tự kiểm tra cuối buổi</h3>
+    <p>Tự trả lời thành tiếng trước, rồi chạm để đối chiếu.</p>
+    <details><summary>1. Đo điện áp và đo dòng điện khác nhau ở cách mắc thế nào?</summary><p>Đo áp mắc song song với linh kiện; đo dòng phải ngắt mạch, mắc đồng hồ nối tiếp để dòng chạy qua đồng hồ.</p></details>
+    <details><summary>2. Đo pin 4,5V bằng đồng hồ kim nên chọn dải nào, đọc hàng nào?</summary><p>Thang DCV, dải 10V, đọc hàng số 0–10. Kim chỉ 4,5 nghĩa là 4,5V.</p></details>
+    <details><summary>3. Vì sao không chọn dải đo nhỏ hơn điện áp cần đo?</summary><p>Kim sẽ quay vượt thang, đập mạnh vào chốt chặn, có thể cong kim hoặc cháy cuộn dây cơ cấu đo.</p></details>
+    <details><summary>4. Biến áp vào 100V ra 12V, tỉ số vòng dây là bao nhiêu?</summary><p>Tỉ số vòng thứ cấp : sơ cấp = 12 : 100, tức cuộn ra có số vòng bằng 12% cuộn vào.</p></details>
+  </div>
+</section>
+
+<!-- ================= MINDMAP ================= -->
+<section class="page" id="page-mindmap">
+  <h2 class="sec">Mindmap — Sơ đồ tư duy</h2>
+  <p class="lead">Nhìn toàn cảnh khóa học trong một hình. Chạm vào từng nút để xem giải thích ngắn và đi tới bài học liên quan. Nút màu xanh lá là phần anh đã học/thực hành xong. Kéo để di chuyển sơ đồ, dùng nút + / − để phóng to, thu nhỏ.</p>
+  <div class="mm-tabs" id="mm-tabs">
+    <button type="button" data-mm="all" class="active">Toàn khóa</button>
+    <button type="button" data-mm="l1">Buổi 1</button>
+    <button type="button" data-mm="l2">Buổi 2</button>
+  </div>
+  <div class="mm-stage">
+    <div class="mm-tools">
+      <button type="button" id="mm-zoom-in" aria-label="Phóng to sơ đồ">+</button>
+      <button type="button" id="mm-zoom-out" aria-label="Thu nhỏ sơ đồ">−</button>
+      <button type="button" id="mm-reset">Về giữa</button>
+      <span>Kéo sơ đồ để xem · chạm nút để đọc giải thích</span>
+    </div>
+    <div class="mm-view" id="mm-view" aria-label="Sơ đồ tư duy tương tác"></div>
+  </div>
+  <div class="card mm-detail" id="mm-detail">
+    <h3 id="mm-detail-title">Chạm vào một nút trên sơ đồ</h3>
+    <p id="mm-detail-text">Ví dụ chạm nút “Định luật Ohm” để xem giải thích và mở buổi 1 hoặc máy tính Ohm.</p>
+    <div class="btnrow" id="mm-detail-actions"></div>
+  </div>
+  <div class="note info"><b>Cách dùng mindmap để ôn bài</b>
+  Trước buổi học mới, nhìn mindmap toàn khóa để biết buổi này nằm ở nhánh nào. Sau buổi học, mở mindmap của buổi đó và tự nói lại ý chính của từng nút — nút nào nói chưa trôi là nút cần xem lại video.</div>
+</section>
+
+<!-- ================= THUẬT NGỮ ================= -->
+<section class="page" id="page-glossary">
+  <h2 class="sec">Tra thuật ngữ toàn khóa</h2>
+  <p class="lead">Gõ để tìm, chạm vào thuật ngữ để xem giải thích bằng ví dụ đời thường. Danh sách sẽ dài thêm theo từng buổi học.</p>
+  <input class="search" id="glossary-search" type="search" placeholder="Tìm thuật ngữ… ví dụ: tụ điện, Ohm, biến áp" aria-label="Tìm thuật ngữ">
+  <div id="glossary-list"></div>
+  <p id="glossary-empty" style="display:none;color:var(--muted)">Không tìm thấy thuật ngữ này. Thử gõ ngắn hơn, ví dụ "tụ" hoặc "dòng".</p>
+</section>
+
+<!-- ================= SÁCH ================= -->
+<section class="page" id="page-books">
+  <h2 class="sec">Sách và tài liệu của khóa học</h2>
+  <p class="lead">Bảy cuốn sách đi cùng lộ trình học. Chạm vào từng cuốn để xem mục lục/chủ đề chính, giai đoạn nên đọc và buổi học nào trong app đọc kèm cuốn đó. Nội dung sách được tóm tắt, hệ thống hóa thành bài học bằng lời của app — không sao chép nguyên văn.</p>
+  <div id="book-list"></div>
+  <div class="card book-detail" id="book-detail"></div>
+  <div class="note info"><b>Thứ tự đọc gợi ý</b>
+  <i>Điện Tử Căn Bản</i> đọc theo từng buổi → <i>Getting Started in Electronics</i> làm thí nghiệm cuối tuần → <i>Beginner's Guide to Reading Schematics</i> khi bắt đầu đọc sơ đồ → giáo trình sửa chữa dân dụng và bo mạch ở giai đoạn 3–4 → sách nguồn xung và inverter của Lương Trọng Đồng khi vào chuyên sâu sửa bo. <i>Practical Electronics for Inventors</i> dùng tra cứu lâu dài.</div>
+</section>
+
+<!-- ================= MÁY TÍNH OHM ================= -->
+<section class="page" id="page-tools">
+  <h2 class="sec">Máy tính định luật Ohm</h2>
+  <p class="lead">Nhập hai ô bất kỳ, ô còn lại tự tính theo V = I × R. Dòng điện nhập theo ampe (10mA = 0,01A).</p>
+  <div class="card">
+    <div class="calc-grid">
+      <label>Điện áp V (vôn)<input id="ohm-v" type="number" inputmode="decimal" step="any" placeholder="Ví dụ 4.5"></label>
+      <label>Dòng điện I (ampe)<input id="ohm-i" type="number" inputmode="decimal" step="any" placeholder="Ví dụ 0.01"></label>
+      <label>Điện trở R (ôm Ω)<input id="ohm-r" type="number" inputmode="decimal" step="any" placeholder="Ví dụ 330"></label>
+    </div>
+    <div class="calc-out" id="ohm-out">Nhập hai giá trị để tính giá trị còn lại.</div>
+    <div class="btnrow">
+      <button class="bigbtn ghost" id="ohm-clear">Xóa hết</button>
+      <button class="bigbtn" id="ohm-example">Thử ví dụ LED buổi 1</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tính điện trở hạn dòng cho LED</h3>
+    <p>Nhập áp nguồn, áp LED (đỏ ≈ 2V, trắng ≈ 3,2V) và dòng mong muốn (mA).</p>
+    <div class="calc-grid">
+      <label>Áp nguồn (V)<input id="led-src" type="number" inputmode="decimal" step="any" value="4.5"></label>
+      <label>Áp LED (V)<input id="led-v" type="number" inputmode="decimal" step="any" value="2"></label>
+      <label>Dòng LED (mA)<input id="led-ma" type="number" inputmode="decimal" step="any" value="10"></label>
+    </div>
+    <div class="calc-out" id="led-out"></div>
+  </div>
+
+  <div class="card">
+    <h3>Bảng quy đổi nhanh</h3>
+    <table class="tbl">
+      <thead><tr><th>Đại lượng</th><th>Quy đổi</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td data-h="Đại lượng">Dòng điện</td><td data-h="Quy đổi">1A = 1000mA</td><td data-h="Ví dụ">10mA = 0,01A</td></tr>
+        <tr><td data-h="Đại lượng">Điện trở</td><td data-h="Quy đổi">1kΩ = 1000Ω · 1MΩ = 1000kΩ</td><td data-h="Ví dụ">4,7kΩ = 4700Ω</td></tr>
+        <tr><td data-h="Đại lượng">Điện dung</td><td data-h="Quy đổi">1µF = 1000nF = 1.000.000pF</td><td data-h="Ví dụ">104 = 100nF = 0,1µF</td></tr>
+        <tr><td data-h="Đại lượng">Công suất</td><td data-h="Quy đổi">P = V × I</td><td data-h="Ví dụ">4,5V × 0,01A = 0,045W</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+
+<footer>Học điện tử cơ bản<br>Tiến độ lưu trên trình duyệt của máy này.</footer>
+
+<script>
+/* ================= DỮ LIỆU ================= */
+var TERMS = [
+ {id:"dien-ap", lesson:"l1", name:"Điện áp", en:"Voltage · ký hiệu V · đơn vị vôn (V)",
+  def:"\"Sức đẩy\" làm cho điện chạy trong mạch. Không có điện áp thì không có dòng điện, giống như không có áp lực thì nước không chảy.",
+  like:"Như áp lực nước trong ống: áp lực càng cao, nước phun càng mạnh. Pin 4,5V đẩy yếu hơn điện lưới 100V rất nhiều."},
+ {id:"dong-dien", lesson:"l1", name:"Dòng điện", en:"Current · ký hiệu I · đơn vị ampe (A)",
+  def:"Lượng điện chạy qua một điểm trong mạch mỗi giây. Dòng càng lớn, dây càng nóng, linh kiện càng phải chịu tải nặng.",
+  like:"Như lượng nước chảy qua ống trong một giây: ống to, áp lực cao thì nước chảy nhiều."},
+ {id:"dien-tro", lesson:"l1", name:"Điện trở", en:"Resistance · ký hiệu R · đơn vị ôm (Ω)",
+  def:"Mức cản trở dòng điện của một linh kiện hoặc đoạn mạch. Điện trở càng lớn, dòng qua càng nhỏ (khi điện áp không đổi). Linh kiện điện trở dùng để hạn dòng, chia áp.",
+  like:"Như chỗ ống nước bị hẹp lại: hẹp càng nhiều, nước chảy qua càng ít."},
+ {id:"ohm", lesson:"l1", name:"Định luật Ohm", en:"Ohm's Law · V = I × R",
+  def:"Quan hệ giữa ba đại lượng: điện áp bằng dòng điện nhân điện trở. Từ đó I = V ÷ R và R = V ÷ I. Công thức dùng hằng ngày khi sửa mạch.",
+  like:"Áp lực nước = lượng nước chảy × độ hẹp của ống. Biết hai thứ, tính được thứ còn lại."},
+ {id:"tu-dien", lesson:"l1", name:"Tụ điện", en:"Capacitor · ký hiệu C · đơn vị fara (F), thường dùng µF",
+  def:"Linh kiện tích trữ điện tích rồi phóng ra khi cần: lọc nguồn, làm phẳng điện áp, truyền tín hiệu. Tụ lớn ở phần nguồn giữ điện rất lâu sau khi rút điện.",
+  like:"Như bể nước trên cao: bơm nước vào để dành, khi cần thì xả ra dùng dần."},
+ {id:"xa-tu", lesson:"l1", name:"Xả tụ", en:"Discharge capacitor",
+  def:"Tháo hết điện tích còn đọng trong tụ trước khi chạm vào bo mạch, bằng điện trở hoặc bóng đèn nối hai chân tụ. Không chập hai chân tụ bằng tua vít.",
+  like:"Như xả hết nước trong bể qua van từ từ, thay vì đập vỡ bể cho nước tràn một lúc."},
+ {id:"nguon-xung", lesson:"l1", name:"Nguồn xung", en:"Switching power supply · SMPS",
+  def:"Mạch nguồn biến điện lưới thành điện áp thấp ổn định bằng cách đóng/cắt dòng điện ở tần số cao qua biến áp xung nhỏ gọn. Có trong điều hòa inverter, máy giặt, tivi, adapter.",
+  like:"Như người rót nước bằng cách mở–đóng vòi rất nhanh, canh lượng nước vừa đủ thay vì mở vòi chảy liên tục."},
+ {id:"bong-den-noi-tiep", lesson:"l1", name:"Bóng đèn nối tiếp thử mạch", en:"Series bulb tester",
+  def:"Mắc bóng đèn sợi đốt nối tiếp với nguồn khi cấp điện thử bo mạch. Bo chập thì đèn sáng rực và giới hạn dòng, bảo vệ bo khỏi cháy nổ thêm.",
+  like:"Như đặt một van an toàn trên đường ống: áp lực bất thường thì van gánh hết, ống phía sau không vỡ."},
+ {id:"noi-tiep", lesson:"l1", name:"Mắc nối tiếp", en:"Series connection",
+  def:"Các linh kiện nối đuôi nhau thành một đường duy nhất; dòng qua mọi linh kiện bằng nhau, điện áp chia cho từng linh kiện. Điện trở hạn dòng mắc nối tiếp với LED.",
+  like:"Như các đoạn ống nối đuôi nhau: nước phải qua hết đoạn này mới tới đoạn kia."},
+ {id:"song-song", lesson:"l1", name:"Mắc song song", en:"Parallel connection",
+  def:"Các linh kiện nối chung hai đầu vào cùng hai điểm; điện áp trên mỗi linh kiện bằng nhau, dòng chia ra từng nhánh. Đo điện áp là mắc đồng hồ song song với linh kiện.",
+  like:"Như nhiều ống nhánh cùng lấy nước từ một đường ống chính: áp lực mỗi nhánh như nhau."},
+ {id:"vom", lesson:"l2", name:"Đồng hồ kim VOM", en:"Volt–Ohm–Milliampere meter",
+  def:"Đồng hồ vạn năng dùng kim chỉ thị, đo điện áp, điện trở và dòng điện. Kim quay nhờ cuộn dây trong từ trường. Phản ứng nhanh, thợ sửa bo rất ưa dùng.",
+  like:"Như cân đồng hồ lò xo: vật càng nặng kim quay càng xa. Ở đây dòng điện càng lớn kim lệch càng nhiều."},
+ {id:"thang-do", lesson:"l2", name:"Thang đo / dải đo", en:"Range",
+  def:"Mức đo tối đa đã chọn bằng núm xoay, ví dụ DCV 10V nghĩa là đo tối đa 10V. Phải chọn dải lớn hơn giá trị cần đo và đọc đúng hàng số tương ứng trên mặt đồng hồ.",
+  like:"Như chọn thước đo: đo chiều cao người dùng thước mét, không dùng thước kẻ 15cm."},
+ {id:"dc-ac", lesson:"l2", name:"Điện một chiều DC / xoay chiều AC", en:"Direct / Alternating Current",
+  def:"DC chạy một chiều cố định từ cực dương sang cực âm (pin, adapter). AC đổi chiều liên tục theo tần số lưới điện (100V ở Nhật, 220V ở Việt Nam). Đo DC phân biệt cực que đo, đo AC thì không.",
+  like:"DC như nước chảy một chiều trong ống. AC như nước bị đẩy qua đẩy lại, lúc xuôi lúc ngược."},
+ {id:"bien-ap", lesson:"l2", name:"Biến áp", en:"Transformer",
+  def:"Linh kiện gồm hai cuộn dây quấn trên lõi sắt, biến đổi điện áp AC lên cao hoặc xuống thấp. Tỉ số điện áp hai cuộn bằng tỉ số số vòng dây. Chỉ làm việc với điện xoay chiều.",
+  like:"Như hộp số xe máy: đổi vòng quay lấy sức kéo, ở đây đổi điện áp lấy dòng điện."},
+ {id:"thong-mach", lesson:"l2", name:"Thông mạch", en:"Continuity",
+  def:"Kiểm tra một đường dây/mối nối có liền mạch hay bị đứt, bằng thang Ω hoặc thang kêu bíp của đồng hồ. Thông tốt thì điện trở gần 0Ω.",
+  like:"Như thổi hơi vào ống nước: hơi qua được là ống thông, tắc là không qua."},
+ {id:"que-do", lesson:"l2", name:"Que đo đỏ / đen", en:"Test leads",
+  def:"Que đỏ thường là cực dương, que đen cực âm (mass). Đo điện áp DC phải chạm đúng cực, ngược que kim đồng hồ kim sẽ quay ngược.",
+  like:"Như hai đầu ống: đầu vào và đầu ra không lắp ngược được nếu muốn nước chảy đúng chiều."}
+];
+
+var QUIZZES = {
+ l1: [
+  {q:"Trước khi chạm tay vào bo nguồn xung đã rút điện, việc đầu tiên phải làm là gì?",
+   opts:["Đo điện trở ngay","Xả tụ lọc nguồn","Tháo biến áp ra","Cắm điện thử lại"], ans:1,
+   ex:"Tụ lọc nguồn giữ điện tích rất lâu sau khi rút điện. Phải xả tụ qua điện trở/bóng đèn trước khi chạm vào bo."},
+  {q:"Điện áp (V) giống với hình ảnh nào trong ví dụ ống nước?",
+   opts:["Lượng nước chảy qua ống","Chỗ ống bị hẹp","Áp lực nước trong ống","Chiều dài ống"], ans:2,
+   ex:"Điện áp là \"sức đẩy\" làm điện chạy, giống áp lực nước đẩy nước chảy trong ống."},
+  {q:"Đơn vị của dòng điện (I) là gì?",
+   opts:["Vôn (V)","Ampe (A)","Ôm (Ω)","Oát (W)"], ans:1,
+   ex:"Dòng điện đo bằng ampe (A). Vôn là điện áp, ôm là điện trở, oát là công suất."},
+  {q:"Định luật Ohm viết đúng là:",
+   opts:["V = I ÷ R","I = V × R","V = I × R","R = V × I"], ans:2,
+   ex:"V = I × R. Từ đó suy ra I = V ÷ R và R = V ÷ I."},
+  {q:"Pin 4,5V mắc với điện trở 450Ω. Dòng điện qua điện trở là bao nhiêu?",
+   opts:["0,1A","0,01A (10mA)","1A","4,5A"], ans:1,
+   ex:"I = V ÷ R = 4,5 ÷ 450 = 0,01A = 10mA."},
+  {q:"Bóng đèn nối tiếp sáng rực khi cấp điện thử bo mạch nghĩa là:",
+   opts:["Bo mạch chạy tốt","Bo mạch đang bị chập, dòng quá lớn","Bóng đèn bị hỏng","Điện áp nguồn quá thấp"], ans:1,
+   ex:"Đèn sáng rực nghĩa là dòng qua bo quá lớn (chập), đèn đang gánh điện áp để bảo vệ bo. Rút điện kiểm tra nguội ngay."},
+  {q:"Vì sao không được chập hai chân tụ bằng tua vít để xả tụ?",
+   opts:["Tua vít sẽ bị nam châm hóa","Dòng xả quá lớn gây tia lửa, hỏng tụ và nguy hiểm","Tụ sẽ tích điện lại ngay","Không sao, đó là cách đúng"], ans:1,
+   ex:"Chập trực tiếp làm điện tích phóng ra trong tích tắc: tia lửa, hỏng bản cực tụ, nguy hiểm cho người. Xả qua điện trở/bóng đèn mới an toàn."},
+  {q:"LED đỏ (áp 2V) dùng với pin 4,5V, muốn dòng 10mA. Điện trở hạn dòng cần khoảng:",
+   opts:["25Ω","250Ω","2.500Ω","Không cần điện trở"], ans:1,
+   ex:"R = (4,5 − 2) ÷ 0,01 = 250Ω. Chọn trị thực tế 270Ω hoặc 330Ω."},
+  {q:"Điện trở hạn dòng được mắc với LED theo cách nào?",
+   opts:["Song song","Nối tiếp","Không mắc, để riêng","Mắc chéo hai chân LED"], ans:1,
+   ex:"Điện trở mắc nối tiếp với LED để ăn phần áp thừa và ấn định dòng qua LED."},
+  {q:"Giữ nguyên điện áp, tăng điện trở lên gấp đôi thì dòng điện sẽ:",
+   opts:["Tăng gấp đôi","Giữ nguyên","Giảm còn một nửa","Tăng gấp bốn"], ans:2,
+   ex:"I = V ÷ R: R gấp đôi thì I còn một nửa. Ống hẹp gấp đôi, nước chảy còn một nửa."}
+ ],
+ l2: [
+  {q:"VOM là viết tắt của đồng hồ đo những gì?",
+   opts:["Vôn – Ôm – Miliampe","Vôn – Oát – Mét","Vòng – Ôm – Miliampe","Vôn – Ôm – Micrô"], ans:0,
+   ex:"VOM = Volt–Ohm–Milliampere: đo điện áp, điện trở và dòng điện nhỏ."},
+  {q:"Đo điện áp phải mắc đồng hồ như thế nào với linh kiện?",
+   opts:["Nối tiếp","Song song","Mắc chéo","Tháo linh kiện ra rồi đo"], ans:1,
+   ex:"Đo áp mắc song song: hai que chạm hai đầu linh kiện, mạch giữ nguyên."},
+  {q:"Đo dòng điện phải mắc đồng hồ như thế nào?",
+   opts:["Song song với nguồn","Nối tiếp vào mạch sau khi ngắt mạch","Chạm hai que vào hai cực pin","Không cần mắc, kẹp ngoài dây"], ans:1,
+   ex:"Đo dòng phải ngắt mạch và mắc đồng hồ nối tiếp để dòng chạy qua đồng hồ. Mắc song song thang dòng với nguồn là chập mạch."},
+  {q:"Đo hộp pin 4,5V bằng đồng hồ kim, chọn thang và dải nào hợp lý nhất?",
+   opts:["ACV dải 10V","DCV dải 10V","DCV dải 2,5V","Thang Ω"], ans:1,
+   ex:"Pin là điện DC, chọn DCV. Dải 10V lớn hơn 4,5V và kim lên gần nửa thang, dễ đọc chính xác."},
+  {q:"Khi đo điện áp DC bằng đồng hồ kim, chạm ngược que đo sẽ xảy ra điều gì?",
+   opts:["Kim quay ngược, đập vào chốt chặn","Kim chỉ gấp đôi","Đồng hồ tự đổi cực","Không có hiện tượng gì"], ans:0,
+   ex:"Đồng hồ kim phân biệt cực: ngược que kim quay ngược đập chốt, có thể cong kim. Que đỏ vào cực dương, que đen vào cực âm."},
+  {q:"Đang ở dải DCV 50V, kim chỉ số 30 trên hàng 0–50. Điện áp đo được là:",
+   opts:["3V","30V","300V","15V"], ans:1,
+   ex:"Dải 50V đọc hàng 0–50 trực tiếp: kim chỉ 30 nghĩa là 30V."},
+  {q:"Đo điện áp xoay chiều AC (ví dụ đầu ra biến áp) dùng thang nào?",
+   opts:["DCV","ACV","Thang Ω","Thang mA"], ans:1,
+   ex:"Điện xoay chiều đo ở thang ACV và không phân biệt cực que đo."},
+  {q:"Biến áp vào 100V, ra 12V. Tỉ số vòng dây thứ cấp : sơ cấp là:",
+   opts:["100 : 12","12 : 100","1 : 1","12 : 1"], ans:1,
+   ex:"Tỉ số điện áp bằng tỉ số vòng dây: thứ cấp/sơ cấp = 12/100."},
+  {q:"Vì sao thang đo Ω trên đồng hồ kim các vạch chia không đều nhau?",
+   opts:["Do in ấn sai","Vì dòng qua kim tỉ lệ nghịch với điện trở đo","Vì kim bị cong","Vì pin trong đồng hồ yếu"], ans:1,
+   ex:"Dòng qua cơ cấu kim tỉ lệ nghịch với tổng điện trở mạch đo nên thang Ω ngược chiều và vạch dồn về phía điện trở lớn."},
+  {q:"Bài tập về nhà buổi 2 gồm những việc nào?",
+   opts:["Mua thêm đồng hồ mới","Đo điện áp các viên pin và gom bo mạch cũ","Tháo tung một chiếc tivi","Học thuộc bảng màu điện trở"], ans:1,
+   ex:"Đo pin ở nhà để luyện đọc thang đo, và gom bo cũ để dành tháo linh kiện đo kiểm các buổi sau."}
+ ]
+};
+
+/* ================= LƯU TIẾN ĐỘ ================= */
+var STORE_KEY = "hoc-dien-tu-co-ban-v1";
+function loadStore(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveStore(s){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(s)); }catch(e){}
+}
+var store = loadStore();
+if(!store.checks) store.checks = {};
+if(!store.scores) store.scores = {};
+
+/* ================= ĐIỀU HƯỚNG ================= */
+function gotoPage(name){
+  var pages = document.querySelectorAll("section.page");
+  for(var i=0;i<pages.length;i++) pages[i].classList.toggle("active", pages[i].id === "page-"+name);
+  var btns = document.querySelectorAll("#tabrow button");
+  for(var j=0;j<btns.length;j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-page") === name);
+  var active = document.querySelector("#tabrow button.active");
+  if(active && active.scrollIntoView) active.scrollIntoView({block:"nearest", inline:"center"});
+  window.scrollTo(0,0);
+  try{ history.replaceState(null,"","#"+name); }catch(e){}
+}
+document.getElementById("tabrow").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-page]");
+  if(b) gotoPage(b.getAttribute("data-page"));
+});
+document.addEventListener("click", function(e){
+  var g = e.target.closest("[data-goto]");
+  if(g){ e.preventDefault(); gotoPage(g.getAttribute("data-goto")); }
+});
+
+/* ================= THUẬT NGỮ ================= */
+function termHTML(t){
+  return '<div class="term" data-name="'+t.name.toLowerCase()+' '+t.en.toLowerCase()+'">'
+    + '<button type="button" aria-expanded="false"><span>'+t.name+' <span class="en">'+t.en+'</span></span><span class="chev">▾</span></button>'
+    + '<div class="body"><p>'+t.def+'</p><div class="like"><b>Hình dung đời thường:</b> '+t.like+'</div></div></div>';
+}
+function bindTerms(container){
+  container.addEventListener("click", function(e){
+    var b = e.target.closest(".term > button");
+    if(!b) return;
+    var term = b.parentElement;
+    var open = term.classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.querySelector(".chev").textContent = open ? "▴" : "▾";
+  });
+}
+["l1","l2"].forEach(function(lesson){
+  var box = document.querySelector('[data-terms="'+lesson+'"]');
+  box.innerHTML = TERMS.filter(function(t){return t.lesson===lesson;}).map(termHTML).join("");
+  bindTerms(box);
+});
+var glossaryList = document.getElementById("glossary-list");
+glossaryList.innerHTML = TERMS.map(termHTML).join("");
+bindTerms(glossaryList);
+document.getElementById("glossary-search").addEventListener("input", function(e){
+  var q = e.target.value.trim().toLowerCase();
+  var visible = 0;
+  glossaryList.querySelectorAll(".term").forEach(function(el){
+    var show = !q || el.getAttribute("data-name").indexOf(q) !== -1;
+    el.style.display = show ? "" : "none";
+    if(show) visible++;
+  });
+  document.getElementById("glossary-empty").style.display = visible ? "none" : "block";
+});
+
+/* ================= CHECKLIST THỰC HÀNH ================= */
+var checkEls = document.querySelectorAll("[data-check]");
+checkEls.forEach(function(label){
+  var key = label.getAttribute("data-check");
+  var input = label.querySelector("input");
+  input.checked = !!store.checks[key];
+  label.classList.toggle("done", input.checked);
+  input.addEventListener("change", function(){
+    store.checks[key] = input.checked;
+    saveStore(store);
+    label.classList.toggle("done", input.checked);
+    refreshProgress();
+  });
+});
+
+/* ================= TRẮC NGHIỆM ================= */
+var LETTERS = ["A","B","C","D"];
+function buildQuiz(lesson){
+  var box = document.querySelector('[data-quiz="'+lesson+'"]');
+  var questions = QUIZZES[lesson];
+  var mode = "practice";
+  var answers = new Array(questions.length).fill(-1);
+  var locked = new Array(questions.length).fill(false);
+  var submitted = false;
+
+  box.innerHTML =
+    '<div class="quiz-modes">'
+    + '<button type="button" data-mode="practice" class="active">Luyện tập<br><small style="font-weight:500">biết đúng/sai ngay</small></button>'
+    + '<button type="button" data-mode="exam">Thi thử<br><small style="font-weight:500">chấm điểm cuối bài</small></button>'
+    + '</div><div class="quiz-body"></div>'
+    + '<div class="quiz-result" role="status"></div>'
+    + '<div class="btnrow"><button type="button" class="bigbtn amber" data-act="submit" style="display:none">Nộp bài chấm điểm</button>'
+    + '<button type="button" class="bigbtn ghost" data-act="reset">Làm lại từ đầu</button></div>';
+
+  var body = box.querySelector(".quiz-body");
+  var result = box.querySelector(".quiz-result");
+  var submitBtn = box.querySelector('[data-act="submit"]');
+
+  function render(){
+    body.innerHTML = questions.map(function(item, qi){
+      var opts = item.opts.map(function(opt, oi){
+        var cls = "";
+        if(answers[qi] === oi) cls = "picked";
+        if((mode === "practice" && locked[qi]) || submitted){
+          if(oi === item.ans) cls = "right";
+          else if(answers[qi] === oi) cls = "wrong";
+        }
+        var dis = (mode === "practice" && locked[qi]) || submitted ? " disabled" : "";
+        return '<button type="button" class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'"'+dis+'>'
+          + '<span class="letter">'+LETTERS[oi]+'</span>'+opt+'</button>';
+      }).join("");
+      var ex = "";
+      if((mode === "practice" && locked[qi]) || submitted){
+        var ok = answers[qi] === item.ans;
+        ex = '<div class="explain show '+(ok?"ok":"no")+'"><b>'+(ok?"Đúng rồi.":"Chưa đúng — đáp án đúng là "+LETTERS[item.ans]+".")+'</b> '+item.ex+'</div>';
+      }
+      return '<div class="q"><p class="qhead"><span class="qn">Câu '+(qi+1)+'.</span> '+item.q+'</p><div class="opts">'+opts+'</div>'+ex+'</div>';
+    }).join("");
+    submitBtn.style.display = (mode === "exam" && !submitted) ? "" : "none";
+  }
+
+  function finish(){
+    var score = 0;
+    questions.forEach(function(item, qi){ if(answers[qi] === item.ans) score++; });
+    submitted = true;
+    var pass = score >= 8;
+    result.className = "quiz-result show " + (pass ? "pass" : "fail");
+    result.innerHTML = '<div class="big">'+score+'/10</div><p style="margin:6px 0 0">'
+      + (pass ? "Đạt điều kiện qua giai đoạn (từ 8/10). Giỏi lắm anh!"
+              : "Chưa đạt 8/10. Đọc lại giải thích các câu sai rồi làm lại nhé anh.")
+      + '</p>';
+    if(!store.scores[lesson] || score > store.scores[lesson]){
+      store.scores[lesson] = score;
+      saveStore(store);
+    }
+    render();
+    refreshProgress();
+    result.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+
+  box.addEventListener("click", function(e){
+    var modeBtn = e.target.closest("[data-mode]");
+    if(modeBtn){
+      mode = modeBtn.getAttribute("data-mode");
+      box.querySelectorAll("[data-mode]").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+      });
+      answers.fill(-1); locked.fill(false); submitted = false;
+      result.className = "quiz-result"; result.innerHTML = "";
+      render();
+      return;
+    }
+    var act = e.target.closest("[data-act]");
+    if(act){
+      if(act.getAttribute("data-act") === "reset"){
+        answers.fill(-1); locked.fill(false); submitted = false;
+        result.className = "quiz-result"; result.innerHTML = "";
+        render();
+      } else if(act.getAttribute("data-act") === "submit"){
+        if(answers.indexOf(-1) !== -1){
+          result.className = "quiz-result show fail";
+          result.innerHTML = "<p style='margin:0'><b>Anh còn câu chưa trả lời.</b> Làm hết 10 câu rồi nộp nhé.</p>";
+          result.scrollIntoView({behavior:"smooth", block:"center"});
+          return;
+        }
+        finish();
+      }
+      return;
+    }
+    var opt = e.target.closest(".opts button");
+    if(!opt || submitted) return;
+    var qi = +opt.getAttribute("data-q"), oi = +opt.getAttribute("data-o");
+    if(mode === "practice" && locked[qi]) return;
+    answers[qi] = oi;
+    if(mode === "practice"){
+      locked[qi] = true;
+      render();
+      if(locked.every(function(v){return v;})) finish();
+    } else {
+      render();
+    }
+  });
+
+  render();
+}
+buildQuiz("l1");
+buildQuiz("l2");
+
+/* ================= TIẾN ĐỘ TRANG CHỦ ================= */
+function refreshProgress(){
+  var totalChecks = checkEls.length, doneChecks = 0;
+  checkEls.forEach(function(label){
+    if(store.checks[label.getAttribute("data-check")]) doneChecks++;
+  });
+  var practiceTotal = 0, practiceDone = 0;
+  checkEls.forEach(function(label){
+    var k = label.getAttribute("data-check");
+    if(k.indexOf("-p") !== -1){ practiceTotal++; if(store.checks[k]) practiceDone++; }
+  });
+  var lessonsDone = 0;
+  ["l1","l2"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
+  var best = null;
+  ["l1","l2"].forEach(function(l){
+    if(typeof store.scores[l] === "number" && (best === null || store.scores[l] > best)) best = store.scores[l];
+  });
+  document.getElementById("stat-lessons").textContent = lessonsDone + "/2";
+  document.getElementById("stat-practice").textContent = practiceDone + "/" + practiceTotal;
+  document.getElementById("stat-quiz").textContent = best === null ? "—" : best + "/10";
+
+  var quizPoints = 0;
+  ["l1","l2"].forEach(function(l){
+    if(typeof store.scores[l] === "number") quizPoints += Math.min(store.scores[l], 8) / 8;
+  });
+  var pct = Math.round(((doneChecks / totalChecks) * 0.6 + (quizPoints / 2) * 0.4) * 100);
+  document.getElementById("home-progress").style.width = pct + "%";
+  document.getElementById("home-progress-text").textContent =
+    "Đã hoàn thành " + pct + "% giai đoạn 1 · " + doneChecks + "/" + totalChecks + " mục học và thực hành đã tick"
+    + (best === null ? " · chưa làm trắc nghiệm" : " · điểm cao nhất " + best + "/10");
+
+  [["l1","pill-lesson1"],["l2","pill-lesson2"]].forEach(function(pair){
+    var pill = document.getElementById(pair[1]);
+    var s = store.scores[pair[0]];
+    if(typeof s === "number"){
+      pill.textContent = "Điểm cao nhất: " + s + "/10" + (s >= 8 ? " · đạt" : " · cần 8/10");
+      pill.classList.toggle("pass", s >= 8);
+    } else {
+      pill.textContent = "Chưa làm trắc nghiệm";
+      pill.classList.remove("pass");
+    }
+  });
+}
+refreshProgress();
+
+/* ================= MÁY TÍNH OHM ================= */
+var ohmV = document.getElementById("ohm-v"), ohmI = document.getElementById("ohm-i"), ohmR = document.getElementById("ohm-r");
+var ohmOut = document.getElementById("ohm-out");
+function fmt(n){
+  if(!isFinite(n)) return "—";
+  if(Math.abs(n) >= 1000) return n.toLocaleString("vi-VN",{maximumFractionDigits:1});
+  return String(Math.round(n * 10000) / 10000).replace(".", ",");
+}
+function calcOhm(){
+  var v = parseFloat(ohmV.value), i = parseFloat(ohmI.value), r = parseFloat(ohmR.value);
+  var hasV = !isNaN(v), hasI = !isNaN(i), hasR = !isNaN(r);
+  if(hasV && hasI && hasR){
+    ohmOut.textContent = "Kiểm tra: I × R = " + fmt(i*r) + "V · V đã nhập " + fmt(v) + "V"
+      + (Math.abs(i*r - v) < Math.max(0.01, v*0.01) ? " · khớp định luật Ohm." : " · chưa khớp, kiểm tra lại số nhập.");
+  } else if(hasI && hasR){
+    ohmOut.textContent = "V = I × R = " + fmt(i) + " × " + fmt(r) + " = " + fmt(i*r) + " V";
+  } else if(hasV && hasR){
+    if(r === 0){ ohmOut.textContent = "Điện trở bằng 0 là chập mạch — dòng sẽ rất lớn, nguy hiểm."; return; }
+    ohmOut.textContent = "I = V ÷ R = " + fmt(v) + " ÷ " + fmt(r) + " = " + fmt(v/r) + " A (" + fmt(v/r*1000) + " mA)";
+  } else if(hasV && hasI){
+    if(i === 0){ ohmOut.textContent = "Dòng bằng 0 thì không tính được điện trở."; return; }
+    ohmOut.textContent = "R = V ÷ I = " + fmt(v) + " ÷ " + fmt(i) + " = " + fmt(v/i) + " Ω";
+  } else {
+    ohmOut.textContent = "Nhập hai giá trị để tính giá trị còn lại.";
+  }
+}
+[ohmV, ohmI, ohmR].forEach(function(el){ el.addEventListener("input", calcOhm); });
+document.getElementById("ohm-clear").addEventListener("click", function(){
+  ohmV.value = ohmI.value = ohmR.value = ""; calcOhm();
+});
+document.getElementById("ohm-example").addEventListener("click", function(){
+  ohmV.value = "2.5"; ohmI.value = "0.01"; ohmR.value = ""; calcOhm();
+});
+
+var ledSrc = document.getElementById("led-src"), ledV = document.getElementById("led-v"), ledMa = document.getElementById("led-ma");
+var ledOut = document.getElementById("led-out");
+function calcLed(){
+  var src = parseFloat(ledSrc.value), lv = parseFloat(ledV.value), ma = parseFloat(ledMa.value);
+  if(isNaN(src) || isNaN(lv) || isNaN(ma) || ma <= 0){
+    ledOut.textContent = "Nhập đủ ba số để tính điện trở hạn dòng."; return;
+  }
+  if(src <= lv){
+    ledOut.textContent = "Áp nguồn phải lớn hơn áp LED thì LED mới sáng được."; return;
+  }
+  var r = (src - lv) / (ma / 1000);
+  var p = (src - lv) * (ma / 1000);
+  ledOut.textContent = "R = (" + fmt(src) + " − " + fmt(lv) + ") ÷ " + fmt(ma/1000) + " = " + fmt(r)
+    + " Ω · công suất trên điện trở " + fmt(p) + " W — chọn trị chuẩn gần nhất lớn hơn một chút.";
+}
+[ledSrc, ledV, ledMa].forEach(function(el){ el.addEventListener("input", calcLed); });
+calcLed();
+
+/* ================= SÁCH ================= */
+var BOOKS = [
+ {id:"dien-tu-can-ban", title:"Điện Tử Căn Bản — Lý Thuyết, Thực Hành, Ứng Dụng Sửa Chữa",
+  author:"Sách tham khảo · đọc kèm các buổi học", stage:"Giai đoạn 1–4 · đọc theo từng buổi",
+  topics:["An toàn điện, xả tụ, bóng đèn nối tiếp thử mạch","Đại lượng điện cơ bản và định luật Ohm","Đồng hồ vạn năng: đo áp, đo dòng, đo điện trở, thông mạch","Linh kiện: điện trở, tụ điện, diode, transistor","Mạch nguồn, nguồn xung và ứng dụng sửa chữa thực tế"],
+  read:"Đọc chương/phần tương ứng trước mỗi buổi Zoom, sau buổi học đọc lại phần hình vẽ và làm bài tập. Đây là xương sống của cả khóa.",
+  lessons:[["lesson1","Buổi 1: phần an toàn điện + đại lượng điện"],["lesson2","Buổi 2: phần đồng hồ vạn năng, đo điện áp"]]},
+ {id:"mims", title:"Getting Started in Electronics",
+  author:"Forrest M. Mims III", stage:"Giai đoạn 1–2 · thực hành cuối tuần",
+  topics:["Điện học nhập môn bằng hình vẽ tay dễ hiểu","Pin, LED, điện trở, tụ điện qua thí nghiệm nhỏ","Transistor và mạch đơn giản lắp trên breadboard","Đọc trị số linh kiện và ký hiệu cơ bản"],
+  read:"Đọc phần đầu về pin–LED–điện trở cùng buổi 1; các thí nghiệm transistor để dành giai đoạn 2. Sách tiếng Anh nhưng hình nhiều, làm theo hình là hiểu.",
+  lessons:[["lesson1","Buổi 1: thí nghiệm LED + điện trở hạn dòng"]]},
+ {id:"schematics", title:"Beginner's Guide to Reading Schematics",
+  author:"Stan Gibilisco", stage:"Giai đoạn 2–3 · khi bắt đầu đọc sơ đồ",
+  topics:["Ký hiệu linh kiện trên sơ đồ mạch","Cách lần theo đường tín hiệu và đường nguồn","Phân biệt sơ đồ nguyên lý và mạch in thực tế","Đọc sơ đồ khối của thiết bị điện tử dân dụng"],
+  read:"Bắt đầu làm quen ký hiệu từ buổi 2; đọc kỹ khi vào giai đoạn mạch cơ bản để đối chiếu sơ đồ với bo thật.",
+  lessons:[["lesson2","Buổi 2: làm quen ký hiệu và sơ đồ"]]},
+ {id:"dandung", title:"Giáo trình Sửa chữa Điện tử Dân dụng",
+  author:"Trường Cao đẳng Lào Cai", stage:"Giai đoạn 1–4 · nền nghề sửa chữa",
+  topics:["Dụng cụ đo kiểm và quy trình kiểm tra an toàn","Cấu tạo và pan bệnh thiết bị điện tử dân dụng","Phương pháp khoanh vùng, tìm linh kiện hỏng","Thực hành sửa chữa theo quy trình nghề"],
+  read:"Phần dụng cụ đo kiểm đọc kèm buổi 2; phần pan bệnh thiết bị đọc dần ở giai đoạn 3–4.",
+  lessons:[["lesson2","Buổi 2: dụng cụ đo kiểm, thói quen đo an toàn"]]},
+ {id:"bomach", title:"Giáo trình Sửa chữa Bo mạch Điện tử",
+  author:"ThS. Vũ Văn Thuận", stage:"Giai đoạn 3–4 · sửa bo chuyên sâu",
+  topics:["Nhận dạng khối mạch trên bo điện tử","Đo kiểm linh kiện trên bo và ngoài bo","Quy trình chẩn đoán bo nguồn, bo điều khiển","Kinh nghiệm xử lý pan bệnh thực tế"],
+  read:"Để dành khi học tới mạch cơ bản và nguồn xung; đọc phần nhận dạng khối mạch trước buổi thực hành bo.",
+  lessons:[["roadmap","Lộ trình: giai đoạn 3–4"]]},
+ {id:"nguonxung", title:"Tự học sửa chữa nguồn xung Tập 1 · Tự học sửa chữa mạch điện điều hòa Inverter Tập 1",
+  author:"Lương Trọng Đồng", stage:"Giai đoạn 4 · chuyên sâu nguồn xung & inverter",
+  topics:["Cấu tạo bo nguồn xung: lọc nhiễu, chỉnh lưu, IC dao động, hồi tiếp","Quy trình kiểm tra an toàn: xả tụ, bóng đèn nối tiếp","Pan bệnh nguồn xung thường gặp và cách xử lý","Mạch điện điều hòa inverter: khối nguồn, khối công suất, điều khiển"],
+  read:"Đọc khi vào giai đoạn 4, nối tiếp phần thầy Điệp thực hành bo nguồn xung ở buổi 1. Đây là hướng mũi nhọn sửa bo inverter sau này.",
+  lessons:[["lesson1","Buổi 1: xem trước phần an toàn khi thử bo nguồn xung"],["roadmap","Lộ trình: giai đoạn 4"]]},
+ {id:"practical", title:"Practical Electronics for Inventors",
+  author:"Paul Scherz, Simon Monk", stage:"Giai đoạn 1–4 · tra cứu lâu dài",
+  topics:["Nền tảng điện học: điện áp, dòng, điện trở, công suất","Linh kiện và cách chọn linh kiện thực tế","Mạch nguồn, khuếch đại, dao động, cảm biến","Thiết kế và thử mạch cho người chế tạo"],
+  read:"Phần nền tảng điện học đọc thêm cùng buổi 1; về sau dùng như cẩm nang tra cứu, không cần đọc tuần tự từ đầu đến cuối.",
+  lessons:[["lesson1","Buổi 1: nền tảng điện học, định luật Ohm"]]}
+];
+var bookList = document.getElementById("book-list");
+var bookDetail = document.getElementById("book-detail");
+bookList.innerHTML = BOOKS.map(function(b, i){
+  return '<div class="card book book-card" data-book="'+i+'" role="button" tabindex="0" aria-label="Xem giới thiệu sách '+b.title+'">'
+    + '<span class="tag">'+b.stage.split("·")[0].trim()+'</span>'
+    + '<h3 style="margin-top:10px">'+b.title+'</h3>'
+    + '<p class="author">'+b.author+'</p>'
+    + '<p style="margin:0;color:var(--blue);font-weight:700">Chạm để xem mục lục và cách đọc →</p></div>';
+}).join("");
+function showBook(i){
+  var b = BOOKS[i];
+  bookDetail.innerHTML = '<span class="tag amber">Giới thiệu sách</span><span class="tag">'+b.stage+'</span>'
+    + '<h3 style="margin-top:12px">'+b.title+'</h3><p class="author">'+b.author+'</p>'
+    + '<h4>Mục lục / chủ đề chính</h4><ul>' + b.topics.map(function(t){return "<li>"+t+"</li>";}).join("") + '</ul>'
+    + '<h4>Giai đoạn nên đọc &amp; đọc phần nào trước</h4><p>'+b.read+'</p>'
+    + '<h4>Đọc kèm bài học trong app</h4><div class="btnrow">'
+    + b.lessons.map(function(l){return '<button type="button" class="bigbtn ghost" data-goto="'+l[0]+'">'+l[1]+'</button>';}).join("")
+    + '</div><button type="button" class="bigbtn" id="book-back">← Quay lại danh sách sách</button>';
+  bookDetail.classList.add("show");
+  bookList.style.display = "none";
+  document.getElementById("book-back").addEventListener("click", function(){
+    bookDetail.classList.remove("show");
+    bookList.style.display = "";
+    window.scrollTo(0,0);
+  });
+  window.scrollTo(0,0);
+}
+bookList.addEventListener("click", function(e){
+  var card = e.target.closest("[data-book]");
+  if(card) showBook(+card.getAttribute("data-book"));
+});
+bookList.addEventListener("keydown", function(e){
+  var card = e.target.closest("[data-book]");
+  if(card && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); showBook(+card.getAttribute("data-book")); }
+});
+
+/* ================= MINDMAP ================= */
+var MINDMAPS = {
+ all: {center:"Điện tử cơ bản", branches:[
+  {label:"An toàn điện", desc:"Xả tụ, bóng đèn nối tiếp, thói quen đo an toàn — việc đầu tiên của người thợ.", goto:"lesson1", gotoLabel:"Mở buổi 1", key:"l1-video",
+   children:[
+    {label:"Xả tụ", desc:"Tháo điện tích đọng trong tụ qua điện trở/bóng đèn trước khi chạm vào bo.", goto:"glossary", gotoLabel:"Tra thuật ngữ", key:"l1-p1"},
+    {label:"Đèn nối tiếp", desc:"Bóng đèn mắc nối tiếp khi thử bo: sáng rực là bo đang chập.", goto:"lesson1", gotoLabel:"Mở buổi 1", key:"l1-video"}]},
+  {label:"Đại lượng & Ohm", desc:"Điện áp, dòng điện, điện trở và V = I × R — nền của mọi phép đo, phép tính.", goto:"lesson1", gotoLabel:"Mở buổi 1", key:"l1-p4",
+   children:[
+    {label:"Điện áp V", desc:"Sức đẩy làm điện chạy, như áp lực nước trong ống.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
+    {label:"Dòng điện I", desc:"Lượng điện chạy qua mỗi giây, như lượng nước chảy qua ống.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
+    {label:"Điện trở R", desc:"Mức cản dòng, như chỗ ống bị hẹp. R = V ÷ I.", goto:"tools", gotoLabel:"Máy tính Ohm", key:"l1-p5"}]},
+  {label:"Đo kiểm", desc:"Đồng hồ kim VOM và đồng hồ số: đo áp song song, đo dòng nối tiếp, đọc đúng thang.", goto:"lesson2", gotoLabel:"Mở buổi 2", key:"l2-video",
+   children:[
+    {label:"Đồng hồ kim", desc:"DE-960TR: kim phản ứng nhanh, đọc hàng số theo dải đo.", goto:"lesson2", gotoLabel:"Mở buổi 2", key:"l2-p1"},
+    {label:"Đồng hồ số", desc:"ANENG M118A: số rõ ràng, chính xác, phản ứng chậm hơn kim.", goto:"lesson1", gotoLabel:"Mở buổi 1", key:"l1-p1"},
+    {label:"Biến áp", desc:"Đổi điện áp AC theo tỉ số vòng dây; đo áp ra bằng thang ACV.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Linh kiện", desc:"Giai đoạn 2 (sắp có): điện trở, tụ điện, diode, transistor, LED — nhận dạng và đo sống/chết.", goto:"roadmap", gotoLabel:"Xem lộ trình",
+   children:[
+    {label:"Tụ điện", desc:"Tích và phóng điện tích; tụ nguồn giữ điện lâu sau khi rút điện.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
+    {label:"LED", desc:"Đèn phát quang, luôn mắc điện trở hạn dòng nối tiếp.", goto:"tools", gotoLabel:"Tính điện trở LED", key:"l1-p2"}]},
+  {label:"Mạch cơ bản", desc:"Giai đoạn 3 (sắp có): mạch nguồn, khuếch đại, dao động — từng khối mạch làm nhiệm vụ gì.", goto:"roadmap", gotoLabel:"Xem lộ trình", children:[]},
+  {label:"Nguồn xung & sửa bo", desc:"Giai đoạn 4 (sắp có): cấu tạo bo nguồn xung, quy trình kiểm tra, pan bệnh thực tế, hướng inverter.", goto:"books", gotoLabel:"Sách nguồn xung", children:[]}
+ ]},
+ l1: {center:"Buổi 1", branches:[
+  {label:"An toàn điện", desc:"Xả tụ trước khi chạm bo; thử mạch qua bóng đèn nối tiếp.", goto:"lesson1", gotoLabel:"Ôn buổi 1", key:"l1-video",
+   children:[
+    {label:"Xả tụ", desc:"Xả qua điện trở/bóng đèn, không chập bằng tua vít.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
+    {label:"Đèn sáng rực = chập", desc:"Đèn gánh điện áp, giới hạn dòng, bảo vệ bo.", goto:"lesson1", gotoLabel:"Ôn buổi 1"}]},
+  {label:"Ba đại lượng", desc:"Điện áp V, dòng điện I, điện trở R — ví dụ ống nước.", goto:"glossary", gotoLabel:"Tra thuật ngữ",
+   children:[
+    {label:"V = áp lực", desc:"Sức đẩy của điện, đơn vị vôn.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
+    {label:"I = lượng nước", desc:"Điện chạy qua mỗi giây, đơn vị ampe.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
+    {label:"R = ống hẹp", desc:"Mức cản dòng, đơn vị ôm Ω.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Định luật Ohm", desc:"V = I × R. Tính điện trở hạn dòng cho LED: R = (V nguồn − V LED) ÷ I.", goto:"tools", gotoLabel:"Máy tính Ohm", key:"l1-p4",
+   children:[
+    {label:"LED đỏ 2V", desc:"Pin 4,5V, dòng 10mA → R = 250Ω, chọn 270Ω hoặc 330Ω.", goto:"tools", gotoLabel:"Tính thử", key:"l1-p2"}]},
+  {label:"Bo nguồn xung", desc:"Thầy Điệp thực hành: xả tụ, cấp điện qua đèn nối tiếp, phán đoán chập.", goto:"books", gotoLabel:"Sách nguồn xung", children:[]},
+  {label:"Thực hành", desc:"Đo áp hộp pin, lắp LED + 330Ω, đo áp từng linh kiện, tính dòng.", goto:"lesson1", gotoLabel:"Làm thực hành", key:"l1-p3", children:[]}
+ ]},
+ l2: {center:"Buổi 2", branches:[
+  {label:"Đồng hồ kim VOM", desc:"Đo V–Ω–mA bằng kim chỉ thị; cuộn dây trong từ trường làm kim quay.", goto:"lesson2", gotoLabel:"Ôn buổi 2", key:"l2-video",
+   children:[
+    {label:"Thang Ω ngược", desc:"0Ω bên phải, vạch không đều vì dòng tỉ lệ nghịch với điện trở.", goto:"lesson2", gotoLabel:"Đọc chuyên sâu"}]},
+  {label:"Đo điện áp", desc:"DCV cho pin/nguồn một chiều, ACV cho điện lưới/biến áp. Chọn dải lớn hơn giá trị cần đo.", goto:"lesson2", gotoLabel:"Ôn buổi 2", key:"l2-p1",
+   children:[
+    {label:"Đọc thang đo", desc:"Dải nào đọc hàng số đó; mắt nhìn thẳng góc tránh lệch thị sai.", goto:"lesson2", gotoLabel:"Ví dụ mẫu", key:"l2-p4"}]},
+  {label:"Áp song song", desc:"Đo áp mắc song song với linh kiện, mạch giữ nguyên.", goto:"glossary", gotoLabel:"Tra thuật ngữ", children:[]},
+  {label:"Dòng nối tiếp", desc:"Đo dòng phải ngắt mạch, mắc đồng hồ nối tiếp. Mắc song song thang dòng là chập.", goto:"glossary", gotoLabel:"Tra thuật ngữ", children:[]},
+  {label:"Biến áp", desc:"Đổi áp AC theo tỉ số vòng dây; đo áp thứ cấp bằng ACV.", goto:"glossary", gotoLabel:"Tra thuật ngữ", children:[]},
+  {label:"Bài về nhà", desc:"Đo từng viên pin, gom bo mạch cũ cho các buổi sau.", goto:"lesson2", gotoLabel:"Làm thực hành", key:"l2-p5", children:[]}
+ ]}
+};
+var mmView = document.getElementById("mm-view");
+var mmState = {map:"all", scale:1, tx:0, ty:0, selected:null};
+function mmEsc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function mmNode(x, y, w, label, cls, data){
+  var words = label.split(" "), lines = [""];
+  words.forEach(function(word){
+    var cur = lines[lines.length-1];
+    if((cur + " " + word).trim().length > 12 && cur) lines.push(word);
+    else lines[lines.length-1] = (cur + " " + word).trim();
+  });
+  var h = Math.max(58, lines.length * 23 + 20);
+  var text = lines.map(function(line, i){
+    return '<tspan x="'+x+'" dy="'+(i===0 ? -(lines.length-1)*11.5+7 : 23)+'">'+mmEsc(line)+'</tspan>';
+  }).join("");
+  return {h:h, svg:'<g class="mm-node '+cls+'" data-mm-node="'+data+'" transform="translate(0,0)">'
+    + '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="14"></rect>'
+    + '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="19">'+text+'</text></g>'};
+}
+function renderMindmap(){
+  var map = MINDMAPS[mmState.map];
+  var W = 620, H = 830, cx = W/2, cy = H/2;
+  var lines = "", nodes = "", registry = [];
+  function register(node){ registry.push(node); return registry.length - 1; }
+  var centerIdx = register({label:map.center, desc:"Chạm các nhánh xung quanh để xem từng phần. Nút xanh lá là phần đã học xong.", goto:"roadmap", gotoLabel:"Xem lộ trình học"});
+  map.branches.forEach(function(branch, bi){
+    var angle = (bi / map.branches.length) * Math.PI * 2 - Math.PI/2;
+    var bx = cx + Math.cos(angle) * 178, by = cy + Math.sin(angle) * 298;
+    lines += '<path class="mm-line" d="M'+cx+','+cy+' Q'+(cx+Math.cos(angle)*92)+','+(cy+Math.sin(angle)*152)+' '+bx+','+by+'"/>';
+    (branch.children || []).forEach(function(child, ci){
+      var spread = (ci - ((branch.children.length - 1) / 2)) * 0.62;
+      var ca = angle + spread;
+      var kx = bx + Math.cos(ca) * 118, ky = by + Math.sin(ca) * 122;
+      kx = Math.max(82, Math.min(W - 82, kx));
+      ky = Math.max(40, Math.min(H - 40, ky));
+      lines += '<path class="mm-line" d="M'+bx+','+by+' L'+kx+','+ky+'"/>';
+      var idx = register(child);
+      var learned = child.key && store.checks[child.key];
+      nodes += mmNode(kx, ky, 152, child.label, learned ? "learned" : "", idx).svg;
+    });
+    var bIdx = register(branch);
+    var bLearned = branch.key && store.checks[branch.key];
+    nodes += mmNode(bx, by, 172, branch.label, "branch" + (bLearned ? " learned" : ""), bIdx).svg;
+  });
+  nodes += mmNode(cx, cy, 184, map.center, "center", centerIdx).svg;
+  mmView.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mindmap '+mmEsc(map.center)+'">'
+    + '<g id="mm-root" transform="translate('+mmState.tx+','+mmState.ty+') scale('+mmState.scale+')">'
+    + lines + nodes + '</g></svg>';
+  mmView.querySelectorAll("[data-mm-node]").forEach(function(el){
+    el.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var node = registry[+el.getAttribute("data-mm-node")];
+      mmView.querySelectorAll(".mm-node.selected").forEach(function(n){ n.classList.remove("selected"); });
+      el.classList.add("selected");
+      document.getElementById("mm-detail-title").textContent = node.label;
+      document.getElementById("mm-detail-text").textContent = node.desc || "";
+      var actions = document.getElementById("mm-detail-actions");
+      actions.innerHTML = node.goto
+        ? '<button type="button" class="bigbtn" data-goto="'+node.goto+'">'+(node.gotoLabel || "Mở bài liên quan")+'</button>' : "";
+    });
+  });
+}
+function mmApplyTransform(){
+  var root = document.getElementById("mm-root");
+  if(root) root.setAttribute("transform", "translate("+mmState.tx+","+mmState.ty+") scale("+mmState.scale+")");
+}
+document.getElementById("mm-tabs").addEventListener("click", function(e){
+  var b = e.target.closest("[data-mm]");
+  if(!b) return;
+  mmState.map = b.getAttribute("data-mm");
+  mmState.scale = 1; mmState.tx = 0; mmState.ty = 0;
+  document.querySelectorAll("#mm-tabs button").forEach(function(x){
+    x.classList.toggle("active", x.getAttribute("data-mm") === mmState.map);
+  });
+  renderMindmap();
+});
+document.getElementById("mm-zoom-in").addEventListener("click", function(){
+  mmState.scale = Math.min(2.6, mmState.scale * 1.25); mmApplyTransform();
+});
+document.getElementById("mm-zoom-out").addEventListener("click", function(){
+  mmState.scale = Math.max(0.55, mmState.scale / 1.25); mmApplyTransform();
+});
+document.getElementById("mm-reset").addEventListener("click", function(){
+  mmState.scale = 1; mmState.tx = 0; mmState.ty = 0; mmApplyTransform();
+});
+(function(){
+  var dragging = false, lastX = 0, lastY = 0, moved = 0;
+  mmView.addEventListener("pointerdown", function(e){
+    dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
+    mmView.setPointerCapture(e.pointerId);
+  });
+  mmView.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    if(moved > 6){
+      var rect = mmView.getBoundingClientRect();
+      mmState.tx += dx * (620 / rect.width);
+      mmState.ty += dy * (830 / rect.height);
+      lastX = e.clientX; lastY = e.clientY;
+      mmApplyTransform();
+    }
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    mmView.addEventListener(ev, function(){ dragging = false; });
+  });
+})();
+renderMindmap();
+/* nút mindmap đổi màu khi tiến độ thay đổi */
+var _refreshProgress = refreshProgress;
+refreshProgress = function(){ _refreshProgress(); renderMindmap(); };
+
+/* mở đúng trang theo hash khi tải lại */
+(function(){
+  var h = (location.hash || "").replace("#","");
+  if(["home","roadmap","lesson1","lesson2","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
+    gotoPage(h);
+  }
+})();
+</script>
+</body>
+</html>
