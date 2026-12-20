@@ -11,7 +11,7 @@
   --bg:#eef2f6; --panel:#ffffff; --panel2:#f4f7fa; --ink:#14202e; --muted:#5b6b7c;
   --line:#d7e0ea; --navy:#0d2b45; --blue:#1463a5; --cyan:#0e8fa8; --amber:#e8a00c;
   --amber-soft:#fdf3dc; --green:#178a4c; --green-soft:#e2f4e9; --red:#c0392b; --red-soft:#fdecea;
-  --chip:#e6eef6; --shadow:0 2px 14px rgba(13,43,69,.10); --radius:16px;
+  --chip:#e6eef6; --shadow:0 2px 14px rgba(13,43,69,.10); --radius:16px; --nav-offset:138px;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -55,14 +55,15 @@ header.hero::after{content:"";position:absolute;inset:auto -40px -70px auto;widt
 nav.tabs{position:sticky;top:0;z-index:50;background:var(--bg);
   border-bottom:1px solid var(--line);padding:10px 0 8px}
 nav.tabs .row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 16px;max-width:880px;margin:0 auto}
-@media(min-width:760px){nav.tabs .row{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:760px){:root{--nav-offset:80px} nav.tabs .row{grid-template-columns:repeat(8,1fr)}}
 nav.tabs button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
   font:inherit;font-size:14.5px;font-weight:700;line-height:1.25;padding:8px 4px;border-radius:12px;cursor:pointer}
 nav.tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
 @media (prefers-color-scheme:dark){nav.tabs button.active{background:var(--blue);border-color:var(--blue);color:#06121e}}
 
 /* ---------- generic ---------- */
-section.page{display:none;padding-top:22px}
+section.page{display:none;padding-top:22px;scroll-margin-top:var(--nav-offset)}
+.card,.mm-branch-panel,.mm-inline-detail{scroll-margin-top:var(--nav-offset)}
 section.page.active{display:block}
 h2.sec{font-size:26px;margin:6px 0 4px;line-height:1.3}
 p.lead{color:var(--muted);margin:0 0 18px}
@@ -205,38 +206,131 @@ table.tbl th{background:var(--chip)}
   border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
 .calc-out{font-size:19px;font-weight:800;text-align:center;background:var(--chip);
   border-radius:12px;padding:16px;margin-top:14px;min-height:60px}
-/* mindmap */
+/* mindmap: nút HTML thật, mở ngay dưới nhánh — không kéo/phóng */
 .mm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .mm-tabs button{font:inherit;font-weight:800;font-size:15.5px;padding:12px 6px;border-radius:12px;
   border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .mm-tabs button.active{border-color:var(--blue);background:var(--chip);color:var(--blue)}
-.mm-stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow);overflow:hidden}
-.mm-tools{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.mm-tools button{font:inherit;font-weight:800;font-size:17px;min-width:48px;padding:8px 14px;border-radius:10px;
-  border:2px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
-.mm-tools span{color:var(--muted);font-size:14.5px}
-.mm-view{height:min(74vh,620px);touch-action:none;cursor:grab;background:
-  radial-gradient(circle,var(--line) 1.2px,transparent 1.3px) 0 0/26px 26px,var(--panel2)}
-.mm-view:active{cursor:grabbing}
-.mm-view svg{width:100%;height:100%;display:block}
-.mm-node{cursor:pointer}
-.mm-node rect{fill:var(--panel);stroke:var(--blue);stroke-width:2}
-.mm-node text{fill:var(--ink);font-weight:700;pointer-events:none}
-.mm-node.branch rect{fill:var(--navy);stroke:var(--navy)}
-.mm-node.branch text{fill:#fff}
-.mm-node.center rect{fill:var(--amber);stroke:#b97e00}
-.mm-node.center text{fill:#2a1d00;font-weight:800}
-.mm-node.learned rect{fill:var(--green-soft);stroke:var(--green)}
-.mm-node.selected rect{stroke:var(--amber);stroke-width:4}
-.mm-line{stroke:var(--muted);stroke-width:2;fill:none;opacity:.65}
-.mm-detail{margin-top:14px}
+.mm-board{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px 14px 16px;margin:12px 0 16px;
+  background-image:radial-gradient(circle,var(--line) 1.1px,transparent 1.2px);background-size:26px 26px}
+.mm-center{max-width:360px;margin:0 auto;text-align:center;background:var(--amber);color:#2a1d00;
+  border:2px solid #b97e00;border-radius:16px;padding:14px 18px;font-size:22px;font-weight:800;line-height:1.3;
+  box-shadow:var(--shadow);position:relative;z-index:1}
+.mm-center small{display:block;font-size:14.5px;font-weight:700;margin-top:3px}
+.mm-connector{width:3px;height:28px;background:var(--muted);opacity:.55;margin:0 auto;border-radius:3px}
+.mm-branches{display:grid;gap:12px;align-items:start}
+@media(min-width:700px){.mm-branches{grid-template-columns:1fr 1fr}}
+.mm-branch-wrap{min-width:0}
+.mm-branch-btn,.mm-child-btn{width:100%;font:inherit;text-align:left;cursor:pointer;
+  display:flex;align-items:center;gap:12px;border-radius:16px;line-height:1.35}
+.mm-branch-btn{min-height:76px;padding:14px 14px 14px 18px;background:var(--navy);color:#fff;
+  border:3px solid var(--navy);box-shadow:var(--shadow)}
+.mm-branch-btn.learned{background:var(--green);border-color:var(--green)}
+.mm-branch-btn[aria-expanded="true"]{border-color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber),var(--shadow)}
+.mm-node-main{flex:1;min-width:0}
+.mm-node-title{display:block;font-size:19px;font-weight:800;overflow-wrap:anywhere}
+.mm-node-meta{display:block;font-size:14.5px;font-weight:600;opacity:.82;margin-top:2px}
+.mm-chevron{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#2a1d00;font-size:25px;font-weight:800;line-height:1}
+.mm-branch-panel{margin:10px 0 2px 18px;padding:14px;background:var(--panel2);
+  border:2px solid var(--line);border-radius:16px;position:relative}
+.mm-branch-panel::before{content:"";position:absolute;left:-20px;top:-12px;width:18px;height:34px;
+  border-left:3px solid var(--muted);border-bottom:3px solid var(--muted);border-bottom-left-radius:14px;opacity:.55}
+.mm-branch-panel>p{margin:0 0 12px}
+.mm-children{display:grid;gap:9px}
+.mm-child-btn{min-height:64px;padding:11px 12px 11px 16px;background:var(--panel);color:var(--ink);
+  border:2px solid var(--blue)}
+.mm-child-btn.learned{background:var(--green-soft);border-color:var(--green)}
+.mm-child-btn[aria-expanded="true"]{border-color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber)}
+.mm-child-btn .mm-node-title{font-size:17.5px}
+.mm-child-btn .mm-node-meta{color:var(--muted);opacity:1}
+.mm-child-btn .mm-chevron{flex-basis:36px;width:36px;height:36px;font-size:21px;background:var(--chip);color:var(--blue)}
+.mm-inline-detail{background:var(--amber-soft);border:2px solid var(--amber);border-radius:14px;
+  padding:14px;margin:2px 0 4px 18px}
+.mm-inline-detail h3{margin:0 0 5px;font-size:19px;line-height:1.35}
+.mm-inline-detail p{margin:0 0 12px}
+.mm-branch-panel>.bigbtn{margin-top:12px}
+.mm-branch-btn:focus-visible,.mm-child-btn:focus-visible,.mm-tabs button:focus-visible{
+  outline:4px solid var(--amber);outline-offset:2px}
 .book-card{cursor:pointer}
 .book-detail{display:none}
 .book-detail.show{display:block}
 .readalong{background:var(--amber-soft);border:1px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
 .readalong b:first-child{display:block;margin-bottom:6px}
 .readalong ul{margin:6px 0;padding-left:22px}
+
+/* ---------- hình minh họa & mô phỏng ---------- */
+.fig{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{color:var(--muted);font-size:15px;margin:8px 0 0;text-align:center}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chipbtn{font:inherit;font-weight:700;font-size:15.5px;line-height:1.3;padding:10px 14px;border-radius:999px;
+  border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chipbtn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.chipbtn.active{background:var(--blue);border-color:var(--blue);color:#06121e}}
+.chipbtn.danger.active{background:var(--red);border-color:var(--red);color:#fff}
+.chip-label{font-weight:800;margin:14px 0 2px}
+.readout{border-radius:12px;padding:14px 16px;margin:12px 0;font-size:17px;background:var(--chip);border:1px solid var(--line)}
+.readout.good{background:var(--green-soft);border-color:var(--green)}
+.readout.warn{background:var(--amber-soft);border-color:var(--amber)}
+.readout.bad{background:var(--red-soft);border-color:var(--red)}
+.readout b.big{display:block;font-size:25px;line-height:1.3}
+.panels{display:grid;gap:12px;margin:12px 0}
+@media(min-width:640px){.panels.c2{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){.panels.c3{grid-template-columns:repeat(3,1fr)}}
+.panel{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel h5{margin:0 0 8px;font-size:17.5px;line-height:1.35}
+.panel p{margin:6px 0;font-size:15.5px}
+.panel svg{width:100%;height:auto;display:block}
+.badge-ok,.badge-no{display:inline-block;font-weight:800;font-size:14px;padding:2px 11px;border-radius:999px;margin-bottom:8px}
+.badge-ok{background:var(--green-soft);color:var(--green)}
+.badge-no{background:var(--red-soft);color:var(--red)}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer}
+.slider-row{margin:6px 0}
+.slider-row label{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.slider-row label output{color:var(--blue);font-size:19px}
+.voltbar{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0;
+  font-weight:800;text-align:center;font-size:15.5px}
+.voltbar div{padding:10px 4px;line-height:1.35}
+.steps-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0}
+.stepbox{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-size:14.5px;font-weight:700;line-height:1.35}
+.stepbox .n{display:flex;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:var(--blue);color:#fff;
+  align-items:center;justify-content:center;font-size:16px;font-weight:800}
+.path-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 18px}
+.path-strip .st{flex:1 1 130px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-weight:800;line-height:1.35}
+.path-strip .st small{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:3px}
+.path-strip .st.now{border-color:var(--amber);background:var(--amber-soft)}
+.path-strip .arr{align-self:center;color:var(--muted);font-weight:800}
+.book-flex{display:flex;gap:16px;align-items:flex-start}
+.book-cover{flex:0 0 94px;height:136px;border-radius:5px 12px 12px 5px;color:#fff;padding:14px 10px 10px 16px;
+  font-weight:800;font-size:14.5px;line-height:1.4;letter-spacing:.02em;position:relative;overflow:hidden;
+  box-shadow:inset 6px 0 0 rgba(0,0,0,.28),var(--shadow)}
+.book-cover::after{content:"";position:absolute;left:16px;right:10px;bottom:14px;height:3px;background:rgba(255,255,255,.75);border-radius:3px;
+  box-shadow:0 -9px 0 rgba(255,255,255,.35)}
+.book-main{flex:1;min-width:0}
+@media(max-width:480px){.book-cover{flex-basis:76px;height:114px;font-size:12.5px;padding-left:13px}}
+.tri-seg{cursor:pointer}
+.tri-seg polygon{fill:var(--chip);stroke:var(--blue);stroke-width:2.5}
+.tri-seg text{fill:var(--ink);font-weight:800;pointer-events:none}
+.tri-seg.active polygon{fill:var(--amber);stroke:#b97e00}
+.tri-seg.active text{fill:#2a1d00}
+.legendrow{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0;font-size:15px;color:var(--muted)}
+.legendrow i{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px;border:2px solid var(--line)}
+.meter-wrap{max-width:560px;margin:6px auto}
+.meter-wrap svg{width:100%;height:auto;display:block}
+.callouts{display:grid;gap:7px;margin:12px 0}
+@media(min-width:640px){.callouts{grid-template-columns:1fr 1fr}}
+.callouts div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15.5px}
+.callouts b{display:inline-flex;width:25px;height:25px;border-radius:50%;background:var(--amber);color:#2a1d00;
+  align-items:center;justify-content:center;margin-right:8px;font-size:14px}
+.read-opts{display:grid;gap:9px;margin:12px 0}
+@media(min-width:640px){.read-opts{grid-template-columns:repeat(3,1fr)}}
+.read-opts button{text-align:center;font:inherit;font-size:19px;font-weight:800;padding:14px 8px;border-radius:12px;
+  border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.read-opts button.right{border-color:var(--green);background:var(--green-soft)}
+.read-opts button.wrong{border-color:var(--red);background:var(--red-soft)}
+
 footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10px}
 .selfq details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0;background:var(--panel2)}
 .selfq summary{font-weight:700;cursor:pointer;padding:10px 0}
@@ -285,14 +379,15 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <h2 class="sec" style="margin-top:26px">Bài học theo buổi</h2>
-  <p class="lead">Học lần lượt buổi 1 rồi buổi 2. Mỗi buổi: xem video → đọc ôn tập → chạm thuật ngữ chưa hiểu → thực hành → trắc nghiệm.</p>
+  <p class="lead">Học lần lượt buổi 1 rồi buổi 2. Mỗi buổi đi theo 5 bước dưới đây — bước nhìn hình và thử mô phỏng là bước giúp hiểu nhanh nhất, đừng bỏ qua.</p>
+  <div class="steps-strip" aria-label="Năm bước học mỗi buổi"><div class="stepbox"><span class="n">1</span>Xem video</div><div class="stepbox"><span class="n">2</span>Nhìn hình · thử mô phỏng</div><div class="stepbox"><span class="n">3</span>Chạm thuật ngữ chưa hiểu</div><div class="stepbox"><span class="n">4</span>Thực hành với đồ nghề</div><div class="stepbox"><span class="n">5</span>Trắc nghiệm 10 câu</div></div>
 
   <a class="card lesson-card" href="#" data-goto="lesson1">
     <div class="head">
       <div class="lesson-num">1</div>
       <div>
         <h3>An toàn điện · Đại lượng điện · Định luật Ohm</h3>
-        <p class="meta">Buổi 14/12 · Video + ôn tập + thực hành + trắc nghiệm 10 câu</p>
+        <p class="meta">Buổi 14/12 · Video + mô phỏng mạch LED + hình ống nước + thực hành + trắc nghiệm</p>
       </div>
     </div>
     <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson1">Chưa làm trắc nghiệm</span></div>
@@ -303,7 +398,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <div class="lesson-num">2</div>
       <div>
         <h3>Đồng hồ kim VOM · Đo điện áp · Đọc thang đo</h3>
-        <p class="meta">Buổi 16/12 · Video + ôn tập + thực hành + trắc nghiệm 10 câu</p>
+        <p class="meta">Buổi 16/12 · Video + đồng hồ kim mô phỏng đo thật + bài tập đọc kim + thực hành</p>
       </div>
     </div>
     <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson2">Chưa làm trắc nghiệm</span></div>
@@ -332,13 +427,14 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="note info"><b>Cách học hiệu quả nhất</b>
-  Xem video một lượt không cần hiểu hết. Sau đó đọc phần ôn tập, chạm vào từng thuật ngữ để xem giải thích kiểu ống nước. Cuối cùng làm thực hành trên breadboard và trắc nghiệm — sai câu nào đọc kỹ giải thích câu đó.</div>
+  Xem video một lượt không cần hiểu hết. Sau đó thử ngay phần mô phỏng bằng hình (kéo thanh trượt, đổi thang đo, xem kim chạy), chạm vào từng thuật ngữ chưa hiểu, rồi mới thực hành trên breadboard và làm trắc nghiệm — sai câu nào đọc kỹ giải thích câu đó.</div>
 </section>
 
 <!-- ================= LỘ TRÌNH ================= -->
 <section class="page" id="page-roadmap">
   <h2 class="sec">Lộ trình học toàn khóa</h2>
   <p class="lead">Bốn giai đoạn đi từ nền tảng đến sửa bo mạch. Mỗi giai đoạn ghi rõ mục tiêu, buổi học tương ứng, bài thực hành và điều kiện để qua giai đoạn sau.</p>
+  <div class="path-strip" aria-label="Bốn giai đoạn học"><div class="st now">1 · Nền tảng<small>an toàn · Ohm · đồng hồ đo</small></div><span class="arr">→</span><div class="st">2 · Linh kiện<small>điện trở · tụ · diode · transistor</small></div><span class="arr">→</span><div class="st">3 · Mạch cơ bản<small>nguồn · khuếch đại · dao động</small></div><span class="arr">→</span><div class="st">4 · Nguồn xung<small>sửa bo mạch · inverter</small></div></div>
 
   <div class="stage now">
     <span class="dot"></span>
@@ -409,6 +505,10 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   <span class="tag">Giai đoạn 1 · Nền tảng</span><span class="tag amber">Buổi 14/12</span>
   <h2 class="sec">Buổi 1 — An toàn điện, đại lượng điện, định luật Ohm</h2>
   <p class="lead">Buổi đầu tiên của khóa: cách làm việc an toàn với mạch điện, ba đại lượng điện cơ bản nhất và định luật Ohm — công thức dùng suốt nghề sửa chữa. Cuối buổi có phần thầy Điệp thực hành trên bo nguồn xung.</p>
+  <div class="btnrow" aria-label="Bắt đầu học buổi 1">
+    <button type="button" class="bigbtn" data-scroll="l1-video-card">▶ Xem video buổi 1</button>
+    <button type="button" class="bigbtn ghost" data-scroll="l1-sim-card">Nhìn hình · thử mạch LED</button>
+  </div>
 
   <div class="card">
     <h3>Mục tiêu bài học</h3>
@@ -430,47 +530,166 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
   </div>
 
-  <div class="card">
+  <div class="card" id="l1-video-card">
     <h3>1 · Xem video buổi 1</h3>
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/he45lZaIHTE" title="Video buổi 1 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/he45lZaIHTE" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
     <label class="check" data-check="l1-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 1</b><span>Xem một lượt liền mạch trước, chưa cần hiểu hết mọi thuật ngữ.</span></span></label>
   </div>
 
+
+  <div class="card" id="l1-sim-card">
+    <h3>2 · Nhìn hình trước: ống nước và mạch LED</h3>
+    <p>Trước khi đọc chữ, anh nhìn hai hình này. Điện trong dây giống nước trong ống:</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 250" role="img" aria-label="Ví dụ ống nước: áp lực nước là điện áp, nước chảy là dòng điện, ống hẹp là điện trở">
+        <rect x="30" y="30" width="130" height="170" rx="10" fill="none" stroke="var(--blue)" stroke-width="4"/>
+        <rect x="38" y="78" width="114" height="114" rx="6" fill="#3d9bd6" opacity=".75"/>
+        <path d="M38 78 q18 -12 36 0 t36 0 t36 0" fill="none" stroke="#3d9bd6" stroke-width="5"/>
+        <text x="95" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">BỂ NƯỚC</text>
+        <text x="95" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">áp lực</text>
+        <text x="95" y="224" text-anchor="middle" font-size="18" font-weight="800" fill="var(--blue)">Điện áp V</text>
+        <rect x="160" y="118" width="150" height="44" fill="#3d9bd6" opacity=".45"/>
+        <path d="M185 140 h95 M262 128 l18 12 -18 12" fill="none" stroke="var(--blue)" stroke-width="5"/>
+        <text x="235" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="var(--blue)">Dòng điện I</text>
+        <text x="235" y="196" text-anchor="middle" font-size="16" fill="var(--muted)">nước chảy qua ống</text>
+        <path d="M310 118 L370 132 L370 148 L310 162 Z" fill="var(--amber)" opacity=".85"/>
+        <rect x="370" y="132" width="60" height="16" fill="#3d9bd6" opacity=".45"/>
+        <path d="M430 132 L490 118 L490 162 L430 148 Z" fill="var(--amber)" opacity=".85"/>
+        <text x="400" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="#9a6a00">Điện trở R</text>
+        <text x="400" y="196" text-anchor="middle" font-size="16" fill="var(--muted)">chỗ ống bị hẹp</text>
+        <rect x="490" y="118" width="130" height="44" fill="#3d9bd6" opacity=".45"/>
+        <path d="M515 140 h70 M567 128 l18 12 -18 12" fill="none" stroke="var(--blue)" stroke-width="5"/>
+        <g fill="#3d9bd6"><circle cx="640" cy="128" r="7"/><circle cx="652" cy="146" r="6"/><circle cx="638" cy="162" r="5"/></g>
+        <text x="575" y="196" text-anchor="middle" font-size="16" fill="var(--muted)">nước ra ít hay nhiều</text>
+      </svg>
+      <p class="figcap">Áp lực càng cao nước phun càng mạnh · ống càng hẹp nước chảy càng ít. Điện cũng vậy: <b>I = V ÷ R</b>.</p>
+    </div>
+
+    <h4>Thử ngay: kéo thanh trượt, xem LED sáng thế nào</h4>
+    <p>Mạch thật anh sẽ lắp ở phần thực hành: hộp pin → điện trở → LED đỏ (cần 2V). Kéo thử áp nguồn và điện trở, nhìn độ sáng LED và dòng điện thay đổi.</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 270" role="img" aria-label="Mạch pin nối tiếp điện trở và LED">
+        <circle id="sim-glow" cx="545" cy="72" r="58" fill="#ffd23e" opacity=".55"/>
+        <path d="M120 210 V72 H300" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M420 72 H545" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M545 112 V210 H120" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="78" y="150" width="84" height="86" rx="10" fill="var(--navy)"/>
+        <text x="120" y="188" text-anchor="middle" font-size="19" font-weight="800" fill="#ffd873" id="sim-batt">4,5V</text>
+        <text x="120" y="214" text-anchor="middle" font-size="14" fill="#cfe2f2">hộp pin</text>
+        <text x="152" y="140" font-size="24" font-weight="800" fill="var(--red)">+</text>
+        <text x="152" y="232" font-size="24" font-weight="800" fill="var(--muted)">−</text>
+        <path d="M300 72 l12 -20 l24 40 l24 -40 l24 40 l24 -40 l12 20" fill="none" stroke="#9a6a00" stroke-width="6" stroke-linejoin="round"/>
+        <text x="360" y="30" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)" id="sim-rlabel">Điện trở 330Ω</text>
+        <text x="360" y="132" text-anchor="middle" font-size="16" fill="var(--muted)" id="sim-vr">áp trên điện trở: 2,5V</text>
+        <path d="M522 50 L568 50 L545 92 Z" fill="#e23b2e"/>
+        <rect x="520" y="96" width="50" height="9" fill="#e23b2e"/>
+        <path d="M585 38 l22 -16 M592 62 h26 M585 86 l22 14" stroke="#e8a00c" stroke-width="5" stroke-linecap="round"/>
+        <text x="545" y="152" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">LED đỏ 2V</text>
+        <text x="545" y="176" text-anchor="middle" font-size="15" fill="var(--muted)">chân dài là cực +</text>
+        <path d="M250 210 h70 M302 198 l18 12 -18 12" fill="none" stroke="var(--blue)" stroke-width="5"/>
+        <text x="285" y="248" text-anchor="middle" font-size="17" font-weight="800" fill="var(--blue)" id="sim-ilabel">dòng I = 7,6 mA</text>
+      </svg>
+    </div>
+    <div class="slider-row">
+      <label for="sim-v">Áp nguồn (hộp pin) <output id="sim-v-out">4,5 V</output></label>
+      <input type="range" id="sim-v" min="3" max="9" step="0.5" value="4.5">
+    </div>
+    <div class="slider-row">
+      <label for="sim-r">Điện trở hạn dòng <output id="sim-r-out">330 Ω</output></label>
+      <input type="range" id="sim-r" min="100" max="1000" step="10" value="330">
+    </div>
+    <div class="readout good" id="sim-readout" role="status"></div>
+    <label class="check" data-check="l1-sim"><input type="checkbox"><span class="t"><b>Đã kéo thử mô phỏng mạch LED</b><span>Thử ít nhất: tăng áp nguồn, tăng điện trở, và kéo điện trở nhỏ nhất để thấy cảnh báo quá dòng.</span></span></label>
+  </div>
+
   <div class="card">
-    <h3>2 · Nội dung chính</h3>
+    <h3>3 · Nội dung chính</h3>
 
-    <h4>2.1 An toàn điện — việc đầu tiên của người thợ</h4>
+    <h4>3.1 An toàn điện — việc đầu tiên của người thợ</h4>
     <p>Bo mạch đã rút điện <b>chưa chắc đã hết điện</b>. Tụ điện lớn ở phần nguồn (tụ lọc nguồn) giữ điện tích rất lâu, chạm tay vào hai chân tụ có thể bị giật mạnh và làm hỏng linh kiện. Vì vậy trước khi đo kiểm hay tháo linh kiện, thợ luôn <b>xả tụ</b>: dùng điện trở công suất hoặc bóng đèn nối hai chân tụ để điện tích thoát ra từ từ, tuyệt đối không chập hai chân tụ bằng tua vít (tia lửa, hỏng tụ, nguy hiểm).</p>
-    <p>Khi cấp điện thử một bo mạch chưa rõ sống/chết, thợ mắc <b>bóng đèn sợi đốt nối tiếp</b> với nguồn vào. Nếu bo bị chập, bóng đèn sáng rực và "gánh" hết điện áp, dòng qua bo bị giới hạn nên không cháy nổ thêm. Nếu bo bình thường, đèn chỉ sáng mờ rồi tắt.</p>
+    <div class="panels c2">
+      <div class="panel"><span class="badge-ok">ĐÚNG · xả qua điện trở</span>
+        <svg viewBox="0 0 320 190" role="img" aria-label="Xả tụ qua điện trở: điện tích thoát từ từ">
+          <path d="M70 30 v55 M250 30 v55" stroke="var(--ink)" stroke-width="5"/>
+          <path d="M35 92 h105 M180 92 h105" stroke="var(--blue)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M70 100 v45 h55 M250 100 v45 h-55" fill="none" stroke="var(--ink)" stroke-width="5"/>
+          <path d="M125 145 l10 -16 l20 32 l20 -32 l20 32 l10 -16" fill="none" stroke="#9a6a00" stroke-width="6" stroke-linejoin="round"/>
+          <text x="160" y="22" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">Tụ lọc nguồn</text>
+          <text x="160" y="186" text-anchor="middle" font-size="16" fill="var(--muted)">điện thoát từ từ qua điện trở</text>
+          <path d="M95 118 q10 10 0 20 M225 118 q-10 10 0 20" fill="none" stroke="var(--green)" stroke-width="4"/>
+        </svg>
+        <p>Nối điện trở (hoặc bóng đèn) vào hai chân tụ, chờ vài giây. An toàn cho người và tụ.</p></div>
+      <div class="panel"><span class="badge-no">SAI · chập bằng tua vít</span>
+        <svg viewBox="0 0 320 190" role="img" aria-label="Chập hai chân tụ bằng tua vít gây tia lửa, nguy hiểm">
+          <path d="M70 30 v55 M250 30 v55" stroke="var(--ink)" stroke-width="5"/>
+          <path d="M35 92 h105 M180 92 h105" stroke="var(--blue)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M55 150 L265 108" stroke="#8a97a5" stroke-width="13" stroke-linecap="round"/>
+          <rect x="28" y="140" width="52" height="24" rx="9" transform="rotate(-11 54 152)" fill="#e23b2e"/>
+          <path d="M160 70 l10 22 l-20 4 l14 20 M205 62 l6 18 l-16 2 l10 16 M118 64 l-6 18 l16 2 l-10 16" fill="none" stroke="#e8a00c" stroke-width="5" stroke-linejoin="round"/>
+          <text x="160" y="22" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">Tụ lọc nguồn</text>
+          <text x="160" y="186" text-anchor="middle" font-size="16" fill="var(--red)">tia lửa · hỏng tụ · nguy hiểm</text>
+        </svg>
+        <p>Điện phóng ra trong tích tắc: tóe lửa, rỗ chân tụ, có thể giật và làm hỏng linh kiện quanh đó.</p></div>
+    </div>
 
-    <h4>2.2 Ba đại lượng điện cơ bản</h4>
+    <p>Khi cấp điện thử một bo mạch chưa rõ sống/chết, thợ mắc <b>bóng đèn sợi đốt nối tiếp</b> với nguồn vào. Nếu bo bị chập, bóng đèn sáng rực và "gánh" hết điện áp, dòng qua bo bị giới hạn nên không cháy nổ thêm. Nếu bo bình thường, đèn chỉ sáng mờ rồi tắt.</p>
+    <div class="fig">
+      <div class="chiprow" role="group" aria-label="Thử bóng đèn nối tiếp">
+        <button type="button" class="chipbtn active" data-bulb="good">Bo mạch bình thường</button>
+        <button type="button" class="chipbtn danger" data-bulb="short">Bo mạch bị chập</button>
+      </div>
+      <svg viewBox="0 0 680 240" role="img" aria-label="Bóng đèn mắc nối tiếp giữa nguồn và bo mạch">
+        <circle id="bulb-glow" cx="215" cy="88" r="62" fill="#ffd23e" opacity=".14"/>
+        <path d="M60 190 V88 H150" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M280 88 H430" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M545 130 V190 H60" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="22" y="150" width="76" height="66" rx="9" fill="var(--navy)"/>
+        <text x="60" y="180" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd873">NGUỒN</text>
+        <text x="60" y="202" text-anchor="middle" font-size="14" fill="#cfe2f2">điện vào</text>
+        <circle cx="215" cy="88" r="42" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path id="bulb-filament" d="M192 108 q8 -34 16 0 q8 -34 15 0 q8 -34 15 0" fill="none" stroke="#8a97a5" stroke-width="5"/>
+        <path d="M198 122 h34 M202 134 h26" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        <text x="215" y="168" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">Bóng đèn nối tiếp</text>
+        <rect x="430" y="48" width="230" height="86" rx="12" fill="var(--panel)" stroke="var(--blue)" stroke-width="4"/>
+        <circle cx="478" cy="82" r="17" fill="none" stroke="var(--blue)" stroke-width="4"/>
+        <rect x="516" y="66" width="54" height="34" rx="5" fill="var(--chip)" stroke="var(--blue)" stroke-width="3"/>
+        <path d="M455 116 h180 M590 66 v34 M612 66 v34" stroke="var(--blue)" stroke-width="3"/>
+        <text x="545" y="162" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">Bo mạch cần thử</text>
+        <text id="bulb-state" x="340" y="226" text-anchor="middle" font-size="18" font-weight="800" fill="var(--green)">Đèn sáng mờ rồi tắt → bo có vẻ ổn</text>
+      </svg>
+      <p class="figcap">Chạm hai nút phía trên để thấy đèn báo hai tình trạng. Đây là "cầu chì thông minh" của người thợ.</p>
+    </div>
+
+
+    <h4>3.2 Ba đại lượng điện cơ bản</h4>
     <p>Mọi mạch điện đều xoay quanh ba đại lượng: <b>điện áp (V)</b> là "sức đẩy" làm điện chạy, <b>dòng điện (I)</b> là lượng điện chạy qua trong một giây, <b>điện trở (R)</b> là mức cản trở dòng điện. Đơn vị lần lượt là vôn (V), ampe (A) và ôm (Ω).</p>
 
-    <h4>2.3 Định luật Ohm</h4>
+    <h4>3.3 Định luật Ohm</h4>
     <div class="formula">V = I × R<small>Điện áp = Dòng điện × Điện trở</small></div>
     <p>Ba cách dùng: biết dòng và trở thì nhân ra áp <b>V = I × R</b>; biết áp và trở thì <b>I = V ÷ R</b>; biết áp và dòng thì <b>R = V ÷ I</b>. Đây là công thức tính điện trở hạn dòng cho LED, ước lượng dòng qua tải, và kiểm tra số đo trên mạch có hợp lý không.</p>
 
-    <h4>2.4 Thực hành bo nguồn xung với thầy Điệp</h4>
+    <h4>3.4 Thực hành bo nguồn xung với thầy Điệp</h4>
     <p>Phần cuối video, thầy Điệp thao tác trên bo nguồn xung thật: xả tụ nguồn, cấp điện qua bóng đèn nối tiếp, quan sát hiện tượng đèn sáng để phán đoán bo có chập hay không trước khi đo sâu hơn. Đây là quy trình anh sẽ dùng lại ở giai đoạn 4.</p>
   </div>
 
   <div class="card">
-    <h3>3 · Thuật ngữ buổi 1 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <h3>4 · Thuật ngữ buổi 1 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
     <div data-terms="l1"></div>
   </div>
 
   <div class="card">
-    <h3>4 · Ví dụ tính toán mẫu</h3>
+    <h3>5 · Ví dụ tính toán mẫu</h3>
     <p><b>Bài toán:</b> Hộp pin 4,5V cấp cho LED đỏ. LED đỏ cần khoảng 2V, dòng qua LED muốn là 10mA (0,01A). Cần điện trở hạn dòng bao nhiêu ôm?</p>
     <div class="step"><span class="n">1</span><span class="t"><b>Áp rơi trên điện trở</b>Pin 4,5V trừ phần LED dùng 2V, còn lại trên điện trở: 4,5 − 2 = <b>2,5V</b>.</span></div>
+    <div class="voltbar" aria-label="Pin 4,5 vôn chia thành 2,5 vôn trên điện trở và 2 vôn trên LED"><div style="flex:2.5;background:var(--amber-soft)">Điện trở giữ 2,5V</div><div style="flex:2;background:var(--red-soft)">LED dùng 2V</div></div><p style="text-align:center;color:var(--muted);margin-top:-4px">Cộng lại đúng bằng pin: 2,5V + 2V = 4,5V</p>
     <div class="step"><span class="n">2</span><span class="t"><b>Áp dụng định luật Ohm</b>R = V ÷ I = 2,5 ÷ 0,01 = <b>250Ω</b>.</span></div>
     <div class="step"><span class="n">3</span><span class="t"><b>Chọn trị số thực tế</b>Không có đúng 250Ω thì lấy trị gần nhất lớn hơn một chút, ví dụ <b>270Ω hoặc 330Ω</b> — LED sáng hơi yếu hơn nhưng bền và an toàn.</span></div>
     <div class="note info"><b>Nhớ nhanh</b>Điện trở hạn dòng luôn mắc <b>nối tiếp</b> với LED. Không có điện trở, dòng qua LED tăng vọt và LED cháy ngay.</div>
   </div>
 
   <div class="card">
-    <h3>5 · Đọc thêm chuyên sâu</h3>
+    <h3>6 · Đọc thêm chuyên sâu</h3>
     <p style="color:var(--muted);font-size:15.5px">Nội dung hệ thống hóa từ kiến thức nền tảng trong <i>Điện Tử Căn Bản</i> và <i>Practical Electronics for Inventors</i>, viết lại bằng lời của app.</p>
     <h4>Vì sao tụ điện giữ điện tích sau khi rút điện?</h4>
     <p>Tụ điện gồm hai bản cực cách nhau bằng lớp cách điện. Khi cấp điện, điện tích dồn về hai bản cực và bị "khóa" ở đó; rút nguồn ra, điện tích không có đường thoát nên vẫn nằm nguyên, hai chân tụ vẫn có điện áp. Tụ lọc nguồn trong bo xung có trị số lớn (hàng chục đến hàng trăm µF) và điện áp làm việc cao (400V với điện lưới 220V; ở Nhật điện lưới 100V thì áp sau chỉnh lưu khoảng 140V) nên năng lượng tích trữ đủ gây giật đau và phá linh kiện. Xả qua điện trở/bóng đèn giúp điện tích thoát có kiểm soát, dòng xả nhỏ dần thay vì phóng một tia lửa như khi chập bằng tua vít.</p>
@@ -481,7 +700,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="card">
-    <h3>6 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <h3>7 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
     <p>Dùng đúng đồ nghề anh đang có: đồng hồ số ANENG M118A, đồng hồ kim DE-960TR, breadboard 850 lỗ, LED, điện trở, hộp pin 4,5V, dây jumper.</p>
     <label class="check" data-check="l1-p1"><input type="checkbox"><span class="t"><b>Đo áp hộp pin</b><span>Lắp 3 viên AA, đo bằng M118A thang V⎓ (DC). Ghi lại số đo — pin mới khoảng 4,5–4,8V.</span></span></label>
     <label class="check" data-check="l1-p2"><input type="checkbox"><span class="t"><b>Lắp mạch LED + điện trở 330Ω</b><span>Chân dài LED là cực dương (+). Mắc nối tiếp: pin (+) → điện trở → LED → pin (−). LED sáng là đúng.</span></span></label>
@@ -491,13 +710,13 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="card">
-    <h3>7 · Trắc nghiệm buổi 1 (10 câu)</h3>
+    <h3>8 · Trắc nghiệm buổi 1 (10 câu)</h3>
     <p><b>Luyện tập:</b> chạm đáp án, biết đúng/sai và đọc giải thích ngay. <b>Thi thử:</b> làm hết 10 câu rồi mới chấm điểm, giống thi thật.</p>
     <div data-quiz="l1"></div>
   </div>
 
   <div class="card selfq">
-    <h3>8 · Tự kiểm tra cuối buổi</h3>
+    <h3>9 · Tự kiểm tra cuối buổi</h3>
     <p>Tự trả lời thành tiếng trước, rồi chạm để đối chiếu.</p>
     <details><summary>1. Rút điện rồi, vì sao bo mạch vẫn có thể giật?</summary><p>Tụ lọc nguồn còn giữ điện tích, hai chân tụ vẫn có điện áp. Phải xả tụ qua điện trở/bóng đèn trước khi chạm vào.</p></details>
     <details><summary>2. Điện áp, dòng điện, điện trở giống bộ phận nào của ống nước?</summary><p>Điện áp như áp lực nước, dòng điện như lượng nước chảy qua trong một giây, điện trở như chỗ ống bị hẹp cản dòng chảy.</p></details>
@@ -510,7 +729,11 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <section class="page" id="page-lesson2">
   <span class="tag">Giai đoạn 1 · Nền tảng</span><span class="tag amber">Buổi 16/12</span>
   <h2 class="sec">Buổi 2 — Đồng hồ kim VOM, đo điện áp, đọc thang đo</h2>
-  <p class="lead">Buổi học về đồng hồ vạn năng kim (VOM): đo điện áp một chiều và xoay chiều, đọc thang đo cho đúng, đo biến áp, và nguyên tắc vàng — đo áp song song, đo dòng nối tiếp.</p>
+  <p class="lead">Buổi học về đồng hồ vạn năng kim (VOM). Bài này học bằng hình là chính: anh sẽ nhìn mặt đồng hồ phóng to, tự chọn thang đo trên đồng hồ mô phỏng, xem kim chạy thật, chỉnh 0Ω và tập đọc kim — trước khi cầm đồng hồ DE-960TR thật.</p>
+  <div class="btnrow" aria-label="Bắt đầu học buổi 2">
+    <button type="button" class="bigbtn" data-scroll="l2-video-card">▶ Xem video buổi 2</button>
+    <button type="button" class="bigbtn ghost" data-scroll="vom-card">Thử đồng hồ kim mô phỏng</button>
+  </div>
 
   <div class="card">
     <h3>Mục tiêu bài học</h3>
@@ -532,51 +755,228 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
   </div>
 
-  <div class="card">
+  <div class="card" id="l2-video-card">
     <h3>1 · Xem video buổi 2</h3>
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/MljLpOk692A" title="Video buổi 2 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/MljLpOk692A" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
     <label class="check" data-check="l2-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 2</b><span>Chú ý đoạn cô/thầy đọc thang đo — phần dễ nhầm nhất của buổi này.</span></span></label>
   </div>
 
-  <div class="card">
-    <h3>2 · Nội dung chính</h3>
 
-    <h4>2.1 Đồng hồ kim VOM là gì</h4>
+  <div class="card" id="vom-card">
+    <h3>2 · Đồng hồ kim mô phỏng — thử đo ngay tại đây</h3>
+    <p>Đây là mặt đồng hồ kim phóng to, vẽ đúng cấu tạo thật. Cách chơi: <b>chọn vật cần đo</b>, rồi <b>chọn thang đo</b> bằng các nút dưới đồng hồ, và nhìn kim chạy. Chọn sai thang cũng không sao — mô phỏng sẽ báo rõ sai ở đâu, giống hệt hiện tượng trên đồng hồ thật nhưng không cháy đồ.</p>
+    <p class="chip-label">Bước A · Chọn vật cần đo:</p>
+    <div class="chiprow" id="vom-scenarios" role="group" aria-label="Chọn vật cần đo"></div>
+    <div class="meter-wrap" id="vom-meter" aria-label="Đồng hồ kim mô phỏng"></div>
+    <div class="callouts" aria-label="Chú thích các bộ phận đồng hồ">
+      <div><b>1</b><strong>Mặt thang đo</strong> — hàng Ω ở trên cùng (0 ở bên phải), hàng số V ở dưới</div>
+      <div><b>2</b><strong>Kim chỉ thị</strong> — quay theo giá trị đo được</div>
+      <div><b>3</b><strong>Gương chống lệch</strong> — nhìn sao cho kim trùng bóng của nó là đúng góc</div>
+      <div><b>4</b><strong>Vít chỉnh 0 cơ</strong> — chỉnh kim về đúng vạch 0 khi chưa đo</div>
+      <div><b>5</b><strong>Núm xoay chọn thang</strong> — DCV, ACV, Ω và dải đo</div>
+      <div><b>6</b><strong>Nút 0Ω ADJ</strong> — chỉnh kim về 0Ω trước khi đo điện trở</div>
+      <div><b>7</b><strong>Lỗ cắm que đo</strong> — que đen vào COM, que đỏ vào VΩmA</div>
+    </div>
+    <p class="chip-label">Bước B · Chọn thang đo (xoay núm):</p>
+    <div class="chiprow" id="vom-ranges" role="group" aria-label="Chọn thang đo"></div>
+    <div class="btnrow">
+      <button type="button" class="bigbtn ghost" id="vom-zero">Chập hai que đo + vặn nút 0Ω ADJ</button>
+      <button type="button" class="bigbtn amber" id="vom-reset">Đo lại từ đầu</button>
+    </div>
+    <div class="readout" id="vom-readout" role="status"></div>
+
+    <h4>Tập đọc kim — anh tự đọc trước, đáp án hiện sau</h4>
+    <p>Chạm một bài, kim sẽ chỉ một giá trị bí mật. Anh nhìn mặt đồng hồ, tự đọc rồi chọn đáp án. Đây là kỹ năng quan trọng nhất của buổi 2.</p>
+    <div class="chiprow" id="vom-read-btns" role="group" aria-label="Chọn bài tập đọc kim"></div>
+    <div class="read-opts" id="vom-read-opts"></div>
+    <label class="check" data-check="l2-sim"><input type="checkbox"><span class="t"><b>Đã thử đồng hồ mô phỏng</b><span>Ít nhất: đo hộp pin đúng thang, thử một lần chọn thang quá nhỏ cho kim vượt thang, chỉnh 0Ω rồi đo điện trở 330Ω, và làm các bài tập đọc kim.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>3 · Bốn bước đo bằng đồng hồ kim — nhìn hình làm theo</h3>
+    <div class="panels c2">
+      <div class="panel"><h5>Bước 1 · Chọn thang và dải đo</h5>
+        <svg viewBox="0 0 320 200" role="img" aria-label="Núm xoay đồng hồ chỉ vào thang DCV 10 vôn">
+          <circle cx="160" cy="105" r="62" fill="var(--navy)"/>
+          <path d="M160 105 L118 62" stroke="#ffd873" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="160" cy="105" r="13" fill="#ffd873"/>
+          <g font-size="17" font-weight="800" fill="var(--ink)" text-anchor="middle">
+            <text x="62" y="52">DCV 2,5</text><text x="160" y="28">OFF</text><text x="258" y="52">ACV 50</text>
+            <text x="44" y="122">DCV 50</text><text x="276" y="122">Ω ×10</text><text x="160" y="196">Ω ×1</text></g>
+          <rect x="66" y="58" width="86" height="34" rx="17" fill="none" stroke="var(--amber)" stroke-width="4"/>
+          <text x="109" y="81" text-anchor="middle" font-size="18" font-weight="800" fill="#9a6a00">DCV 10</text>
+        </svg>
+        <p>Đo pin (điện DC) chọn <b>DCV</b>. Dải đo phải <b>lớn hơn</b> giá trị dự kiến: pin 4,5V chọn dải <b>10V</b>. Chưa biết bao nhiêu vôn thì bắt đầu ở dải lớn nhất rồi hạ dần.</p></div>
+      <div class="panel"><h5>Bước 2 · Chỉnh 0Ω (khi đo điện trở)</h5>
+        <svg viewBox="0 0 320 200" role="img" aria-label="Chập hai que đo và vặn nút chỉnh 0 ôm cho kim về 0">
+          <path d="M40 60 A135 135 0 0 1 280 60" fill="none" stroke="var(--ink)" stroke-width="4"/>
+          <g font-size="17" font-weight="800" fill="var(--ink)"><text x="34" y="88">∞</text><text x="150" y="30">Ω</text><text x="268" y="88" fill="var(--green)">0</text></g>
+          <path d="M160 150 L252 74" stroke="var(--red)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="160" cy="150" r="11" fill="var(--ink)"/>
+          <path d="M70 196 L150 168 M250 196 L170 168" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="160" cy="166" r="9" fill="#ffd23e" stroke="#9a6a00" stroke-width="3"/>
+          <text x="160" y="196" text-anchor="middle" font-size="16" fill="var(--muted)">hai đầu que chạm nhau</text>
+        </svg>
+        <p>Chỉ khi đo <b>điện trở/thông mạch</b>: chập hai đầu que đo, vặn nút <b>0Ω ADJ</b> cho kim về đúng số <b>0 ở bên phải</b>. Đổi dải Ω khác thì chỉnh lại. Đo điện áp không cần bước này.</p></div>
+      <div class="panel"><h5>Bước 3 · Chạm que đo đúng cực</h5>
+        <svg viewBox="0 0 320 200" role="img" aria-label="Que đỏ chạm cực dương, que đen chạm cực âm của hộp pin">
+          <rect x="105" y="58" width="110" height="96" rx="12" fill="var(--navy)"/>
+          <text x="160" y="102" text-anchor="middle" font-size="21" font-weight="800" fill="#ffd873">4,5V</text>
+          <text x="160" y="128" text-anchor="middle" font-size="15" fill="#cfe2f2">hộp pin</text>
+          <rect x="118" y="42" width="22" height="18" rx="4" fill="#e23b2e"/>
+          <rect x="180" y="42" width="22" height="18" rx="4" fill="#33414f"/>
+          <text x="129" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="var(--red)">+</text>
+          <text x="191" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="var(--muted)">−</text>
+          <path d="M129 42 C100 90 60 120 34 168" fill="none" stroke="#e23b2e" stroke-width="6"/>
+          <path d="M191 42 C220 90 260 120 286 168" fill="none" stroke="#33414f" stroke-width="6"/>
+          <text x="52" y="196" font-size="16" font-weight="800" fill="var(--red)">que đỏ (+)</text>
+          <text x="196" y="196" font-size="16" font-weight="800" fill="var(--ink)">que đen (−)</text>
+        </svg>
+        <p>Đo điện áp: hai que chạm hai đầu linh kiện (<b>song song</b>), mạch giữ nguyên. Đo DC: <b>đỏ vào (+), đen vào (−)</b> — ngược que kim quay ngược đập chốt.</p></div>
+      <div class="panel"><h5>Bước 4 · Đọc đúng hàng số</h5>
+        <svg viewBox="0 0 320 200" role="img" aria-label="Phóng to thang đo 0 đến 10, kim chỉ 4,5">
+          <path d="M30 150 A150 150 0 0 1 290 150" fill="none" stroke="var(--ink)" stroke-width="4"/>
+          <g stroke="var(--ink)" stroke-width="3">
+            <path d="M30 150 l14 -4 M75 96 l11 9 M132 62 l6 13 M188 62 l-6 13 M245 96 l-11 9 M290 150 l-14 -4"/></g>
+          <g font-size="19" font-weight="800" fill="var(--ink)" text-anchor="middle">
+            <text x="30" y="182">0</text><text x="72" y="84">2</text><text x="130" y="48">4</text>
+            <text x="192" y="48">6</text><text x="250" y="84">8</text><text x="290" y="182">10</text></g>
+          <path d="M160 168 L143 66" stroke="var(--red)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="160" cy="168" r="11" fill="var(--ink)"/>
+          <rect x="96" y="86" width="128" height="38" rx="19" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="3"/>
+          <text x="160" y="112" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">kim chỉ 4,5</text>
+        </svg>
+        <p>Dải 10V thì đọc hàng <b>0–10</b>. Kim ở giữa 4 và 5 là <b>4,5V</b>. Luôn tự hỏi: "Mình đang ở dải nào, đọc hàng nào?" Mắt nhìn thẳng góc với mặt đồng hồ.</p></div>
+    </div>
+    <div class="note warn"><b>Ba lỗi người mới hay mắc nhất</b>
+    1) Chọn dải nhỏ hơn giá trị đo → kim vượt thang đập mạnh. 2) Đọc nhầm hàng số → sai gấp 5–25 lần. 3) Đo điện trở mà quên chỉnh 0Ω, hoặc tệ hơn: để thang Ω rồi chạm vào mạch đang có điện → cháy đồng hồ. Thử cả ba lỗi này trên mô phỏng phía trên cho nhớ, đừng thử trên đồ thật.</div>
+  </div>
+
+  <div class="card">
+    <h3>4 · Nội dung chính</h3>
+
+    <h4>4.1 Đồng hồ kim VOM là gì</h4>
     <p>VOM (Volt–Ohm–Milliampere) là đồng hồ vạn năng dùng kim chỉ thị: đo được điện áp (V), điện trở (Ω) và dòng điện (mA/A). Kim quay nhờ cuộn dây trong từ trường; dòng qua cuộn càng lớn, kim lệch càng nhiều. Đồng hồ kim vẫn được thợ sửa bo ưa dùng vì kim phản ứng nhanh, nhìn được dao động và đo thông mạch "cảm" được độ tốt của mối nối.</p>
 
-    <h4>2.2 Đo điện áp DC và AC</h4>
+    <h4>4.2 Đo điện áp DC và AC</h4>
     <p>Điện áp một chiều (DC, từ pin, nguồn adapter) đo ở thang <b>DCV</b>, que đỏ vào cực dương, que đen vào cực âm — ngược que kim sẽ quay ngược đập vào chốt chặn. Điện áp xoay chiều (AC, điện lưới, đầu ra biến áp) đo ở thang <b>ACV</b>, không phân biệt cực. Luôn chọn dải đo <b>lớn hơn</b> điện áp dự kiến trước (ví dụ đo pin 4,5V chọn dải 10V), kim lên ít thì hạ dải dần để đọc chính xác hơn.</p>
 
-    <h4>2.3 Đọc thang đo</h4>
+    <h4>4.3 Đọc thang đo</h4>
     <p>Mặt đồng hồ có nhiều hàng số chồng nhau; mỗi dải đo đọc theo hàng tương ứng rồi nhân hệ số. Ví dụ dải 50V: đọc hàng 0–50, kim chỉ 30 nghĩa là 30V. Dải 10V: đọc hàng 0–10. Đọc nhầm hàng là sai số gấp nhiều lần — lỗi phổ biến nhất của người mới.</p>
+    <div class="panels c2">
+      <div class="panel"><h5>Phóng to một đoạn thang V</h5>
+        <svg viewBox="0 0 340 170" role="img" aria-label="Giữa số 4 và 5 có 5 vạch nhỏ, mỗi vạch 0,2 vôn ở dải 10 vôn">
+          <path d="M25 130 H315" stroke="var(--ink)" stroke-width="4"/>
+          <g stroke="var(--ink)" stroke-width="3">
+            <path d="M45 130 v-34 M95 130 v-20 M145 130 v-20 M195 130 v-20 M245 130 v-20 M295 130 v-34"/></g>
+          <g font-size="21" font-weight="800" fill="var(--ink)" text-anchor="middle">
+            <text x="45" y="84">4</text><text x="295" y="84">5</text></g>
+          <path d="M170 158 L170 74" stroke="var(--red)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M45 148 h250 M45 140 v16 M295 140 v16" stroke="var(--blue)" stroke-width="3"/>
+          <text x="170" y="40" text-anchor="middle" font-size="18" font-weight="800" fill="var(--red)">kim ở vạch giữa = 4,5V</text>
+        </svg>
+        <p>Ở dải 10V, giữa 4 và 5 chia 5 vạch nhỏ → <b>mỗi vạch nhỏ = 0,2V</b>. Kim qua số 4 thêm 2,5 vạch là 4,5V. Dải 50V thì mỗi vạch nhỏ = 1V.</p></div>
+      <div class="panel"><h5>Thang Ω chạy ngược, vạch không đều</h5>
+        <svg viewBox="0 0 340 170" role="img" aria-label="Thang điện trở: vô cực bên trái, 0 ôm bên phải, vạch dồn về phía trái">
+          <path d="M25 125 A165 165 0 0 1 315 125" fill="none" stroke="#9a6a00" stroke-width="5"/>
+          <g font-size="18" font-weight="800" fill="var(--ink)" text-anchor="middle">
+            <text x="30" y="152">∞</text><text x="58" y="102">1k</text><text x="92" y="70">100</text>
+            <text x="140" y="48">30</text><text x="196" y="44">10</text><text x="252" y="62">3</text>
+            <text x="296" y="98">1</text><text x="314" y="152" fill="var(--green)">0</text></g>
+          <text x="170" y="150" text-anchor="middle" font-size="16" fill="var(--muted)">số đọc được × dải Ω đã chọn</text>
+        </svg>
+        <p>0Ω ở <b>bên phải</b>, ∞ (đứt mạch) ở bên trái. Vạch phía trái dồn sát nhau nên đo điện trở lớn bằng đồng hồ kim rất khó đọc — lúc đó dùng đồng hồ số.</p></div>
+    </div>
 
-    <h4>2.4 Đo biến áp</h4>
+
+    <h4>4.4 Đo biến áp</h4>
     <p>Biến áp hạ điện áp AC xuống thấp hơn (hoặc nâng lên) nhờ hai cuộn dây quấn trên lõi sắt. Đo áp cuộn thứ cấp bằng thang ACV để biết biến áp còn tốt và cho ra bao nhiêu vôn. Tỉ số điện áp hai cuộn bằng tỉ số số vòng dây của chúng.</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 260" role="img" aria-label="Biến áp: cuộn sơ cấp 100 vôn nhiều vòng, cuộn thứ cấp 12 vôn ít vòng">
+        <rect x="290" y="35" width="100" height="180" rx="8" fill="none" stroke="#8a97a5" stroke-width="10"/>
+        <path d="M290 55 q-58 14 0 28 q-58 14 0 28 q-58 14 0 28 q-58 14 0 28 q-58 14 0 28" fill="none" stroke="#c96a1e" stroke-width="7"/>
+        <path d="M390 85 q58 16 0 32 q58 16 0 32 q58 16 0 32" fill="none" stroke="var(--blue)" stroke-width="7"/>
+        <path d="M232 62 H120 M232 188 H120" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M448 100 H560 M448 170 H560" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="28" y="92" width="92" height="66" rx="10" fill="var(--navy)"/>
+        <text x="74" y="120" text-anchor="middle" font-size="19" font-weight="800" fill="#ffd873">100V AC</text>
+        <text x="74" y="144" text-anchor="middle" font-size="14" fill="#cfe2f2">điện lưới Nhật</text>
+        <rect x="560" y="92" width="92" height="66" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="3"/>
+        <text x="606" y="120" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">12V AC</text>
+        <text x="606" y="144" text-anchor="middle" font-size="14" fill="var(--muted)">đo bằng ACV 50</text>
+        <text x="245" y="238" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">Cuộn sơ cấp · nhiều vòng</text>
+        <text x="445" y="238" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">Cuộn thứ cấp · ít vòng</text>
+        <text x="340" y="24" text-anchor="middle" font-size="16" fill="var(--muted)">lõi sắt</text>
+      </svg>
+      <p class="figcap">Ít vòng hơn → điện áp thấp hơn. Tỉ số vòng thứ cấp : sơ cấp = 12 : 100. Biến áp chỉ làm việc với điện xoay chiều AC.</p>
+    </div>
 
-    <h4>2.5 Nguyên tắc vàng: áp song song — dòng nối tiếp</h4>
+
+    <h4>4.5 Nguyên tắc vàng: áp song song — dòng nối tiếp</h4>
     <p>Đo <b>điện áp</b>: mắc đồng hồ <b>song song</b> với linh kiện (hai que chạm hai đầu linh kiện, mạch vẫn nguyên). Đo <b>dòng điện</b>: phải ngắt mạch và mắc đồng hồ <b>nối tiếp</b> để dòng chạy qua đồng hồ. Mắc đồng hồ thang dòng song song với nguồn là chập mạch, cháy cầu chì đồng hồ ngay.</p>
+    <div class="panels c3">
+      <div class="panel"><span class="badge-ok">ĐO ÁP · song song</span>
+        <svg viewBox="0 0 300 210" role="img" aria-label="Đồng hồ đo áp mắc song song hai đầu LED">
+          <path d="M55 175 V60 H150 M205 60 H245 V175 H55" fill="none" stroke="var(--ink)" stroke-width="5"/>
+          <path d="M150 60 l10 -16 l20 32 l20 -32 l5 16" fill="none" stroke="#9a6a00" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="245" cy="118" r="17" fill="#e23b2e" opacity=".85"/>
+          <rect x="95" y="140" width="110" height="58" rx="10" fill="var(--navy)"/>
+          <text x="150" y="166" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">ĐỒNG HỒ V</text>
+          <text x="150" y="188" text-anchor="middle" font-size="14" fill="#cfe2f2">thang DCV</text>
+          <path d="M118 140 V88 M182 140 V88" stroke="#e23b2e" stroke-width="4" stroke-dasharray="7 6"/>
+          <text x="150" y="36" text-anchor="middle" font-size="16" fill="var(--muted)">hai que chạm hai đầu LED</text>
+        </svg>
+        <p>Mạch giữ nguyên, đồng hồ "nghe lén" điện áp giữa hai điểm.</p></div>
+      <div class="panel"><span class="badge-ok">ĐO DÒNG · nối tiếp</span>
+        <svg viewBox="0 0 300 210" role="img" aria-label="Đồng hồ đo dòng mắc nối tiếp trong mạch">
+          <path d="M55 175 V60 H95 M205 60 H245 V175 H55" fill="none" stroke="var(--ink)" stroke-width="5"/>
+          <rect x="95" y="32" width="110" height="58" rx="10" fill="var(--navy)"/>
+          <text x="150" y="58" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">ĐỒNG HỒ A</text>
+          <text x="150" y="80" text-anchor="middle" font-size="14" fill="#cfe2f2">thang mA/A</text>
+          <circle cx="245" cy="118" r="17" fill="#e23b2e" opacity=".85"/>
+          <path d="M120 175 h60 M162 163 l18 12 -18 12" fill="none" stroke="var(--blue)" stroke-width="5"/>
+          <text x="150" y="205" text-anchor="middle" font-size="16" fill="var(--muted)">dòng chạy xuyên qua đồng hồ</text>
+        </svg>
+        <p>Phải <b>ngắt mạch</b> rồi nối đồng hồ vào chỗ ngắt, như một linh kiện trong mạch.</p></div>
+      <div class="panel"><span class="badge-no">CẤM · thang dòng song song</span>
+        <svg viewBox="0 0 300 210" role="img" aria-label="Mắc đồng hồ thang dòng song song với nguồn gây chập mạch">
+          <rect x="30" y="70" width="86" height="70" rx="10" fill="var(--navy)"/>
+          <text x="73" y="102" text-anchor="middle" font-size="17" font-weight="800" fill="#ffd873">NGUỒN</text>
+          <text x="73" y="124" text-anchor="middle" font-size="14" fill="#cfe2f2">4,5V</text>
+          <rect x="184" y="70" width="96" height="70" rx="10" fill="var(--red-soft)" stroke="var(--red)" stroke-width="3"/>
+          <text x="232" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">ĐỒNG HỒ A</text>
+          <text x="232" y="124" text-anchor="middle" font-size="14" fill="var(--muted)">thang dòng</text>
+          <path d="M116 86 H184 M116 126 H184" stroke="var(--red)" stroke-width="5"/>
+          <path d="M150 60 l8 18 l-16 3 l12 17 M172 52 l6 14 l-13 2 l9 13" fill="none" stroke="#e8a00c" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M40 190 L260 30" stroke="var(--red)" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+          <text x="150" y="205" text-anchor="middle" font-size="16" font-weight="800" fill="var(--red)">chập mạch · cháy cầu chì đồng hồ</text>
+        </svg>
+        <p>Thang dòng điện trở gần bằng 0, mắc song song với nguồn là nối tắt nguồn.</p></div>
+    </div>
+
 
     <div class="note warn"><b>Bài tập về nhà của buổi 2</b>
     Đo điện áp các viên pin ở nhà và ghi lại; gom các bo mạch cũ (bo nguồn, bo điều hòa, máy giặt hỏng) để dành tháo linh kiện và đo kiểm ở các buổi sau.</div>
   </div>
 
   <div class="card">
-    <h3>3 · Thuật ngữ buổi 2 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <h3>5 · Thuật ngữ buổi 2 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
     <div data-terms="l2"></div>
   </div>
 
   <div class="card">
-    <h3>4 · Ví dụ đọc thang đo mẫu</h3>
+    <h3>6 · Ví dụ đọc thang đo mẫu</h3>
     <p><b>Tình huống:</b> Đo hộp pin 4,5V bằng đồng hồ kim DE-960TR.</p>
     <div class="step"><span class="n">1</span><span class="t"><b>Chọn thang và dải</b>Xoay núm về DCV, dải 10V (lớn hơn 4,5V dự kiến, kim lên gần nửa thang — dễ đọc).</span></div>
     <div class="step"><span class="n">2</span><span class="t"><b>Chạm que đo</b>Que đỏ vào cực (+), que đen vào cực (−) của hộp pin. Kim quay lên và dừng.</span></div>
     <div class="step"><span class="n">3</span><span class="t"><b>Đọc hàng số 0–10</b>Kim chỉ khoảng 4,5 trên hàng 0–10 → điện áp là <b>4,5V</b>. Nếu kim chỉ 4,5 mà đang ở dải 50V thì phải đọc hàng 0–50: kim ở vị trí đó tương ứng khoảng 22,5V — sai hẳn, nên dải đo và hàng số luôn đi cặp với nhau.</span></div>
     <div class="note info"><b>Mẹo đọc kim</b>Đặt mắt thẳng góc với mặt đồng hồ (tránh lệch thị sai), chờ kim đứng yên mới đọc, và luôn tự hỏi: "mình đang ở dải nào, đọc hàng nào?"</div>
+    <button type="button" class="bigbtn" id="vom-preset">Xem đúng tình huống này trên đồng hồ mô phỏng</button>
   </div>
 
   <div class="card">
-    <h3>5 · Đọc thêm chuyên sâu</h3>
+    <h3>7 · Đọc thêm chuyên sâu</h3>
     <p style="color:var(--muted);font-size:15.5px">Nội dung hệ thống hóa từ kiến thức đo kiểm trong <i>Điện Tử Căn Bản</i> và <i>Giáo trình Sửa chữa Điện tử Dân dụng</i>, viết lại bằng lời của app.</p>
     <h4>Nguyên lý cơ cấu kim chỉ thị</h4>
     <p>Trong đồng hồ kim là một cuộn dây nhẹ quấn quanh khung, đặt trong từ trường của nam châm vĩnh cửu, gắn với kim và lò xo xoắn. Dòng điện qua cuộn tạo lực từ làm cuộn quay; lò xo kéo ngược lại; kim dừng ở vị trí lực từ cân bằng lực lò xo — dòng càng lớn kim lệch càng xa. Vì cơ cấu chỉ chịu dòng rất nhỏ (cỡ chục µA), các thang đo điện áp dùng điện trở nối tiếp lớn để giảm dòng: đó cũng là lý do đồng hồ kim "ăn" dòng của mạch nhiều hơn đồng hồ số, đo mạch trở kháng cao sẽ làm sụt áp và sai số.</p>
@@ -589,7 +989,8 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="card">
-    <h3>6 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <h3>8 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <label class="check" data-check="l2-p0"><input type="checkbox"><span class="t"><b>Chỉnh 0Ω trên đồng hồ thật</b><span>DE-960TR xoay về Ω×10, chập hai đầu que đo, vặn nút 0Ω ADJ cho kim về đúng số 0 bên phải. Sau đó đo điện trở 330Ω: kim chỉ khoảng 33 trên hàng Ω, nhân 10 = 330Ω.</span></span></label>
     <label class="check" data-check="l2-p1"><input type="checkbox"><span class="t"><b>Đo hộp pin bằng đồng hồ kim</b><span>DE-960TR thang DCV dải 10V, đọc hàng 0–10. So với số đo của M118A ở buổi 1.</span></span></label>
     <label class="check" data-check="l2-p2"><input type="checkbox"><span class="t"><b>Đo từng viên pin AA</b><span>Đo riêng 3 viên, ghi lại từng viên — viên nào dưới 1,2V là yếu. Đây là bài tập về nhà của buổi 2.</span></span></label>
     <label class="check" data-check="l2-p3"><input type="checkbox"><span class="t"><b>Đảo que đo có chủ ý</b><span>Chạm ngược que vào pin một thoáng, thấy kim quay ngược — nhớ cảm giác này để tránh khi đo mạch thật. Chỉ thử với pin, không thử với nguồn lớn.</span></span></label>
@@ -598,44 +999,33 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="card">
-    <h3>7 · Trắc nghiệm buổi 2 (10 câu)</h3>
+    <h3>9 · Trắc nghiệm buổi 2 (10 câu)</h3>
     <p><b>Luyện tập:</b> chạm đáp án, biết đúng/sai và đọc giải thích ngay. <b>Thi thử:</b> làm hết 10 câu rồi mới chấm điểm, giống thi thật.</p>
     <div data-quiz="l2"></div>
   </div>
 
   <div class="card selfq">
-    <h3>8 · Tự kiểm tra cuối buổi</h3>
+    <h3>10 · Tự kiểm tra cuối buổi</h3>
     <p>Tự trả lời thành tiếng trước, rồi chạm để đối chiếu.</p>
     <details><summary>1. Đo điện áp và đo dòng điện khác nhau ở cách mắc thế nào?</summary><p>Đo áp mắc song song với linh kiện; đo dòng phải ngắt mạch, mắc đồng hồ nối tiếp để dòng chạy qua đồng hồ.</p></details>
     <details><summary>2. Đo pin 4,5V bằng đồng hồ kim nên chọn dải nào, đọc hàng nào?</summary><p>Thang DCV, dải 10V, đọc hàng số 0–10. Kim chỉ 4,5 nghĩa là 4,5V.</p></details>
     <details><summary>3. Vì sao không chọn dải đo nhỏ hơn điện áp cần đo?</summary><p>Kim sẽ quay vượt thang, đập mạnh vào chốt chặn, có thể cong kim hoặc cháy cuộn dây cơ cấu đo.</p></details>
-    <details><summary>4. Biến áp vào 100V ra 12V, tỉ số vòng dây là bao nhiêu?</summary><p>Tỉ số vòng thứ cấp : sơ cấp = 12 : 100, tức cuộn ra có số vòng bằng 12% cuộn vào.</p></details>
+    <details><summary>4. Trước khi đo điện trở bằng đồng hồ kim phải làm gì?</summary><p>Chập hai đầu que đo và vặn nút 0Ω ADJ cho kim về đúng số 0 ở bên phải thang Ω. Đổi dải Ω thì chỉnh lại.</p></details>
+    <details><summary>5. Biến áp vào 100V ra 12V, tỉ số vòng dây là bao nhiêu?</summary><p>Tỉ số vòng thứ cấp : sơ cấp = 12 : 100, tức cuộn ra có số vòng bằng 12% cuộn vào.</p></details>
   </div>
 </section>
 
 <!-- ================= MINDMAP ================= -->
 <section class="page" id="page-mindmap">
   <h2 class="sec">Mindmap — Sơ đồ tư duy</h2>
-  <p class="lead">Nhìn toàn cảnh khóa học trong một hình. Chạm vào từng nút để xem giải thích ngắn và đi tới bài học liên quan. Nút màu xanh lá là phần anh đã học/thực hành xong. Kéo để di chuyển sơ đồ, dùng nút + / − để phóng to, thu nhỏ.</p>
-  <div class="mm-tabs" id="mm-tabs">
-    <button type="button" data-mm="all" class="active">Toàn khóa</button>
-    <button type="button" data-mm="l1">Buổi 1</button>
-    <button type="button" data-mm="l2">Buổi 2</button>
+  <p class="lead">Chạm một <b>nhánh lớn</b> để mở các ý con ngay bên dưới. Chạm tiếp một <b>ý con</b> để đọc giải thích ngắn và mở bài liên quan. Không cần kéo, phóng to hay tìm ở danh sách khác.</p>
+  <div class="mm-tabs" id="mm-tabs" role="group" aria-label="Chọn mindmap">
+    <button type="button" data-mm="all" class="active" aria-pressed="true">Toàn khóa</button>
+    <button type="button" data-mm="l1" aria-pressed="false">Buổi 1</button>
+    <button type="button" data-mm="l2" aria-pressed="false">Buổi 2</button>
   </div>
-  <div class="mm-stage">
-    <div class="mm-tools">
-      <button type="button" id="mm-zoom-in" aria-label="Phóng to sơ đồ">+</button>
-      <button type="button" id="mm-zoom-out" aria-label="Thu nhỏ sơ đồ">−</button>
-      <button type="button" id="mm-reset">Về giữa</button>
-      <span>Kéo sơ đồ để xem · chạm nút để đọc giải thích</span>
-    </div>
-    <div class="mm-view" id="mm-view" aria-label="Sơ đồ tư duy tương tác"></div>
-  </div>
-  <div class="card mm-detail" id="mm-detail">
-    <h3 id="mm-detail-title">Chạm vào một nút trên sơ đồ</h3>
-    <p id="mm-detail-text">Ví dụ chạm nút “Định luật Ohm” để xem giải thích và mở buổi 1 hoặc máy tính Ohm.</p>
-    <div class="btnrow" id="mm-detail-actions"></div>
-  </div>
+  <div class="legendrow"><span><i style="background:var(--amber)"></i>Chủ đề trung tâm</span><span><i style="background:var(--navy)"></i>Nhánh lớn — chạm để mở</span><span><i style="background:var(--green-soft);border-color:var(--green)"></i>Đã học / đã thực hành</span><span><i style="background:var(--panel);border-color:var(--blue)"></i>Ý con — chạm để đọc</span></div>
+  <div class="mm-board" id="mm-board"></div>
   <div class="note info"><b>Cách dùng mindmap để ôn bài</b>
   Trước buổi học mới, nhìn mindmap toàn khóa để biết buổi này nằm ở nhánh nào. Sau buổi học, mở mindmap của buổi đó và tự nói lại ý chính của từng nút — nút nào nói chưa trôi là nút cần xem lại video.</div>
 </section>
@@ -644,6 +1034,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <section class="page" id="page-glossary">
   <h2 class="sec">Tra thuật ngữ toàn khóa</h2>
   <p class="lead">Gõ để tìm, chạm vào thuật ngữ để xem giải thích bằng ví dụ đời thường. Danh sách sẽ dài thêm theo từng buổi học.</p>
+  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button></div>
   <input class="search" id="glossary-search" type="search" placeholder="Tìm thuật ngữ… ví dụ: tụ điện, Ohm, biến áp" aria-label="Tìm thuật ngữ">
   <div id="glossary-list"></div>
   <p id="glossary-empty" style="display:none;color:var(--muted)">Không tìm thấy thuật ngữ này. Thử gõ ngắn hơn, ví dụ "tụ" hoặc "dòng".</p>
@@ -663,6 +1054,23 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <section class="page" id="page-tools">
   <h2 class="sec">Máy tính định luật Ohm</h2>
   <p class="lead">Nhập hai ô bất kỳ, ô còn lại tự tính theo V = I × R. Dòng điện nhập theo ampe (10mA = 0,01A).</p>
+  <div class="card">
+    <h3>Tam giác Ohm — chạm vào ô anh muốn tính</h3>
+    <p>Che ô cần tìm, hai ô còn lại cho biết phép tính: hai ô nằm ngang thì <b>nhân</b>, ô trên chia ô dưới thì <b>chia</b>.</p>
+    <div class="fig" style="max-width:420px;margin-left:auto;margin-right:auto">
+      <svg viewBox="0 0 360 300" role="img" aria-label="Tam giác định luật Ohm: V ở trên, I và R ở dưới">
+        <g class="tri-seg" data-tri="v" tabindex="0" role="button" aria-label="Tính điện áp V">
+          <polygon points="180,18 96,148 264,148"/><text x="180" y="118" text-anchor="middle" font-size="42">V</text></g>
+        <g class="tri-seg" data-tri="i" tabindex="0" role="button" aria-label="Tính dòng điện I">
+          <polygon points="88,160 168,160 128,282 20,282"/><text x="98" y="240" text-anchor="middle" font-size="42">I</text></g>
+        <g class="tri-seg" data-tri="r" tabindex="0" role="button" aria-label="Tính điện trở R">
+          <polygon points="192,160 272,160 340,282 232,282"/><text x="262" y="240" text-anchor="middle" font-size="42">R</text></g>
+      </svg>
+      <p class="figcap">V = điện áp (vôn) · I = dòng điện (ampe) · R = điện trở (ôm)</p>
+    </div>
+    <div class="readout" id="tri-out"><b class="big">V = I × R</b>Điện áp = Dòng điện × Điện trở. Chạm ô I hoặc R để xem hai công thức còn lại.</div>
+  </div>
+
   <div class="card">
     <div class="calc-grid">
       <label>Điện áp V (vôn)<input id="ohm-v" type="number" inputmode="decimal" step="any" placeholder="Ví dụ 4.5"></label>
@@ -843,9 +1251,9 @@ function gotoPage(name){
   for(var i=0;i<pages.length;i++) pages[i].classList.toggle("active", pages[i].id === "page-"+name);
   var btns = document.querySelectorAll("#tabrow button");
   for(var j=0;j<btns.length;j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-page") === name);
-  var active = document.querySelector("#tabrow button.active");
-  if(active && active.scrollIntoView) active.scrollIntoView({block:"nearest", inline:"center"});
-  window.scrollTo(0,0);
+  var hero = document.querySelector("header.hero");
+  var top = name === "home" ? 0 : (hero ? hero.offsetHeight : 0);
+  try{ window.scrollTo({top:top, left:0, behavior:"instant"}); }catch(e){ window.scrollTo(0,top); }
   try{ history.replaceState(null,"","#"+name); }catch(e){}
 }
 document.getElementById("tabrow").addEventListener("click", function(e){
@@ -854,13 +1262,18 @@ document.getElementById("tabrow").addEventListener("click", function(e){
 });
 document.addEventListener("click", function(e){
   var g = e.target.closest("[data-goto]");
-  if(g){ e.preventDefault(); gotoPage(g.getAttribute("data-goto")); }
+  if(g){ e.preventDefault(); gotoPage(g.getAttribute("data-goto")); return; }
+  var sc = e.target.closest("[data-scroll]");
+  if(sc){
+    var target = document.getElementById(sc.getAttribute("data-scroll"));
+    if(target) target.scrollIntoView({behavior:"instant", block:"start"});
+  }
 });
 
 /* ================= THUẬT NGỮ ================= */
 function termHTML(t){
-  return '<div class="term" data-name="'+t.name.toLowerCase()+' '+t.en.toLowerCase()+'">'
-    + '<button type="button" aria-expanded="false"><span>'+t.name+' <span class="en">'+t.en+'</span></span><span class="chev">▾</span></button>'
+  return '<div class="term" data-lesson="'+t.lesson+'" data-name="'+t.name.toLowerCase()+' '+t.en.toLowerCase()+'">'
+    + '<button type="button" aria-expanded="false"><span><span class="tag">'+(t.lesson==="l1"?"Buổi 1":"Buổi 2")+'</span>'+t.name+' <span class="en">'+t.en+'</span></span><span class="chev">▾</span></button>'
     + '<div class="body"><p>'+t.def+'</p><div class="like"><b>Hình dung đời thường:</b> '+t.like+'</div></div></div>';
 }
 function bindTerms(container){
@@ -881,15 +1294,27 @@ function bindTerms(container){
 var glossaryList = document.getElementById("glossary-list");
 glossaryList.innerHTML = TERMS.map(termHTML).join("");
 bindTerms(glossaryList);
-document.getElementById("glossary-search").addEventListener("input", function(e){
-  var q = e.target.value.trim().toLowerCase();
+var glossaryFilter = "all";
+function applyGlossary(){
+  var q = document.getElementById("glossary-search").value.trim().toLowerCase();
   var visible = 0;
   glossaryList.querySelectorAll(".term").forEach(function(el){
-    var show = !q || el.getAttribute("data-name").indexOf(q) !== -1;
+    var show = (glossaryFilter === "all" || el.getAttribute("data-lesson") === glossaryFilter)
+      && (!q || el.getAttribute("data-name").indexOf(q) !== -1);
     el.style.display = show ? "" : "none";
     if(show) visible++;
   });
   document.getElementById("glossary-empty").style.display = visible ? "none" : "block";
+}
+document.getElementById("glossary-search").addEventListener("input", applyGlossary);
+document.getElementById("glossary-filter").addEventListener("click", function(e){
+  var b = e.target.closest("[data-filter]");
+  if(!b) return;
+  glossaryFilter = b.getAttribute("data-filter");
+  document.querySelectorAll("#glossary-filter button").forEach(function(x){
+    x.classList.toggle("active", x === b);
+  });
+  applyGlossary();
 });
 
 /* ================= CHECKLIST THỰC HÀNH ================= */
@@ -1155,14 +1580,25 @@ var BOOKS = [
   read:"Phần nền tảng điện học đọc thêm cùng buổi 1; về sau dùng như cẩm nang tra cứu, không cần đọc tuần tự từ đầu đến cuối.",
   lessons:[["lesson1","Buổi 1: nền tảng điện học, định luật Ohm"]]}
 ];
+var BOOK_COVERS = [
+ {short:"ĐIỆN TỬ<br>CĂN BẢN", color:"linear-gradient(150deg,#0d3a5c,#0e8fa8)"},
+ {short:"GETTING<br>STARTED IN<br>ELECTRONICS", color:"linear-gradient(150deg,#b97e00,#e8a00c)"},
+ {short:"READING<br>SCHEMATICS", color:"linear-gradient(150deg,#4a3a8c,#7a5fd0)"},
+ {short:"SỬA CHỮA<br>DÂN DỤNG", color:"linear-gradient(150deg,#14632f,#178a4c)"},
+ {short:"SỬA CHỮA<br>BO MẠCH", color:"linear-gradient(150deg,#8c2f1b,#c0392b)"},
+ {short:"NGUỒN XUNG<br>&amp; INVERTER", color:"linear-gradient(150deg,#7a1f4d,#b03a6e)"},
+ {short:"PRACTICAL<br>ELECTRONICS", color:"linear-gradient(150deg,#24384d,#1463a5)"}
+];
 var bookList = document.getElementById("book-list");
 var bookDetail = document.getElementById("book-detail");
 bookList.innerHTML = BOOKS.map(function(b, i){
+  var cover = BOOK_COVERS[i % BOOK_COVERS.length];
   return '<div class="card book book-card" data-book="'+i+'" role="button" tabindex="0" aria-label="Xem giới thiệu sách '+b.title+'">'
-    + '<span class="tag">'+b.stage.split("·")[0].trim()+'</span>'
+    + '<div class="book-flex"><div class="book-cover" aria-hidden="true" style="background:'+cover.color+'">'+cover.short+'</div>'
+    + '<div class="book-main"><span class="tag">'+b.stage.split("·")[0].trim()+'</span>'
     + '<h3 style="margin-top:10px">'+b.title+'</h3>'
     + '<p class="author">'+b.author+'</p>'
-    + '<p style="margin:0;color:var(--blue);font-weight:700">Chạm để xem mục lục và cách đọc →</p></div>';
+    + '<p style="margin:0;color:var(--blue);font-weight:700">Chạm để xem mục lục và cách đọc →</p></div></div></div>';
 }).join("");
 function showBook(i){
   var b = BOOKS[i];
@@ -1244,117 +1680,543 @@ var MINDMAPS = {
   {label:"Bài về nhà", desc:"Đo từng viên pin, gom bo mạch cũ cho các buổi sau.", goto:"lesson2", gotoLabel:"Làm thực hành", key:"l2-p5", children:[]}
  ]}
 };
-var mmView = document.getElementById("mm-view");
-var mmState = {map:"all", scale:1, tx:0, ty:0, selected:null};
-function mmEsc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
-function mmNode(x, y, w, label, cls, data){
-  var words = label.split(" "), lines = [""];
-  words.forEach(function(word){
-    var cur = lines[lines.length-1];
-    if((cur + " " + word).trim().length > 12 && cur) lines.push(word);
-    else lines[lines.length-1] = (cur + " " + word).trim();
-  });
-  var h = Math.max(58, lines.length * 23 + 20);
-  var text = lines.map(function(line, i){
-    return '<tspan x="'+x+'" dy="'+(i===0 ? -(lines.length-1)*11.5+7 : 23)+'">'+mmEsc(line)+'</tspan>';
-  }).join("");
-  return {h:h, svg:'<g class="mm-node '+cls+'" data-mm-node="'+data+'" transform="translate(0,0)">'
-    + '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="14"></rect>'
-    + '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="19">'+text+'</text></g>'};
+var mmBoard = document.getElementById("mm-board");
+var mmState = {map:"all", expanded:null, selectedId:null};
+var mmRegistry = {};
+function mmEsc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function mmDetailHTML(node){
+  return '<div class="mm-inline-detail" data-mm-detail="' + mmEsc(node.id) + '">'
+    + '<h3>' + mmEsc(node.label) + '</h3><p>' + mmEsc(node.desc || "") + '</p>'
+    + (node.goto ? '<button type="button" class="bigbtn" data-goto="' + mmEsc(node.goto) + '">'
+        + mmEsc(node.gotoLabel || "Mở bài liên quan") + '</button>' : "")
+    + '</div>';
 }
 function renderMindmap(){
   var map = MINDMAPS[mmState.map];
-  var W = 620, H = 830, cx = W/2, cy = H/2;
-  var lines = "", nodes = "", registry = [];
-  function register(node){ registry.push(node); return registry.length - 1; }
-  var centerIdx = register({label:map.center, desc:"Chạm các nhánh xung quanh để xem từng phần. Nút xanh lá là phần đã học xong.", goto:"roadmap", gotoLabel:"Xem lộ trình học"});
+  mmRegistry = {};
+  var html = '<div class="mm-center">' + mmEsc(map.center)
+    + '<small>Chạm một nhánh lớn bên dưới để mở</small></div><div class="mm-connector" aria-hidden="true"></div>'
+    + '<div class="mm-branches">';
   map.branches.forEach(function(branch, bi){
-    var angle = (bi / map.branches.length) * Math.PI * 2 - Math.PI/2;
-    var bx = cx + Math.cos(angle) * 178, by = cy + Math.sin(angle) * 298;
-    lines += '<path class="mm-line" d="M'+cx+','+cy+' Q'+(cx+Math.cos(angle)*92)+','+(cy+Math.sin(angle)*152)+' '+bx+','+by+'"/>';
-    (branch.children || []).forEach(function(child, ci){
-      var spread = (ci - ((branch.children.length - 1) / 2)) * 0.62;
-      var ca = angle + spread;
-      var kx = bx + Math.cos(ca) * 118, ky = by + Math.sin(ca) * 122;
-      kx = Math.max(82, Math.min(W - 82, kx));
-      ky = Math.max(40, Math.min(H - 40, ky));
-      lines += '<path class="mm-line" d="M'+bx+','+by+' L'+kx+','+ky+'"/>';
-      var idx = register(child);
-      var learned = child.key && store.checks[child.key];
-      nodes += mmNode(kx, ky, 152, child.label, learned ? "learned" : "", idx).svg;
-    });
-    var bIdx = register(branch);
-    var bLearned = branch.key && store.checks[branch.key];
-    nodes += mmNode(bx, by, 172, branch.label, "branch" + (bLearned ? " learned" : ""), bIdx).svg;
+    var branchId = "b" + bi;
+    var children = branch.children || [];
+    var isOpen = mmState.expanded === bi;
+    var branchLearned = !!(branch.key && store.checks[branch.key]);
+    mmRegistry[branchId] = Object.assign({}, branch, {id:branchId, kind:"branch", branchIdx:bi});
+    var meta = branchLearned ? "Đã học · " : "";
+    meta += children.length
+      ? (isOpen ? "Đang mở " + children.length + " ý con · chạm để thu gọn"
+                : "Có " + children.length + " ý con · chạm để mở")
+      : (isOpen ? "Đang xem · chạm để thu gọn" : "Chạm để xem giải thích");
+    html += '<div class="mm-branch-wrap">'
+      + '<button type="button" class="mm-branch-btn' + (branchLearned ? " learned" : "") + '" data-mm-node="' + branchId
+      + '" aria-expanded="' + (isOpen ? "true" : "false") + '">'
+      + '<span class="mm-node-main"><span class="mm-node-title">' + (branchLearned ? "✓ " : "") + mmEsc(branch.label)
+      + '</span><span class="mm-node-meta">' + mmEsc(meta) + '</span></span>'
+      + '<span class="mm-chevron" aria-hidden="true">' + (isOpen ? "−" : "+") + '</span></button>';
+    if(isOpen){
+      html += '<div class="mm-branch-panel" data-mm-panel="' + branchId + '"><p>' + mmEsc(branch.desc || "") + '</p>';
+      if(children.length){
+        html += '<div class="mm-children">';
+        children.forEach(function(child, ci){
+          var childId = branchId + "c" + ci;
+          var childLearned = !!(child.key && store.checks[child.key]);
+          var childOpen = mmState.selectedId === childId;
+          mmRegistry[childId] = Object.assign({}, child, {id:childId, kind:"child", branchIdx:bi});
+          html += '<button type="button" class="mm-child-btn' + (childLearned ? " learned" : "") + '" data-mm-node="' + childId
+            + '" aria-expanded="' + (childOpen ? "true" : "false") + '">'
+            + '<span class="mm-node-main"><span class="mm-node-title">' + (childLearned ? "✓ " : "") + mmEsc(child.label)
+            + '</span><span class="mm-node-meta">' + (childOpen ? "Đang xem giải thích bên dưới" : "Chạm để xem giải thích")
+            + '</span></span><span class="mm-chevron" aria-hidden="true">' + (childOpen ? "−" : "+") + '</span></button>';
+          if(childOpen) html += mmDetailHTML(mmRegistry[childId]);
+        });
+        html += '</div>';
+      }
+      if(branch.goto){
+        html += '<button type="button" class="bigbtn" data-goto="' + mmEsc(branch.goto) + '">'
+          + mmEsc(branch.gotoLabel || "Mở bài liên quan") + '</button>';
+      }
+      html += '</div>';
+    } else {
+      children.forEach(function(child, ci){
+        var childId = branchId + "c" + ci;
+        mmRegistry[childId] = Object.assign({}, child, {id:childId, kind:"child", branchIdx:bi});
+      });
+    }
+    html += '</div>';
   });
-  nodes += mmNode(cx, cy, 184, map.center, "center", centerIdx).svg;
-  mmView.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mindmap '+mmEsc(map.center)+'">'
-    + '<g id="mm-root" transform="translate('+mmState.tx+','+mmState.ty+') scale('+mmState.scale+')">'
-    + lines + nodes + '</g></svg>';
-  mmView.querySelectorAll("[data-mm-node]").forEach(function(el){
-    el.addEventListener("click", function(ev){
-      ev.stopPropagation();
-      var node = registry[+el.getAttribute("data-mm-node")];
-      mmView.querySelectorAll(".mm-node.selected").forEach(function(n){ n.classList.remove("selected"); });
-      el.classList.add("selected");
-      document.getElementById("mm-detail-title").textContent = node.label;
-      document.getElementById("mm-detail-text").textContent = node.desc || "";
-      var actions = document.getElementById("mm-detail-actions");
-      actions.innerHTML = node.goto
-        ? '<button type="button" class="bigbtn" data-goto="'+node.goto+'">'+(node.gotoLabel || "Mở bài liên quan")+'</button>' : "";
-    });
-  });
+  html += '</div>';
+  mmBoard.innerHTML = html;
 }
-function mmApplyTransform(){
-  var root = document.getElementById("mm-root");
-  if(root) root.setAttribute("transform", "translate("+mmState.tx+","+mmState.ty+") scale("+mmState.scale+")");
+function mmReveal(el){
+  if(!el) return;
+  var nav = document.querySelector("nav.tabs");
+  var navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+  var rect = el.getBoundingClientRect();
+  var desiredTop = Math.max(navBottom + 12, window.innerHeight - 300);
+  if(rect.top > desiredTop){
+    window.scrollBy({top:rect.top - desiredTop, left:0, behavior:"auto"});
+  } else if(rect.top < navBottom + 8){
+    window.scrollBy({top:rect.top - navBottom - 12, left:0, behavior:"auto"});
+  }
 }
+function mmActivate(id){
+  var node = mmRegistry[id];
+  if(!node) return;
+  if(node.kind === "branch"){
+    if(mmState.expanded === node.branchIdx){
+      mmState.expanded = null;
+      mmState.selectedId = null;
+    } else {
+      mmState.expanded = node.branchIdx;
+      mmState.selectedId = id;
+    }
+  } else {
+    mmState.expanded = node.branchIdx;
+    mmState.selectedId = mmState.selectedId === id ? null : id;
+  }
+  renderMindmap();
+  var btn = mmBoard.querySelector('[data-mm-node="' + id + '"]');
+  if(btn){
+    try{ btn.focus({preventScroll:true}); }catch(e){}
+  }
+  var reveal = null;
+  if(mmState.selectedId && mmRegistry[mmState.selectedId] && mmRegistry[mmState.selectedId].kind === "child"){
+    reveal = mmBoard.querySelector('[data-mm-detail="' + mmState.selectedId + '"]');
+  } else if(mmState.expanded !== null){
+    reveal = mmBoard.querySelector('[data-mm-panel="b' + mmState.expanded + '"]');
+  }
+  mmReveal(reveal);
+}
+mmBoard.addEventListener("click", function(e){
+  var b = e.target.closest("[data-mm-node]");
+  if(b) mmActivate(b.getAttribute("data-mm-node"));
+});
 document.getElementById("mm-tabs").addEventListener("click", function(e){
   var b = e.target.closest("[data-mm]");
   if(!b) return;
   mmState.map = b.getAttribute("data-mm");
-  mmState.scale = 1; mmState.tx = 0; mmState.ty = 0;
+  mmState.expanded = null;
+  mmState.selectedId = null;
   document.querySelectorAll("#mm-tabs button").forEach(function(x){
-    x.classList.toggle("active", x.getAttribute("data-mm") === mmState.map);
+    var active = x.getAttribute("data-mm") === mmState.map;
+    x.classList.toggle("active", active);
+    x.setAttribute("aria-pressed", active ? "true" : "false");
   });
   renderMindmap();
 });
-document.getElementById("mm-zoom-in").addEventListener("click", function(){
-  mmState.scale = Math.min(2.6, mmState.scale * 1.25); mmApplyTransform();
-});
-document.getElementById("mm-zoom-out").addEventListener("click", function(){
-  mmState.scale = Math.max(0.55, mmState.scale / 1.25); mmApplyTransform();
-});
-document.getElementById("mm-reset").addEventListener("click", function(){
-  mmState.scale = 1; mmState.tx = 0; mmState.ty = 0; mmApplyTransform();
-});
-(function(){
-  var dragging = false, lastX = 0, lastY = 0, moved = 0;
-  mmView.addEventListener("pointerdown", function(e){
-    dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
-    mmView.setPointerCapture(e.pointerId);
-  });
-  mmView.addEventListener("pointermove", function(e){
-    if(!dragging) return;
-    var dx = e.clientX - lastX, dy = e.clientY - lastY;
-    moved += Math.abs(dx) + Math.abs(dy);
-    if(moved > 6){
-      var rect = mmView.getBoundingClientRect();
-      mmState.tx += dx * (620 / rect.width);
-      mmState.ty += dy * (830 / rect.height);
-      lastX = e.clientX; lastY = e.clientY;
-      mmApplyTransform();
-    }
-  });
-  ["pointerup","pointercancel"].forEach(function(ev){
-    mmView.addEventListener(ev, function(){ dragging = false; });
-  });
-})();
 renderMindmap();
 /* nút mindmap đổi màu khi tiến độ thay đổi */
 var _refreshProgress = refreshProgress;
 refreshProgress = function(){ _refreshProgress(); renderMindmap(); };
 
+
+/* ================= MÔ PHỎNG MẠCH LED (BUỔI 1) ================= */
+(function(){
+  var vIn = document.getElementById("sim-v"), rIn = document.getElementById("sim-r");
+  if(!vIn || !rIn) return;
+  function vn(n, d){ return n.toFixed(d).replace(".", ","); }
+  function update(){
+    var v = parseFloat(vIn.value), r = parseFloat(rIn.value);
+    var vr = v - 2, ma = vr / r * 1000;
+    document.getElementById("sim-v-out").textContent = vn(v,1) + " V";
+    document.getElementById("sim-r-out").textContent = r + " Ω";
+    document.getElementById("sim-batt").textContent = vn(v,1) + "V";
+    document.getElementById("sim-rlabel").textContent = "Điện trở " + r + "Ω";
+    document.getElementById("sim-vr").textContent = "áp trên điện trở: " + vn(vr,1) + "V";
+    document.getElementById("sim-ilabel").textContent = "dòng I = " + vn(ma,1) + " mA";
+    var amps = String(Math.round(ma * 10) / 10000).replace(".", ",");
+    var glow = document.getElementById("sim-glow");
+    glow.setAttribute("opacity", String(Math.max(0.05, Math.min(0.95, ma / 22))));
+    glow.setAttribute("r", String(30 + Math.min(46, ma * 2.2)));
+    var out = document.getElementById("sim-readout"), cls, title, body;
+    if(ma > 20){
+      cls = "readout bad"; title = "Quá dòng " + vn(ma,1) + " mA — LED sẽ nóng và cháy!";
+      body = "Điện trở quá nhỏ so với áp nguồn. Tăng điện trở lên (kéo thanh trượt sang phải) để dòng về khoảng 5–15 mA.";
+    } else if(ma >= 3){
+      cls = "readout good"; title = "LED sáng tốt — dòng " + vn(ma,1) + " mA";
+      body = "Tính theo Ohm: I = (áp nguồn − áp LED) ÷ R = (" + vn(v,1) + " − 2) ÷ " + r + " = " + amps + " A = " + vn(ma,1) + " mA. Đây là vùng an toàn cho LED thường.";
+    } else {
+      cls = "readout warn"; title = "LED sáng rất mờ — dòng chỉ " + vn(ma,1) + " mA";
+      body = "Điện trở quá lớn đang cản dòng, như ống nước bị hẹp quá mức. Giảm điện trở xuống để LED sáng rõ hơn.";
+    }
+    out.className = cls;
+    out.innerHTML = "<b class='big'>" + title + "</b>" + body;
+  }
+  vIn.addEventListener("input", update);
+  rIn.addEventListener("input", update);
+  update();
+})();
+
+/* bóng đèn nối tiếp: bo tốt / bo chập */
+(function(){
+  var btns = document.querySelectorAll("[data-bulb]");
+  if(!btns.length) return;
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      btns.forEach(function(x){ x.classList.toggle("active", x === b); });
+      var short = b.getAttribute("data-bulb") === "short";
+      document.getElementById("bulb-glow").setAttribute("opacity", short ? "0.85" : "0.14");
+      document.getElementById("bulb-filament").setAttribute("stroke", short ? "#e8a00c" : "#8a97a5");
+      var st = document.getElementById("bulb-state");
+      st.textContent = short ? "Đèn sáng rực → bo đang CHẬP, rút điện kiểm tra nguội!"
+                             : "Đèn sáng mờ rồi tắt → bo có vẻ ổn";
+      st.setAttribute("fill", short ? "var(--red)" : "var(--green)");
+    });
+  });
+})();
+
+/* tam giác Ohm */
+(function(){
+  var out = document.getElementById("tri-out");
+  if(!out) return;
+  var data = {
+    v:["V = I × R","Điện áp = Dòng điện × Điện trở. Ví dụ: dòng 0,01A qua điện trở 330Ω tạo áp rơi 3,3V trên điện trở."],
+    i:["I = V ÷ R","Dòng điện = Điện áp ÷ Điện trở. Ví dụ: pin 4,5V qua điện trở 450Ω cho dòng 0,01A = 10mA."],
+    r:["R = V ÷ I","Điện trở = Điện áp ÷ Dòng điện. Ví dụ: cần rơi 2,5V ở dòng 0,01A thì R = 250Ω — chính là bài toán điện trở LED buổi 1."]
+  };
+  function pick(key){
+    document.querySelectorAll(".tri-seg").forEach(function(g){
+      g.classList.toggle("active", g.getAttribute("data-tri") === key);
+    });
+    out.innerHTML = "<b class='big'>" + data[key][0] + "</b>" + data[key][1];
+  }
+  document.querySelectorAll(".tri-seg").forEach(function(g){
+    g.addEventListener("click", function(){ pick(g.getAttribute("data-tri")); });
+    g.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(g.getAttribute("data-tri")); }
+    });
+  });
+  pick("v");
+})();
+
+/* ================= ĐỒNG HỒ KIM MÔ PHỎNG (BUỔI 2) ================= */
+(function(){
+  var meterBox = document.getElementById("vom-meter");
+  if(!meterBox) return;
+  var CX = 320, PY = 395, DIAL_Y = 562;
+  function vn(n, d){ return n.toFixed(d).replace(".", ","); }
+  function polar(r, frac){
+    var a = (-48 + 96 * frac) * Math.PI / 180;
+    return [CX + r * Math.sin(a), PY - r * Math.cos(a)];
+  }
+  function arcPath(r, f0, f1){
+    var p0 = polar(r, f0), p1 = polar(r, f1);
+    return "M" + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + " A" + r + " " + r + " 0 0 1 " + p1[0].toFixed(1) + " " + p1[1].toFixed(1);
+  }
+  var RANGES = [
+    {id:"off",    label:"OFF",       type:"off", angle:0},
+    {id:"dcv25",  label:"DCV 2,5",   type:"dc",  max:2.5, angle:-30},
+    {id:"dcv10",  label:"DCV 10",    type:"dc",  max:10,  angle:-60},
+    {id:"dcv50",  label:"DCV 50",    type:"dc",  max:50,  angle:-90},
+    {id:"dcv250", label:"DCV 250",   type:"dc",  max:250, angle:-120},
+    {id:"ohm1",   label:"Ω ×1",      type:"ohm", mult:1,   angle:-150},
+    {id:"ohm10",  label:"Ω ×10",     type:"ohm", mult:10,  angle:180},
+    {id:"ohm100", label:"Ω ×100",    type:"ohm", mult:100, angle:150},
+    {id:"acv10",  label:"ACV 10",    type:"ac",  max:10,  angle:120},
+    {id:"acv50",  label:"ACV 50",    type:"ac",  max:50,  angle:90},
+    {id:"acv250", label:"ACV 250",   type:"ac",  max:250, angle:60}
+  ];
+  var SCEN = [
+    {id:"hop-pin",  label:"Hộp pin 4,5V",        type:"dc", value:4.5,  desc:"hộp pin 3 viên AA, điện một chiều DC, que đỏ vào cực (+), que đen vào cực (−)"},
+    {id:"pin-aa",   label:"Pin AA 1,5V",         type:"dc", value:1.5,  desc:"một viên pin AA, điện một chiều DC"},
+    {id:"led",      label:"Áp trên LED 2V",      type:"dc", value:2,    desc:"đo song song hai đầu LED đỏ đang sáng trong mạch buổi 1"},
+    {id:"bien-ap",  label:"Biến áp ra 12V AC",   type:"ac", value:12,   desc:"đầu ra cuộn thứ cấp biến áp, điện xoay chiều AC, không phân biệt cực que"},
+    {id:"dien-tro", label:"Điện trở 330Ω",       type:"ohm", value:330, desc:"điện trở rời, đã tháo khỏi mạch, không có điện"},
+    {id:"thong",    label:"Dây dẫn (thông mạch)", type:"ohm", value:0,   desc:"một đoạn dây dẫn tốt, kiểm tra có đứt hay không"},
+    {id:"nguoc",    label:"Hộp pin nhưng ngược que", type:"dc", value:4.5, reversed:true, desc:"hộp pin 4,5V nhưng que đỏ chạm cực (−), que đen chạm cực (+)"},
+    {id:"luoi",     label:"Ổ điện lưới 100V AC",  type:"ac", value:100, danger:true, desc:"điện lưới Nhật 100V xoay chiều — trên mô phỏng thì thử được, ngoài thật chưa quen tay thì chưa tự đo"}
+  ];
+  var READS = [
+    {label:"Bài đọc kim 1", type:"dc", value:7.5, range:"dcv10", opts:["0,75V","7,5V","75V"], ans:1,
+     ex:"Dải DCV 10 đọc hàng 0–10: kim qua số 7 thêm nửa vạch lớn là 7,5V."},
+    {label:"Bài đọc kim 2", type:"dc", value:30, range:"dcv50", opts:["3V","30V","300V"], ans:1,
+     ex:"Dải DCV 50 đọc hàng 0–50: kim chỉ đúng số 30 là 30V. Đọc nhầm hàng 0–10 sẽ ra 6V — sai."},
+    {label:"Bài đọc kim 3", type:"ohm", value:330, range:"ohm10", opts:["33Ω","330Ω","3.300Ω"], ans:1,
+     ex:"Thang Ω×10: kim chỉ 33 trên hàng Ω, nhân 10 được 330Ω. Quên nhân hệ số là lỗi hay gặp nhất khi đo điện trở."},
+    {label:"Bài đọc kim 4", type:"ac", value:100, range:"acv250", opts:["10V","100V","250V"], ans:1,
+     ex:"Dải ACV 250 đọc hàng 0–250: kim chỉ 100 là 100V — đúng điện lưới Nhật."}
+  ];
+
+  /* dựng mặt đồng hồ */
+  var svg = "";
+  svg += '<svg viewBox="0 0 640 760" role="img" aria-label="Mặt đồng hồ kim VOM phóng to">';
+  svg += '<rect x="18" y="12" width="604" height="724" rx="38" fill="#12324f" stroke="#0a243c" stroke-width="4"/>';
+  svg += '<rect x="45" y="32" width="550" height="398" rx="24" fill="#fdf8ec" stroke="#c9bfa5" stroke-width="3"/>';
+  /* thang Ω */
+  var OHM_CENTER = 12;
+  function ohmFrac(r){ return OHM_CENTER / (OHM_CENTER + r); }
+  svg += '<path d="' + arcPath(298, 0, 1) + '" fill="none" stroke="#9a6a00" stroke-width="3.5"/>';
+  [[Infinity,"∞"],[100,"100"],[50,"50"],[30,"30"],[20,"20"],[10,"10"],[5,"5"],[2,"2"],[1,"1"],[0,"0"]]
+    .forEach(function(pair){
+      var f = pair[0] === Infinity ? 0 : ohmFrac(pair[0]);
+      var p1 = polar(298, f), p2 = polar(282, f), pt = polar(324, f);
+      svg += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#9a6a00" stroke-width="3"/>';
+      svg += '<text x="' + pt[0].toFixed(1) + '" y="' + (pt[1]+6).toFixed(1) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#7a5500">' + pair[1] + '</text>';
+    });
+  svg += '<text x="320" y="86" text-anchor="middle" font-size="19" font-weight="800" fill="#7a5500">Ω</text>';
+  /* thang V */
+  svg += '<path d="' + arcPath(245, 0, 1) + '" fill="none" stroke="#26313d" stroke-width="3.5"/>';
+  svg += '<path d="' + arcPath(245, 0.9, 1) + '" fill="none" stroke="#c0392b" stroke-width="7"/>';
+  for(var i = 0; i <= 50; i++){
+    var f = i / 50, len = i % 10 === 0 ? 22 : (i % 5 === 0 ? 15 : 9);
+    var a = polar(245, f), b = polar(245 - len, f);
+    svg += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="#26313d" stroke-width="' + (i % 10 === 0 ? 3.4 : 2) + '"/>';
+  }
+  [[270, [0,50,100,150,200,250], 16], [212, [0,10,20,30,40,50], 17], [182, [0,2,4,6,8,10], 19]].forEach(function(row){
+    row[1].forEach(function(n, k){
+      var pt = polar(row[0], k / 5);
+      svg += '<text x="' + pt[0].toFixed(1) + '" y="' + (pt[1]+6).toFixed(1) + '" text-anchor="middle" font-size="' + row[2] + '" font-weight="800" fill="#26313d">' + n + '</text>';
+    });
+  });
+  svg += '<text x="112" y="330" font-size="16" font-weight="800" fill="#26313d">DCV · ACV</text>';
+  svg += '<text x="470" y="330" font-size="16" font-weight="700" fill="#5b6b7c">V ⎓ / V ~</text>';
+  /* gương chống lệch */
+  svg += '<path d="' + arcPath(150, 0.04, 0.96) + '" fill="none" stroke="#b9c6d2" stroke-width="11"/>';
+  /* kim */
+  svg += '<g id="vom-needle"><polygon points="320,102 327,' + PY + ' 320,' + (PY+34) + ' 313,' + PY + '" fill="#c0392b"/></g>';
+  svg += '<circle cx="320" cy="' + PY + '" r="17" fill="#26313d"/><circle cx="320" cy="' + PY + '" r="6" fill="#ffd873"/>';
+  /* vít chỉnh 0 cơ */
+  svg += '<circle cx="320" cy="418" r="11" fill="#8a97a5" stroke="#5b6b7c" stroke-width="3"/><path d="M312 418 h16" stroke="#33414f" stroke-width="4"/>';
+  /* nhãn thang quanh núm xoay */
+  RANGES.forEach(function(r){
+    var a = r.angle * Math.PI / 180;
+    var x = CX + 118 * Math.sin(a), y = DIAL_Y - 118 * Math.cos(a);
+    if(r.id === "off") x += 42;
+    svg += '<text id="vom-label-' + r.id + '" x="' + x.toFixed(1) + '" y="' + (y+5).toFixed(1) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#d7e6f2">' + r.label + '</text>';
+  });
+  /* núm xoay */
+  svg += '<circle cx="320" cy="' + DIAL_Y + '" r="82" fill="#0d2b45" stroke="#3d5a73" stroke-width="5"/>';
+  for(var k = 0; k < 24; k++){
+    var ka = k * 15 * Math.PI / 180;
+    svg += '<line x1="' + (320 + 74 * Math.sin(ka)).toFixed(1) + '" y1="' + (DIAL_Y - 74 * Math.cos(ka)).toFixed(1)
+      + '" x2="' + (320 + 82 * Math.sin(ka)).toFixed(1) + '" y2="' + (DIAL_Y - 82 * Math.cos(ka)).toFixed(1) + '" stroke="#3d5a73" stroke-width="4"/>';
+  }
+  svg += '<g id="vom-dial"><path d="M320 ' + DIAL_Y + ' L320 ' + (DIAL_Y - 68) + '" stroke="#ffd873" stroke-width="11" stroke-linecap="round"/></g>';
+  svg += '<circle cx="320" cy="' + DIAL_Y + '" r="15" fill="#ffd873"/>';
+  /* nút 0Ω ADJ */
+  svg += '<circle cx="548" cy="' + DIAL_Y + '" r="37" fill="#0d2b45" stroke="#3d5a73" stroke-width="5"/>';
+  svg += '<path d="M548 ' + DIAL_Y + ' L548 ' + (DIAL_Y - 27) + '" stroke="#d7e6f2" stroke-width="7" stroke-linecap="round"/>';
+  svg += '<text x="548" y="' + (DIAL_Y + 62) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#d7e6f2">0Ω ADJ</text>';
+  /* lỗ que đo */
+  svg += '<circle cx="105" cy="688" r="25" fill="#10181f" stroke="#8a97a5" stroke-width="5"/>';
+  svg += '<text x="105" y="730" text-anchor="middle" font-size="16" font-weight="800" fill="#d7e6f2">COM −</text>';
+  svg += '<circle cx="535" cy="688" r="25" fill="#7c1d12" stroke="#e23b2e" stroke-width="5"/>';
+  svg += '<text x="535" y="730" text-anchor="middle" font-size="16" font-weight="800" fill="#ffb3a7">VΩmA +</text>';
+  /* huy hiệu chú thích 1–7 */
+  [[80,120,1],[512,176,2],[438,292,3],[282,418,4],[458,646,5],[548,498,6],[162,662,7]].forEach(function(bd){
+    svg += '<circle cx="' + bd[0] + '" cy="' + bd[1] + '" r="15" fill="#e8a00c" stroke="#b97e00" stroke-width="2.5"/>'
+      + '<text x="' + bd[0] + '" y="' + (bd[1]+6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#2a1d00">' + bd[2] + '</text>';
+  });
+  svg += '</svg>';
+  meterBox.innerHTML = svg;
+
+  var needle = document.getElementById("vom-needle");
+  var dial = document.getElementById("vom-dial");
+  var readout = document.getElementById("vom-readout");
+  var scenBox = document.getElementById("vom-scenarios");
+  var rangeBox = document.getElementById("vom-ranges");
+  var readBtns = document.getElementById("vom-read-btns");
+  var readOpts = document.getElementById("vom-read-opts");
+
+  var state = { scen: SCEN[0], range: RANGES[2], zeroed: false, read: null };
+  var curFrac = 0, curDial = -60, animId = null;
+
+  function animate(toFrac, toDial){
+    if(animId) cancelAnimationFrame(animId);
+    var fromFrac = curFrac, fromDial = curDial, start = null;
+    function frame(ts){
+      if(!start) start = ts;
+      var t = Math.min(1, (ts - start) / 850);
+      var e = 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2); /* easeOutBack nhẹ */
+      if(t >= 1) e = 1;
+      curFrac = fromFrac + (toFrac - fromFrac) * e;
+      curDial = fromDial + (toDial - fromDial) * Math.min(1, t * 1.4);
+      needle.setAttribute("transform", "rotate(" + (-48 + 96 * curFrac).toFixed(2) + " 320 " + PY + ")");
+      dial.setAttribute("transform", "rotate(" + curDial.toFixed(2) + " 320 " + DIAL_Y + ")");
+      if(t < 1) animId = requestAnimationFrame(frame);
+    }
+    animId = requestAnimationFrame(frame);
+  }
+
+  function rowLabel(range){
+    if(range.max === 250) return "hàng 0–250";
+    if(range.max === 50) return "hàng 0–50";
+    if(range.max === 10) return "hàng 0–10";
+    return "hàng 0–10 rồi chia 4";
+  }
+  function suggestRange(scen){
+    var cands = RANGES.filter(function(r){ return r.type === scen.type && r.max > scen.value; });
+    return cands.length ? cands[0].label : "";
+  }
+
+  function evaluate(){
+    var scen = state.scen, range = state.range;
+    RANGES.forEach(function(r){
+      var el = document.getElementById("vom-label-" + r.id);
+      if(el){ el.setAttribute("fill", r.id === range.id ? "#ffd873" : "#d7e6f2");
+              el.setAttribute("font-weight", r.id === range.id ? "800" : "700"); }
+    });
+    scenBox.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("active", !state.read && b.getAttribute("data-scen") === scen.id);
+    });
+    rangeBox.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-range") === range.id);
+    });
+
+    var frac = 0, cls = "readout", title = "", body = "";
+    var head = "Đang đo: " + scen.desc + ". ";
+    if(range.type === "off"){
+      cls = "readout warn"; title = "Đồng hồ đang OFF — kim nằm yên ở vạch 0";
+      body = head + "Anh chọn một thang đo ở Bước B: đo pin chọn DCV, đo biến áp/điện lưới chọn ACV, đo điện trở chọn Ω.";
+    } else if((scen.type === "dc" || scen.type === "ac") && range.type === "ohm"){
+      frac = 1.07; cls = "readout bad";
+      title = "NGUY HIỂM — thang Ω chạm vào mạch đang có điện!";
+      body = head + "Thang Ω chỉ đo khi mạch đã ngắt điện. Chạm vào nguồn điện sẽ cháy mạch đo trong đồng hồ. Đo điện áp phải dùng thang DCV/ACV.";
+    } else if(scen.type === "ohm" && (range.type === "dc" || range.type === "ac")){
+      frac = 0; cls = "readout warn";
+      title = "Kim không nhúc nhích — sai thang";
+      body = head + "Đo điện trở/thông mạch phải xoay về thang Ω, chập que chỉnh 0Ω rồi mới đo.";
+    } else if(scen.type === "dc" && range.type === "ac"){
+      frac = 0.015; cls = "readout warn";
+      title = "Kim rung nhẹ gần 0 — không đọc được";
+      body = head + "Đây là điện một chiều DC, thang ACV không đo đúng. Xoay về DCV nhé anh.";
+    } else if(scen.type === "ac" && range.type === "dc"){
+      frac = 0.015; cls = "readout warn";
+      title = "Kim rung quanh vạch 0 — không đọc được";
+      body = head + "Đây là điện xoay chiều AC, thang DCV không đo đúng. Xoay về ACV nhé anh.";
+    } else if(scen.type === "ohm" && range.type === "ohm"){
+      var scaled = scen.value / range.mult;
+      frac = ohmFrac(scaled);
+      if(!state.zeroed){
+        frac = Math.max(0, frac - 0.045);
+        cls = "readout warn";
+        title = "Chưa chỉnh 0Ω — kim lệch, số đọc chưa tin được";
+        body = head + "Trước khi đo điện trở: chập hai đầu que đo và vặn nút 0Ω ADJ cho kim về đúng số 0 bên phải. Anh bấm nút \"Chập hai que đo + vặn nút 0Ω ADJ\" phía trên rồi xem kim về đúng chỗ.";
+      } else if(scen.value === 0){
+        cls = "readout good"; title = "Kim về đúng 0Ω — dây thông mạch tốt";
+        body = head + "Điện trở gần 0Ω nghĩa là dây liền mạch, không đứt. Nếu kim nằm yên bên trái (∞) là dây đứt.";
+      } else {
+        var ideal = frac > 0.18 && frac < 0.85;
+        cls = ideal ? "readout good" : "readout warn";
+        title = "Kim chỉ " + vn(scaled, scaled % 1 ? 1 : 0) + " trên hàng Ω × " + range.mult + " = " + scen.value + "Ω";
+        body = head + "Đọc số trên hàng Ω ở trên cùng rồi nhân hệ số dải. "
+          + (frac <= 0.18 ? "Kim đang dồn về phía ∞, vạch rất dày khó đọc — đổi sang dải Ω lớn hơn (×10 hoặc ×100) cho kim vào giữa thang."
+             : frac >= 0.85 ? "Kim đang sát đầu 0 — đổi sang dải Ω nhỏ hơn để đọc chính xác hơn."
+             : "Kim ở vùng giữa thang, vạch thưa, đọc chính xác nhất. Đúng cách chọn dải rồi anh!");
+      }
+    } else {
+      /* đo điện áp đúng loại thang */
+      if(scen.reversed){
+        frac = -0.07; cls = "readout bad";
+        title = "Kim quay NGƯỢC, đập vào chốt chặn bên trái!";
+        body = head + "Đo DC phải đúng cực: que đỏ vào (+), que đen vào (−). Đảo hai que lại là kim lên đúng " + vn(scen.value,1) + "V. Trên đồng hồ thật, để kim đập mạnh nhiều lần sẽ cong kim.";
+      } else if(scen.value > range.max){
+        frac = 1.07; cls = "readout bad";
+        title = "Kim VƯỢT THANG, đập mạnh vào chốt chặn bên phải!";
+        body = head + "Dải " + range.label + " chỉ đo tối đa " + vn(range.max, range.max % 1 ? 1 : 0) + "V mà giá trị thật là " + vn(scen.value,1) + "V. Tăng dải đo lên " + suggestRange(scen) + " rồi đo lại. Nhớ quy tắc: dải đo luôn lớn hơn giá trị dự kiến.";
+      } else {
+        frac = scen.value / range.max;
+        var rowVal = range.max === 2.5 ? scen.value * 4 : scen.value;
+        var minor = range.max / 50;
+        cls = frac < 0.16 ? "readout warn" : "readout good";
+        title = "Kim chỉ " + vn(scen.value, scen.value % 1 ? 1 : 0) + "V — đọc " + rowLabel(range);
+        body = head + "Đang ở " + range.label + " nên đọc " + rowLabel(range) + ": kim ở số " + vn(rowVal, rowVal % 1 ? 1 : 0)
+          + (range.max === 2.5 ? ", chia 4 được " + vn(scen.value,1) + "V" : "")
+          + ". Mỗi vạch nhỏ trên thang này là " + vn(minor, minor < 1 ? 2 : 0) + "V. "
+          + (frac < 0.16 ? "Kim lên hơi ít nên đọc chưa chính xác — nếu còn dải nhỏ hơn mà vẫn lớn hơn giá trị đo thì hạ dải xuống; pin nhỏ đo bằng đồng hồ số sẽ rõ hơn."
+             : frac > 0.9 ? "Kim gần cuối thang, vẫn đọc được nhưng lần sau nên chọn dải lớn hơn một nấc cho an toàn."
+             : "Kim lên quá nửa thang, vạch thưa, đọc rõ và chính xác. Chọn dải rất chuẩn!");
+      }
+    }
+    if(state.read){
+      cls = "readout"; title = state.read.label + " — kim đang chỉ bao nhiêu?";
+      body = "Anh nhìn mặt đồng hồ phía trên: đang ở thang " + range.label + ". Tự đọc giá trị rồi chọn một đáp án bên dưới.";
+    }
+    readout.className = cls;
+    readout.innerHTML = "<b class='big'>" + title + "</b>" + body;
+    animate(frac, range.angle);
+  }
+
+  scenBox.innerHTML = SCEN.map(function(sc){
+    return '<button type="button" class="chipbtn' + (sc.danger ? " danger" : "") + '" data-scen="' + sc.id + '">' + sc.label + '</button>';
+  }).join("");
+  rangeBox.innerHTML = RANGES.map(function(r){
+    return '<button type="button" class="chipbtn" data-range="' + r.id + '">' + r.label + '</button>';
+  }).join("");
+  readBtns.innerHTML = READS.map(function(rd, i){
+    return '<button type="button" class="chipbtn" data-read="' + i + '">' + rd.label + '</button>';
+  }).join("");
+
+  function clearRead(){
+    state.read = null; readOpts.innerHTML = "";
+    readBtns.querySelectorAll("button").forEach(function(b){ b.classList.remove("active"); });
+  }
+  scenBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-scen]"); if(!b) return;
+    clearRead();
+    state.scen = SCEN.filter(function(sc){ return sc.id === b.getAttribute("data-scen"); })[0];
+    evaluate();
+  });
+  rangeBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-range]"); if(!b) return;
+    var next = RANGES.filter(function(r){ return r.id === b.getAttribute("data-range"); })[0];
+    if(next.type === "ohm" && next.id !== state.range.id) state.zeroed = false;
+    state.range = next;
+    if(state.read) clearRead();
+    evaluate();
+  });
+  document.getElementById("vom-zero").addEventListener("click", function(){
+    if(state.range.type !== "ohm"){
+      readout.className = "readout warn";
+      readout.innerHTML = "<b class='big'>Chỉnh 0Ω chỉ làm khi đang ở thang Ω</b>Hiện đồng hồ đang ở thang " + state.range.label + ". Đo điện áp không cần chỉnh 0Ω. Muốn tập chỉnh: chọn vật \"Điện trở 330Ω\" và thang Ω ×10 trước nhé anh.";
+      return;
+    }
+    clearRead();
+    readout.className = "readout";
+    readout.innerHTML = "<b class='big'>Đang chập hai que đo, vặn 0Ω ADJ…</b>Kim chạy về đúng số 0 ở bên phải thang Ω. Xong rồi mới tách que ra để đo điện trở.";
+    animate(1, state.range.angle);
+    setTimeout(function(){ state.zeroed = true; evaluate(); }, 1150);
+  });
+  document.getElementById("vom-reset").addEventListener("click", function(){
+    clearRead(); state.scen = SCEN[0]; state.range = RANGES[2]; state.zeroed = false; evaluate();
+  });
+  var preset = document.getElementById("vom-preset");
+  if(preset) preset.addEventListener("click", function(){
+    clearRead(); state.scen = SCEN[0]; state.range = RANGES[2]; state.zeroed = false; evaluate();
+    document.getElementById("vom-card").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  readBtns.addEventListener("click", function(e){
+    var b = e.target.closest("[data-read]"); if(!b) return;
+    var rd = READS[+b.getAttribute("data-read")];
+    readBtns.querySelectorAll("button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    state.read = rd;
+    state.scen = {id:"read", label:rd.label, type:rd.type, value:rd.value, desc:"bài tập đọc kim"};
+    state.range = RANGES.filter(function(r){ return r.id === rd.range; })[0];
+    state.zeroed = true;
+    readOpts.innerHTML = rd.opts.map(function(o, i){
+      return '<button type="button" data-opt="' + i + '">' + o + '</button>';
+    }).join("");
+    evaluate();
+    meterBox.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  readOpts.addEventListener("click", function(e){
+    var b = e.target.closest("[data-opt]"); if(!b || !state.read) return;
+    var rd = state.read, pick = +b.getAttribute("data-opt");
+    readOpts.querySelectorAll("button").forEach(function(x, i){
+      x.disabled = true;
+      if(i === rd.ans) x.classList.add("right");
+      else if(i === pick) x.classList.add("wrong");
+    });
+    readout.className = pick === rd.ans ? "readout good" : "readout bad";
+    readout.innerHTML = "<b class='big'>" + (pick === rd.ans ? "Đúng rồi anh!" : "Chưa đúng — đáp án là " + rd.opts[rd.ans]) + "</b>" + rd.ex;
+    state.read = null;
+  });
+
+  evaluate();
+})();
 /* mở đúng trang theo hash khi tải lại */
 (function(){
   var h = (location.hash || "").replace("#","");
