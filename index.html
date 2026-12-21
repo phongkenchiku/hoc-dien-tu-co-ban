@@ -54,10 +54,11 @@ header.hero::after{content:"";position:absolute;inset:auto -40px -70px auto;widt
 /* ---------- nav ---------- */
 nav.tabs{position:sticky;top:0;z-index:50;background:var(--bg);
   border-bottom:1px solid var(--line);padding:10px 0 8px}
-nav.tabs .row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 16px;max-width:880px;margin:0 auto}
-@media(min-width:760px){:root{--nav-offset:80px} nav.tabs .row{grid-template-columns:repeat(8,1fr)}}
+nav.tabs .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 12px;max-width:880px;margin:0 auto}
+@media(min-width:760px){:root{--nav-offset:80px} nav.tabs .row{grid-template-columns:repeat(10,1fr)}}
 nav.tabs button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
-  font:inherit;font-size:14.5px;font-weight:700;line-height:1.25;padding:8px 4px;border-radius:12px;cursor:pointer}
+  font:inherit;font-size:13.5px;font-weight:700;line-height:1.25;padding:8px 2px;border-radius:12px;cursor:pointer}
+@media(min-width:760px){nav.tabs button{font-size:14.5px;padding:8px 4px}}
 nav.tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
 @media (prefers-color-scheme:dark){nav.tabs button.active{background:var(--blue);border-color:var(--blue);color:#06121e}}
 
@@ -331,6 +332,58 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .read-opts button.right{border-color:var(--green);background:var(--green-soft)}
 .read-opts button.wrong{border-color:var(--red);background:var(--red-soft)}
 
+/* ---------- tra cứu bấm-là-ra & phòng lab ---------- */
+.hot{cursor:pointer}
+.hot .hit{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);stroke-width:4}
+.hot:hover .hit,.hot:focus .hit{stroke:var(--amber);stroke-dasharray:9 7}
+.hot.active .hit{stroke:var(--amber);stroke-dasharray:none}
+.hot:focus{outline:none}
+.dict-detail{border:2px solid var(--amber)}
+.dict-head{display:flex;gap:16px;align-items:flex-start}
+.dict-sym{flex:0 0 104px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px}
+.dict-sym svg{width:100%;height:auto;display:block}
+.dict-sym figcaption{text-align:center;font-size:13px;color:var(--muted);font-weight:700;line-height:1.35}
+.dict-main{flex:1;min-width:0}
+.dict-main h3{margin-bottom:2px}
+.dict-en{color:var(--muted);margin:0 0 8px;font-size:15.5px}
+@media(max-width:480px){.dict-sym{flex-basis:82px}}
+.meter-dict-wrap{max-width:440px;margin:6px auto}
+.meter-dict-wrap svg{width:100%;height:auto;display:block}
+.lab-display{background:#10181f;color:#7dffb0;border-radius:14px;padding:18px 14px;text-align:center;margin:12px 0}
+.lab-display .num{font-size:44px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.lab-display .mode{color:#cfe2f2;font-size:15px;font-weight:700}
+.quickq{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+.quickq h4{margin-top:0}
+.quickq .read-opts button{font-size:16.5px;line-height:1.4}
+.quickq .explain{display:none}
+.quickq .explain.show{display:block}
+.term-inline{font:inherit;font-weight:700;color:inherit;background:none;border:0;min-height:0;
+  border-bottom:2.5px dotted var(--blue);padding:0 1px;cursor:pointer}
+.term-inline:active{background:var(--amber-soft)}
+.sheet-backdrop{position:fixed;inset:0;background:rgba(6,18,30,.55);z-index:90;display:none}
+.sheet-backdrop.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--panel);color:var(--ink);
+  border-radius:22px 22px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-height:82vh;overflow:auto;display:none;box-shadow:0 -8px 40px rgba(0,0,0,.35)}
+.sheet.show{display:block}
+@media(min-width:700px){.sheet{left:50%;right:auto;bottom:32px;transform:translateX(-50%);
+  width:min(560px,92vw);border-radius:22px}}
+.sheet h3{margin:0 44px 2px 0;font-size:24px}
+.sheet .close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--line);background:var(--panel2);color:var(--ink);font-size:20px;cursor:pointer}
+.deep-toggle{margin-top:10px}
+.pro-cards{display:grid;gap:12px;margin:16px 0}
+@media(min-width:640px){.pro-cards{grid-template-columns:1fr 1fr}}
+.pro-card{display:block;text-decoration:none;color:inherit;background:var(--navy);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow)}
+.pro-card.amber{background:linear-gradient(135deg,#b97e00,#e8a00c);color:#2a1d00}
+.pro-card h3{margin:0 0 6px;font-size:22px;color:#ffd873}
+.pro-card.amber h3{color:#2a1d00}
+.pro-card p{margin:0;color:#cfe2f2;font-size:16px}
+.pro-card.amber p{color:#4a3500}
+.pro-card .go{display:inline-block;margin-top:12px;font-weight:800;color:#fff}
+.pro-card.amber .go{color:#2a1d00}
+
 footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10px}
 .selfq details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0;background:var(--panel2)}
 .selfq summary{font-weight:700;cursor:pointer;padding:10px 0}
@@ -358,6 +411,8 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button data-page="roadmap">Lộ trình</button>
     <button data-page="lesson1">Buổi 1</button>
     <button data-page="lesson2">Buổi 2</button>
+    <button data-page="dict">Tra cứu</button>
+    <button data-page="lab">Phòng lab</button>
     <button data-page="mindmap">Mindmap</button>
     <button data-page="glossary">Thuật ngữ</button>
     <button data-page="books">Sách</button>
@@ -377,6 +432,21 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <p id="home-progress-text" style="margin:4px 0 0;color:var(--muted)"></p>
     <p style="margin:10px 0 0">Điều kiện qua giai đoạn: trắc nghiệm buổi 1 và buổi 2 đều đạt từ <b>8/10</b>, thực hành đủ các mục đo cơ bản. Xem toàn bộ lộ trình ở mục <a href="#" data-goto="roadmap">Lộ trình học</a>.</p>
   </div>
+
+  <div class="pro-cards">
+    <a class="pro-card" href="#" data-goto="dict">
+      <h3>Tra cứu như từ điển</h3>
+      <p>Bo mạch mẫu và hai máy đo của anh vẽ lớn: bấm vào linh kiện, nút bấm hay thang đo nào là hiện tên, nhiệm vụ, cách đo kiểm và lỗi thường gặp. Gõ không dấu cũng tìm được.</p>
+      <span class="go">Mở tra cứu →</span>
+    </a>
+    <a class="pro-card amber" href="#" data-goto="lab">
+      <h3>Phòng lab kéo thanh</h3>
+      <p>Kéo thanh I–V–R xem LED sáng, kéo nhiệt mỏ hàn xem mối hàn, bấm chọn thang đo, kéo chia áp — sai là báo ngay, mỗi lab có câu hỏi nhanh chấm tại chỗ.</p>
+      <span class="go">Vào phòng lab →</span>
+    </a>
+  </div>
+  <div class="note info"><b>Mẹo học nhanh trên trang này</b>
+  Trong bài học, chữ có <b>gạch chấm xanh</b> là thuật ngữ bấm được tại chỗ — chạm vào là mở giải thích như từ điển, không cần rời bài đang học.</div>
 
   <h2 class="sec" style="margin-top:26px">Bài học theo buổi</h2>
   <p class="lead">Học lần lượt buổi 1 rồi buổi 2. Mỗi buổi đi theo 5 bước dưới đây — bước nhìn hình và thử mô phỏng là bước giúp hiểu nhanh nhất, đừng bỏ qua.</p>
@@ -1015,6 +1085,171 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 </section>
 
+<!-- ================= TRA CỨU LINH KIỆN & MÁY ĐO ================= -->
+<section class="page" id="page-dict">
+  <h2 class="sec">Tra cứu linh kiện &amp; máy đo</h2>
+  <p class="lead">Như từ điển của người thợ: <b>bấm vào linh kiện trên bo mạch</b> hoặc <b>bấm vào nút/thang/lỗ que trên máy đo</b> là hiện tên, nhiệm vụ, cách đo kiểm bằng chính đồ nghề của anh và lỗi thường gặp. Gõ tìm không dấu cũng được — ví dụ gõ <b>tu dien</b>, <b>bien ap</b>, <b>opto</b>.</p>
+  <input class="search" id="dict-search" type="search" placeholder="Tìm linh kiện… ví dụ: tu dien, diode, cau chi, mosfet" aria-label="Tìm linh kiện">
+  <div class="chiprow" id="dict-results" role="group" aria-label="Danh sách linh kiện"></div>
+
+  <div class="card">
+    <h3>Bo mạch mẫu — bấm vào từng linh kiện</h3>
+    <p>Đây là bo nguồn xung thu gọn: điện vào bên trái qua cầu chì, cầu diode, tụ lọc; biến áp xung ở giữa; phía phải là phần điện áp thấp. Chạm từng món để tra.</p>
+    <div class="fig" style="padding:8px">
+      <div id="pcb-board"></div>
+      <p class="figcap">Viền vàng = linh kiện đang tra. Trên điện thoại, chạm thẳng vào hình linh kiện hoặc chọn tên ở hàng nút phía trên.</p>
+    </div>
+    <div id="comp-detail" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h3>Máy đo của anh — bấm vào từng nút, thang, lỗ que</h3>
+    <p>Hai máy anh đang dùng: đồng hồ số <b>ANENG M118A</b> (tự nhận thang, bấm SELECT đổi chế độ) và đồng hồ kim <b>DE-960TR</b> (xoay núm chọn thang, chỉnh 0Ω trước khi đo trở).</p>
+    <div class="chiprow" role="group" aria-label="Chọn máy đo">
+      <button type="button" class="chipbtn active" data-meter="digital">Đồng hồ số M118A</button>
+      <button type="button" class="chipbtn" data-meter="analog">Đồng hồ kim DE-960TR</button>
+    </div>
+    <div class="meter-dict-wrap" id="meter-dict"></div>
+    <p class="chip-label">Hoặc chọn nhanh từng bộ phận / thang đo:</p>
+    <div class="chiprow" id="meter-parts" role="group" aria-label="Bộ phận máy đo"></div>
+    <div id="meter-detail" aria-live="polite"></div>
+  </div>
+
+  <div class="note warn"><b>An toàn khi đo kiểm thật</b>
+  Tra cứu trên trang thì bấm thoải mái. Ngoài thật: đo điện trở/diode/thông mạch/tụ phải <b>ngắt điện và xả tụ</b> trước; đo dòng phải mắc nối tiếp và que đỏ chuyển sang lỗ 10A (M118A); chưa quen tay thì chưa tự đo điện lưới.</div>
+</section>
+
+<!-- ================= PHÒNG LAB KÉO THANH ================= -->
+<section class="page" id="page-lab">
+  <h2 class="sec">Phòng lab kéo thanh</h2>
+  <p class="lead">Bốn bàn thí nghiệm kéo–bấm là thấy kết quả ngay, sai là báo rõ sai ở đâu. Làm xong mỗi lab, trả lời câu hỏi nhanh ở cuối để tự kiểm tra.</p>
+  <div class="chiprow" role="group" aria-label="Chọn bàn thí nghiệm">
+    <button type="button" class="chipbtn" data-scroll="lab-ohm">Lab Ohm I–V–R</button>
+    <button type="button" class="chipbtn" data-scroll="lab-solder">Lab hàn nhiệt</button>
+    <button type="button" class="chipbtn" data-scroll="lab-measure">Lab đo đạc</button>
+    <button type="button" class="chipbtn" data-scroll="lab-divider">Lab chia áp</button>
+  </div>
+
+  <div class="card" id="lab-ohm">
+    <h3>Lab 1 · Kéo I–V–R: mạch LED</h3>
+    <p>Kéo áp nguồn và điện trở, nhìn dòng điện và độ sáng LED thay đổi theo định luật Ohm. LED đỏ cần 2V, dòng đẹp khoảng 5–15 mA, quá 20 mA là cháy.</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 250" role="img" aria-label="Mạch pin, điện trở và LED trong lab Ohm">
+        <circle id="lab-ohm-glow" cx="545" cy="70" r="52" fill="#ffd23e" opacity=".55"/>
+        <path d="M120 200 V70 H300 M420 70 H545 M545 110 V200 H120" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="78" y="140" width="84" height="80" rx="10" fill="var(--navy)"/>
+        <text x="120" y="176" text-anchor="middle" font-size="19" font-weight="800" fill="#ffd873" id="lab-ohm-batt">4,5V</text>
+        <text x="120" y="202" text-anchor="middle" font-size="14" fill="#cfe2f2">nguồn</text>
+        <path d="M300 70 l12 -20 l24 40 l24 -40 l24 40 l24 -40 l12 20" fill="none" stroke="#9a6a00" stroke-width="6" stroke-linejoin="round"/>
+        <text x="360" y="28" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)" id="lab-ohm-rlabel">R = 330Ω</text>
+        <text x="360" y="126" text-anchor="middle" font-size="16" fill="var(--muted)" id="lab-ohm-vr">áp trên R: 2,5V</text>
+        <path d="M522 48 L568 48 L545 90 Z" fill="#e23b2e"/><rect x="520" y="94" width="50" height="9" fill="#e23b2e"/>
+        <text x="545" y="140" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">LED đỏ 2V</text>
+        <path d="M250 200 h70 M302 188 l18 12 -18 12" fill="none" stroke="var(--blue)" stroke-width="5"/>
+        <text x="285" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="var(--blue)" id="lab-ohm-ilabel">I = 7,6 mA</text>
+      </svg>
+    </div>
+    <div class="slider-row"><label for="lab-ohm-v">Áp nguồn V <output id="lab-ohm-v-out">4,5 V</output></label>
+      <input type="range" id="lab-ohm-v" min="3" max="12" step="0.5" value="4.5"></div>
+    <div class="slider-row"><label for="lab-ohm-r">Điện trở R <output id="lab-ohm-r-out">330 Ω</output></label>
+      <input type="range" id="lab-ohm-r" min="47" max="1000" step="1" value="330"></div>
+    <div class="readout good" id="lab-ohm-out" role="status"></div>
+    <div class="quickq" data-quick="ohm"></div>
+  </div>
+
+  <div class="card" id="lab-solder">
+    <h3>Lab 2 · Hàn nhiệt: kéo nhiệt độ mỏ hàn</h3>
+    <p>Mỏ <b>goot KS-30R</b> của anh là mỏ 30W nhiệt cố định (đầu mỏ nóng tới khoảng 480°C khi không tải), không có núm chỉnh nhiệt — lab này để anh hiểu nhiệt độ quyết định mối hàn ra sao, và vì sao chỉ chạm hàn <b>2–3 giây</b> rồi rút mỏ ra.</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 300" role="img" aria-label="Mỏ hàn chạm vào mối hàn trên bo mạch">
+        <rect x="60" y="228" width="560" height="42" rx="8" fill="#14632f"/>
+        <circle cx="430" cy="249" r="17" fill="#d9b64a"/><circle cx="430" cy="249" r="8" fill="#0d3a1e"/>
+        <path d="M430 228 V150" stroke="#8a97a5" stroke-width="9" stroke-linecap="round"/>
+        <text x="430" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">chân linh kiện</text>
+        <g id="solder-cold" opacity="0">
+          <path d="M392 228 l14 -34 l12 18 l12 -30 l12 30 l12 -18 l14 34 Z" fill="#9aa7b4"/>
+          <text x="430" y="292" text-anchor="middle" font-size="17" font-weight="800" fill="var(--muted)">thiếc vón cục, xù xì — hàn nguội</text>
+        </g>
+        <g id="solder-good">
+          <path d="M388 228 Q430 158 472 228 Z" fill="#cfd8e0"/>
+          <path d="M404 214 Q424 182 446 196" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+          <text x="430" y="292" text-anchor="middle" font-size="17" font-weight="800" fill="var(--green)">mối hàn bóng, hình nón — đạt</text>
+        </g>
+        <g id="solder-burnt" opacity="0">
+          <path d="M394 228 Q430 176 466 228 Z" fill="#5a4632"/>
+          <ellipse cx="430" cy="230" rx="58" ry="10" fill="#2e2118" opacity=".65"/>
+          <path d="M398 190 q-10 -22 2 -40 M438 182 q12 -24 0 -44" fill="none" stroke="#8a97a5" stroke-width="6" stroke-linecap="round"/>
+          <text x="430" y="292" text-anchor="middle" font-size="17" font-weight="800" fill="var(--red)">nhựa thông cháy đen, dễ bong pad</text>
+        </g>
+        <path d="M120 60 L352 196" stroke="#33414f" stroke-width="34" stroke-linecap="round"/>
+        <path d="M300 168 L392 216" stroke="#8a97a5" stroke-width="20" stroke-linecap="round"/>
+        <circle id="solder-tipglow" cx="398" cy="219" r="17" fill="#ff7a1a" opacity=".35"/>
+        <text x="150" y="44" font-size="18" font-weight="800" fill="var(--ink)">mỏ hàn KS-30R</text>
+        <text x="586" y="150" text-anchor="middle" font-size="30" font-weight="800" fill="var(--red)" id="solder-temp-label">350°C</text>
+      </svg>
+    </div>
+    <div class="slider-row"><label for="lab-solder-t">Nhiệt độ đầu mỏ <output id="lab-solder-t-out">350 °C</output></label>
+      <input type="range" id="lab-solder-t" min="200" max="480" step="10" value="350"></div>
+    <div class="slider-row"><label for="lab-solder-time">Thời gian chạm hàn <output id="lab-solder-time-out">2,5 giây</output></label>
+      <input type="range" id="lab-solder-time" min="1" max="6" step="0.5" value="2.5"></div>
+    <div class="readout good" id="lab-solder-out" role="status"></div>
+    <div class="note info"><b>Mẹo hàn đúng với KS-30R của anh</b>
+    Cắm mỏ chờ nóng hẳn rồi <b>tráng thiếc đầu mỏ</b> cho bóng. Đặt đầu mỏ chạm cả chân linh kiện lẫn pad, đưa dây thiếc vào điểm chạm (không đưa thiếc lên mỏ), thiếc chảy lan đều thì rút thiếc trước, rút mỏ sau — tổng cộng 2–3 giây. Mối hàn đạt: bóng, hình nón ôm chân. Xù xì là thiếu nhiệt/thiếu thiếc; đen và khói nhiều là chạm quá lâu.</div>
+    <div class="quickq" data-quick="solder"></div>
+  </div>
+
+  <div class="card" id="lab-measure">
+    <h3>Lab 3 · Đo đạc: chọn vật, chọn thang</h3>
+    <p>Chọn vật cần đo, chọn máy, rồi chọn thang/chế độ. Đúng thang thì kim/số hiện kết quả; sai thang báo lỗi rõ ràng như ngoài thật — nhưng không cháy máy.</p>
+    <p class="chip-label">Bước A · Vật cần đo:</p>
+    <div class="chiprow" id="lab-meas-obj" role="group" aria-label="Chọn vật cần đo"></div>
+    <p class="chip-label">Bước B · Máy đo:</p>
+    <div class="chiprow" id="lab-meas-meter" role="group" aria-label="Chọn máy đo">
+      <button type="button" class="chipbtn active" data-meas-meter="digital">Đồng hồ số M118A</button>
+      <button type="button" class="chipbtn" data-meas-meter="analog">Đồng hồ kim DE-960TR</button>
+    </div>
+    <p class="chip-label">Bước C · Thang / chế độ:</p>
+    <div class="chiprow" id="lab-meas-mode" role="group" aria-label="Chọn thang đo"></div>
+    <div class="lab-display" id="lab-meas-display" role="status">
+      <div class="mode" id="lab-meas-mode-label">M118A · thang V⎓ (điện áp DC)</div>
+      <div class="num" id="lab-meas-num">4,52 V</div>
+      <div class="mode" id="lab-meas-sub">que đỏ cực (+), que đen cực (−), đo song song</div>
+    </div>
+    <div class="readout good" id="lab-meas-out" role="status"></div>
+    <div class="quickq" data-quick="measure"></div>
+  </div>
+
+  <div class="card" id="lab-divider">
+    <h3>Lab 4 · Chia áp: kéo R1 / R2</h3>
+    <p>Hai điện trở mắc nối tiếp chia điện áp nguồn thành áp ra nhỏ hơn — cách bo mạch tạo áp tham chiếu, áp hồi tiếp cho IC nguồn. Kéo thử xem áp ra chạy theo tỉ lệ nào.</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 290" role="img" aria-label="Mạch chia áp hai điện trở">
+        <path d="M170 40 H510 M510 40 V250 H170 M170 250 V40" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="96" y="112" width="92" height="66" rx="10" fill="var(--navy)"/>
+        <text x="142" y="140" text-anchor="middle" font-size="18" font-weight="800" fill="#ffd873" id="lab-div-vin">12V</text>
+        <text x="142" y="163" text-anchor="middle" font-size="14" fill="#cfe2f2">áp vào</text>
+        <path d="M300 40 l14 -18 l24 36 l24 -36 l24 36 l14 -18" fill="none" stroke="#9a6a00" stroke-width="6" stroke-linejoin="round"/>
+        <text x="350" y="86" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)" id="lab-div-r1">R1 = 10kΩ</text>
+        <path d="M510 96 l20 14 l-40 24 l40 24 l-40 24 l20 14" fill="none" stroke="#9a6a00" stroke-width="6" stroke-linejoin="round"/>
+        <text x="574" y="152" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)" id="lab-div-r2">R2 = 10kΩ</text>
+        <circle cx="510" cy="196" r="9" fill="var(--red)"/>
+        <path d="M510 196 H600" stroke="var(--red)" stroke-width="5"/>
+        <text x="600" y="182" text-anchor="middle" font-size="19" font-weight="800" fill="var(--red)" id="lab-div-vout">Vout = 6V</text>
+        <text x="340" y="282" text-anchor="middle" font-size="16" fill="var(--muted)">Vout = Vin × R2 ÷ (R1 + R2)</text>
+      </svg>
+      <div class="voltbar" aria-label="Thanh chia áp"><div id="lab-div-bar1" style="flex:1;background:var(--amber-soft)">R1 giữ 6V</div><div id="lab-div-bar2" style="flex:1;background:var(--green-soft)">R2 = Vout 6V</div></div>
+    </div>
+    <div class="slider-row"><label for="lab-div-v">Áp vào Vin <output id="lab-div-v-out">12 V</output></label>
+      <input type="range" id="lab-div-v" min="5" max="24" step="1" value="12"></div>
+    <div class="slider-row"><label for="lab-div-r1in">Điện trở R1 (trên) <output id="lab-div-r1-out">10 kΩ</output></label>
+      <input type="range" id="lab-div-r1in" min="1" max="100" step="1" value="10"></div>
+    <div class="slider-row"><label for="lab-div-r2in">Điện trở R2 (dưới) <output id="lab-div-r2-out">10 kΩ</output></label>
+      <input type="range" id="lab-div-r2in" min="1" max="100" step="1" value="10"></div>
+    <div class="readout good" id="lab-div-out" role="status"></div>
+    <div class="quickq" data-quick="divider"></div>
+  </div>
+</section>
+
 <!-- ================= MINDMAP ================= -->
 <section class="page" id="page-mindmap">
   <h2 class="sec">Mindmap — Sơ đồ tư duy</h2>
@@ -1109,6 +1344,19 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 </section>
 
+</div>
+
+<div class="sheet-backdrop" id="term-backdrop"></div>
+<div class="sheet" id="term-sheet" role="dialog" aria-modal="true" aria-labelledby="term-sheet-title">
+  <button type="button" class="close" id="term-sheet-close" aria-label="Đóng giải thích">✕</button>
+  <h3 id="term-sheet-title"></h3>
+  <p class="dict-en" id="term-sheet-en"></p>
+  <p id="term-sheet-def"></p>
+  <div class="note warn" style="margin:12px 0"><b>Hình dung đời thường</b><span id="term-sheet-like"></span></div>
+  <div class="btnrow">
+    <button type="button" class="bigbtn ghost" id="term-sheet-glossary">Xem trong mục Thuật ngữ</button>
+    <button type="button" class="bigbtn" id="term-sheet-ok">Đã hiểu, học tiếp</button>
+  </div>
 </div>
 
 <footer>Học điện tử cơ bản<br>Tiến độ lưu trên trình duyệt của máy này.</footer>
@@ -1296,11 +1544,11 @@ glossaryList.innerHTML = TERMS.map(termHTML).join("");
 bindTerms(glossaryList);
 var glossaryFilter = "all";
 function applyGlossary(){
-  var q = document.getElementById("glossary-search").value.trim().toLowerCase();
+  var q = normalizeText(document.getElementById("glossary-search").value);
   var visible = 0;
   glossaryList.querySelectorAll(".term").forEach(function(el){
     var show = (glossaryFilter === "all" || el.getAttribute("data-lesson") === glossaryFilter)
-      && (!q || el.getAttribute("data-name").indexOf(q) !== -1);
+      && (!q || normalizeText(el.getAttribute("data-name")).indexOf(q) !== -1);
     el.style.display = show ? "" : "none";
     if(show) visible++;
   });
@@ -1644,7 +1892,7 @@ var MINDMAPS = {
     {label:"Đồng hồ kim", desc:"DE-960TR: kim phản ứng nhanh, đọc hàng số theo dải đo.", goto:"lesson2", gotoLabel:"Mở buổi 2", key:"l2-p1"},
     {label:"Đồng hồ số", desc:"ANENG M118A: số rõ ràng, chính xác, phản ứng chậm hơn kim.", goto:"lesson1", gotoLabel:"Mở buổi 1", key:"l1-p1"},
     {label:"Biến áp", desc:"Đổi điện áp AC theo tỉ số vòng dây; đo áp ra bằng thang ACV.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
-  {label:"Linh kiện", desc:"Giai đoạn 2 (sắp có): điện trở, tụ điện, diode, transistor, LED — nhận dạng và đo sống/chết.", goto:"roadmap", gotoLabel:"Xem lộ trình",
+  {label:"Linh kiện", desc:"Điện trở, tụ điện, diode, transistor, LED — bấm vào bo mạch mẫu để tra tên, nhiệm vụ và cách đo sống/chết.", goto:"dict", gotoLabel:"Tra cứu linh kiện",
    children:[
     {label:"Tụ điện", desc:"Tích và phóng điện tích; tụ nguồn giữ điện lâu sau khi rút điện.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
     {label:"LED", desc:"Đèn phát quang, luôn mắc điện trở hạn dòng nối tiếp.", goto:"tools", gotoLabel:"Tính điện trở LED", key:"l1-p2"}]},
@@ -2217,10 +2465,829 @@ refreshProgress = function(){ _refreshProgress(); renderMindmap(); };
 
   evaluate();
 })();
+/* ================= TRA CỨU LINH KIỆN (TỪ ĐIỂN BẤM-LÀ-RA) ================= */
+function normalizeText(s){
+  return String(s || "").toLowerCase().normalize("NFD")
+    .replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/\s+/g, " ").trim();
+}
+function escHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+var COMPONENTS = [
+ {id:"cau-chi", name:"Cầu chì", en:"Fuse · ký hiệu F", sym:"F — hình chữ nhật có sợi dây",
+  job:"Vệ sĩ của bo mạch: dòng vượt mức ghi trên thân (ví dụ 3,15A) thì sợi dây bên trong đứt, cắt điện để linh kiện khác không cháy theo.",
+  measure:"Ngắt điện. M118A thang thông mạch (bíp): hai que hai đầu cầu chì, tốt thì bíp và gần 0Ω. DE-960TR thang Ω×1 đã chỉnh 0Ω: kim về 0 là tốt, kim nằm yên bên trái (∞) là đã đứt.",
+  fault:"Đứt cầu chì thường là hậu quả, không phải nguyên nhân: bo đang chập ở đâu đó (cầu diode, MOSFET, IC nguồn). Thay cầu chì đúng trị số A và V, tìm chỗ chập trước khi cấp điện lại, tuyệt đối không nối tắt cầu chì bằng dây đồng.",
+  goto:"lesson1", gotoLabel:"Ôn an toàn điện · buổi 1", kw:"cau chi fuse bao ve dut"},
+ {id:"cau-diode", name:"Cầu diode (chỉnh lưu cầu)", en:"Bridge rectifier · ký hiệu BR / DB", sym:"4 diode xếp hình thoi, chân ~ ~ + −",
+  job:"Biến điện xoay chiều AC thành điện một chiều DC nhấp nhô để tụ lọc làm phẳng. Hai chân ~ nhận AC vào, chân + và − đưa DC ra.",
+  measure:"Ngắt điện, xả tụ. M118A thang diode: đo từng cặp chân, mỗi mối diode tốt cho khoảng 0,5–0,7V một chiều và OL chiều ngược. Đo 4 mối đều như vậy là cầu còn tốt.",
+  fault:"Một diode trong cầu bị chập là pan rất thường gặp: nổ cầu chì, tụ lọc phồng. Đo thấy 0V cả hai chiều ở một cặp chân là chập.",
+  goto:"roadmap", gotoLabel:"Xem lộ trình giai đoạn 4", kw:"cau diode chinh luu bridge rectifier ac dc"},
+ {id:"tu-hoa", name:"Tụ hóa (tụ phân cực)", en:"Electrolytic capacitor · ký hiệu C", sym:"C — hai vạch, một vạch cong · có cực +/−",
+  job:"Tích điện rồi phóng ra để lọc nguồn, làm phẳng điện áp sau chỉnh lưu. Tụ lọc nguồn lớn (ví dụ 100µF/400V) giữ điện rất lâu sau khi rút điện. Vạch màu trên thân là cực âm (−).",
+  measure:"Ngắt điện và XẢ TỤ trước. M118A bấm SELECT tới chế độ tụ (F): đo đúng cực, số µF gần trị ghi trên thân (±20% là bình thường). DE-960TR thang Ω×1k: kim vọt sang phải rồi từ từ lùi về trái là tụ còn nạp/xả được.",
+  fault:"Phồng đầu, rò dung dịch, khô tụ (dung lượng giảm mạnh) gây nguồn yếu, máy chạy chập chờn. Chập tụ thì đo Ω gần 0 cả hai chiều. Lắp ngược cực tụ sẽ phồng và nổ.",
+  goto:"lesson1", gotoLabel:"Ôn xả tụ · buổi 1", kw:"tu hoa tu dien electrolytic capacitor loc nguon phan cuc"},
+ {id:"tu-gom", name:"Tụ gốm / tụ film", en:"Ceramic / film capacitor · ký hiệu C", sym:"C — hai vạch thẳng · không phân cực",
+  job:"Lọc nhiễu tần số cao, truyền tín hiệu, dập xung. Trị số nhỏ (pF–µF), mã 104 nghĩa là 100nF = 0,1µF. Không phân cực, lắp chiều nào cũng được.",
+  measure:"Ngắt điện. M118A chế độ tụ (F) đọc trực tiếp nF/µF. Đo nhanh bằng thang Ω phải là ∞ (OL) — kim/số về gần 0 là tụ đã chập.",
+  fault:"Nứt thân, chập gây mất nguồn hoặc nổ cầu chì. Tụ film ở mạch bếp từ, quạt thường giảm dung lượng theo năm tháng làm máy yếu dần.",
+  goto:"glossary", gotoLabel:"Tra thuật ngữ tụ điện", kw:"tu gom tu film ceramic capacitor 104 loc nhieu"},
+ {id:"bien-ap-xung", name:"Biến áp xung", en:"Switching transformer · ký hiệu T", sym:"T — hai cuộn dây đối nhau qua lõi",
+  job:"Truyền năng lượng từ phía điện lưới sang phía áp thấp và cách ly điện giữa hai phía. Làm việc ở tần số cao nên nhỏ gọn hơn biến áp sắt thường. Ít vòng phía ra thì áp ra thấp.",
+  measure:"Ngắt điện, xả tụ. Đo thông mạch từng cuộn: cuộn sơ cấp vài Ω đến vài chục Ω, cuộn thứ cấp gần 0Ω là bình thường. Đo giữa sơ cấp và thứ cấp phải ∞ (cách ly).",
+  fault:"Đứt cuộn thì đo ∞. Chập vòng dây bên trong rất khó đo bằng đồng hồ thường: bo nóng, IC nguồn chết lặp lại. Kiểm tra kỹ diode và tụ quanh nó trước khi kết luận biến áp hỏng.",
+  goto:"lesson2", gotoLabel:"Ôn biến áp · buổi 2", kw:"bien ap xung transformer cach ly cuon day"},
+ {id:"mosfet", name:"MOSFET công suất", en:"MOSFET · ký hiệu Q, chân G–D–S", sym:"Q — chân G điều khiển, D–S đóng/cắt dòng",
+  job:"Công tắc điện tử đóng/cắt dòng qua biến áp xung hàng chục nghìn lần mỗi giây theo lệnh IC nguồn. Là linh kiện chịu tải nặng nhất ở phía sơ cấp.",
+  measure:"Tháo khỏi bo hoặc nhấc chân. M118A thang diode: D–S có diode nội cho khoảng 0,4–0,6V một chiều, OL chiều ngược; chân G cách ly, đo với D/S đều OL. Chập D–S (0V hai chiều) là hỏng — pan rất thường gặp khi nguồn chết.",
+  fault:"Chập D–S làm nổ cầu chì, chết IC nguồn và điện trở hạn dòng theo. Thay MOSFET phải kiểm tra luôn mạch lái chân G, không là con mới chết tiếp.",
+  goto:"roadmap", gotoLabel:"Xem lộ trình giai đoạn 4", kw:"mosfet cong suat dong cat nguon xung q g d s"},
+ {id:"ic-nguon", name:"IC nguồn (IC dao động)", en:"PWM controller IC · ký hiệu U/IC", sym:"U — hình chữ nhật nhiều chân",
+  job:"Bộ não của nguồn xung: tạo xung điều khiển MOSFET/đóng cắt trong nó, giữ điện áp ra ổn định nhờ tín hiệu hồi tiếp qua opto.",
+  measure:"Không đo sống/chết đơn giản như diode. Đo nguội: chân cấp nguồn Vcc với GND không được chập 0Ω; kiểm tra điện trở khởi động, tụ lọc Vcc, diode hồi tiếp quanh IC trước. Cấp điện thử qua bóng đèn nối tiếp rồi đo áp Vcc (thường 12–18V khi chạy).",
+  fault:"Nổ mặt, chập chân nguồn, mất dao động (nguồn im lặng). IC chết thường kéo theo MOSFET và cầu chì — kiểm tra cả cụm, đừng thay lẻ một con rồi cắm điện ngay.",
+  goto:"books", gotoLabel:"Sách nguồn xung", kw:"ic nguon pwm dao dong controller uc3842 viper"},
+ {id:"opto", name:"Opto (cách ly quang)", en:"Optocoupler · ký hiệu PC/U", sym:"LED + transistor đối diện trong một vỏ",
+  job:"Truyền tín hiệu hồi tiếp từ phía áp thấp về IC nguồn bằng ánh sáng, giữ cách ly điện giữa hai phía. Nhờ opto mà nguồn giữ áp ra đúng 5V/12V/24V.",
+  measure:"M118A thang diode: phía LED (thường chân 1–2) cho khoảng 1,0–1,2V một chiều. Phía transistor (chân 3–4) không chập. So với opto tốt cùng loại là chắc nhất.",
+  fault:"LED trong opto yếu dần làm áp ra trôi cao/thấp, nguồn kêu rít. Hỏng opto mà không thay, áp ra có thể vọt lên làm cháy mạch phía sau.",
+  goto:"roadmap", gotoLabel:"Xem lộ trình giai đoạn 4", kw:"opto cach ly quang optocoupler hoi tiep pc817"},
+ {id:"cuon-cam", name:"Cuộn cảm", en:"Inductor · ký hiệu L", sym:"L — dãy vòng cung nối tiếp",
+  job:"Chống thay đổi dòng điện đột ngột: lọc nhiễu, làm phẳng dòng ra sau diode thứ cấp. Cuộn xuyến (vòng tròn quấn dây đồng) hay gặp ở đầu ra nguồn và mạch lọc EMI đầu vào.",
+  measure:"M118A/DE-960TR chỉ đo được thông mạch: tốt thì gần 0Ω. Hai máy của anh không đo trực tiếp trị số henry (H) — đứt dây là lỗi đo được rõ nhất.",
+  fault:"Đứt dây, cháy đen do quá dòng, chập vòng làm nóng và kêu. Lõi nứt cũng làm giảm tác dụng lọc nhiễu.",
+  goto:"glossary", gotoLabel:"Tra thuật ngữ", kw:"cuon cam inductor loc nhieu xuyen l"},
+ {id:"transistor", name:"Transistor (BJT)", en:"Transistor · ký hiệu Q, chân B–C–E", sym:"Q — vòng tròn, chân B điều khiển C–E",
+  job:"Đóng/cắt và khuếch đại tín hiệu: dòng nhỏ ở chân B điều khiển dòng lớn qua C–E. Dùng lái rơ-le, quạt, LED và trong mạch điều khiển.",
+  measure:"M118A thang diode: B–E và B–C mỗi mối khoảng 0,6–0,7V một chiều (transistor NPN: que đỏ vào B), C–E phải OL cả hai chiều. Tìm được chân B là chân đo lên với cả hai chân còn lại.",
+  fault:"Chập C–E làm tải chạy liên tục hoặc nổ cầu chì. Đứt mối B–E thì transistor không đóng được nữa.",
+  goto:"roadmap", gotoLabel:"Xem lộ trình giai đoạn 2", kw:"transistor bjt b c e dong cat khuech dai"},
+ {id:"dien-tro", name:"Điện trở", en:"Resistor · ký hiệu R · đơn vị Ω", sym:"R — đường zigzag / hình chữ nhật",
+  job:"Cản dòng, chia áp, hạn dòng cho LED. Trị số đọc bằng vòng màu hoặc số in trên thân (330Ω, 10kΩ). Công suất chịu đựng tính bằng oát (1/4W, 1W, 2W…).",
+  measure:"Ngắt điện, nhấc một chân nếu đo trên bo. M118A thang Ω đọc trực tiếp. DE-960TR chọn dải Ω (ví dụ ×10) chỉnh 0Ω trước: kim chỉ 33 × 10 = 330Ω. Tốt là gần trị ghi, sai lệch trong ±5% với điện trở thường.",
+  fault:"Đứt (∞), tăng trị số sau thời gian nóng, cháy đen do quá công suất. Điện trở cháy thường là dấu vết của linh kiện khác chập phía sau nó.",
+  goto:"lesson1", gotoLabel:"Ôn định luật Ohm · buổi 1", kw:"dien tro resistor vong mau ohm han dong chia ap"},
+ {id:"diode", name:"Diode", en:"Diode · ký hiệu D", sym:"D — tam giác chạm vạch đứng",
+  job:"Cho dòng chạy một chiều duy nhất: chỉnh lưu, chống ngược cực, dập xung ngược cho rơ-le/cuộn dây. Vạch trên thân là cực âm (cathode).",
+  measure:"M118A thang diode: que đỏ vào anode, que đen vào cathode (phía vạch) cho 0,5–0,7V với diode silicon (Schottky 0,2–0,4V); đảo que phải OL. Lên cả hai chiều gần 0V là chập, OL cả hai chiều là đứt.",
+  fault:"Chập diode thứ cấp là pan nguồn xung rất thường gặp: nguồn kêu, bóng đèn nối tiếp sáng rực. Đứt diode thì mất áp ra.",
+  goto:"lab", gotoLabel:"Thử lab đo đạc", kw:"diode chinh luu mot chieu schottky d"},
+ {id:"led", name:"LED", en:"Light Emitting Diode · ký hiệu D/LED", sym:"Diode có hai mũi tên phát sáng",
+  job:"Diode phát sáng khi có dòng chạy đúng chiều. Chân dài là cực dương (+). Áp LED đỏ khoảng 2V, trắng khoảng 3,2V — luôn mắc điện trở hạn dòng nối tiếp.",
+  measure:"M118A thang diode: que đỏ chân dài, que đen chân ngắn — hiện khoảng 1,8–2,2V (LED đỏ) và LED sáng mờ. Đảo que OL. Không sáng, OL hai chiều là LED đứt.",
+  fault:"Cháy do quá dòng (thiếu điện trở hạn dòng), đứt một LED làm cả dãy LED nối tiếp tắt theo — hay gặp ở đèn nền tivi.",
+  goto:"lab", gotoLabel:"Kéo lab Ohm với LED", kw:"led den phat quang chan dai duong"},
+ {id:"ro-le", name:"Rơ-le", en:"Relay · ký hiệu K/RLY", sym:"Cuộn dây + tiếp điểm đóng/cắt",
+  job:"Công tắc điện từ: dòng nhỏ qua cuộn dây hút tiếp điểm đóng mạch dòng lớn (máy nén, heater, quạt). Nghe tiếng 'tạch' khi đóng.",
+  measure:"Ngắt điện. Đo cuộn dây: thường vài trăm Ω (rơ-le 12V khoảng 300–400Ω), ∞ là đứt cuộn. Tiếp điểm thường mở đo phải ∞, cấp đúng áp cuộn (ví dụ 12V) nghe tạch và tiếp điểm thông gần 0Ω.",
+  fault:"Tiếp điểm cháy dính (đóng mãi không nhả), cuộn đứt, hoặc mạch lái transistor hỏng nên rơ-le không đóng. Luôn có diode dập xung song song cuộn dây — kiểm tra cả diode đó.",
+  goto:"roadmap", gotoLabel:"Xem lộ trình giai đoạn 3", kw:"ro le relay tiep diem cuon day dong cat"}
+];
+function symbolSVG(id){
+  var s = '<svg viewBox="0 0 100 64" role="img" aria-label="Ký hiệu trên sơ đồ">';
+  var ink = 'stroke="var(--ink)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  if(id === "dien-tro") s += '<path d="M4 32 h14 l6 -14 l12 28 l12 -28 l12 28 l6 -14 h30" ' + ink + '/>';
+  else if(id === "tu-hoa") s += '<path d="M4 32 h34 M62 32 h34 M38 12 v40 M62 12 q10 20 0 40" ' + ink + '/><text x="30" y="20" font-size="16" font-weight="800" fill="var(--red)">+</text>';
+  else if(id === "tu-gom") s += '<path d="M4 32 h38 M58 32 h38 M42 12 v40 M58 12 v40" ' + ink + '/>';
+  else if(id === "diode" || id === "led"){
+    s += '<path d="M4 32 h26 L58 14 v36 Z M58 12 v40 M58 32 h38" ' + ink + '/>';
+    if(id === "led") s += '<path d="M62 10 l12 -8 M70 20 l14 -4" stroke="#e8a00c" stroke-width="3.5" stroke-linecap="round"/>';
+  }
+  else if(id === "transistor") s += '<circle cx="52" cy="32" r="26" ' + ink + '/><path d="M4 32 h30 M34 18 v28 M34 24 L66 8 M34 40 L66 56 M66 8 h28 M66 56 h28" ' + ink + '/>';
+  else if(id === "mosfet") s += '<path d="M4 32 h26 M30 12 v40 M42 12 v16 M42 36 v16 M42 20 h34 M42 44 h34 M30 32 h12" ' + ink + '/>';
+  else if(id === "ic-nguon" || id === "opto") s += '<rect x="28" y="10" width="44" height="44" rx="4" ' + ink + '/><path d="M10 20 h18 M10 32 h18 M10 44 h18 M72 20 h18 M72 32 h18 M72 44 h18" ' + ink + '/>';
+  else if(id === "bien-ap-xung") s += '<path d="M30 8 q-14 8 0 16 q-14 8 0 16 q-14 8 0 16 M70 8 q14 8 0 16 q14 8 0 16 q14 8 0 16 M44 6 v52 M56 6 v52" ' + ink + '/>';
+  else if(id === "cuon-cam") s += '<path d="M4 36 h10 a11 11 0 0 1 22 0 a11 11 0 0 1 22 0 a11 11 0 0 1 22 0 h16" ' + ink + '/>';
+  else if(id === "cau-chi") s += '<path d="M4 32 h16 M80 32 h16" ' + ink + '/><rect x="20" y="20" width="60" height="24" rx="12" ' + ink + '/><path d="M24 32 q14 -10 28 0 q14 10 24 0" ' + ink + '/>';
+  else if(id === "cau-diode") s += '<path d="M50 8 L82 32 L50 56 L18 32 Z M50 8 v-4 M50 56 v4 M18 32 h-12 M82 32 h12" ' + ink + '/><text x="50" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">~ +</text>';
+  else if(id === "ro-le") s += '<rect x="14" y="22" width="34" height="22" rx="4" ' + ink + '/><path d="M58 44 L88 24 M58 44 h-6 M88 44 h6 M82 40 a6 6 0 1 0 .1 0" ' + ink + '/>';
+  else s += '<rect x="24" y="14" width="52" height="36" rx="6" ' + ink + '/>';
+  return s + '</svg>';
+}
+function compShape(id){
+  var t = 'font-size="19" font-weight="800" text-anchor="middle"';
+  if(id === "cau-chi") return '<path d="M-58 0 h22 M36 0 h22" stroke="#d9b64a" stroke-width="6"/><rect x="-38" y="-15" width="76" height="30" rx="15" fill="#cfe8f5" stroke="#7fb3cc" stroke-width="3"/><path d="M-34 0 q17 -11 34 0 q17 11 34 0" fill="none" stroke="#8a5a1e" stroke-width="4"/><text y="42" ' + t + ' fill="#fff">Cầu chì</text>';
+  if(id === "cau-diode") return '<rect x="-34" y="-34" width="68" height="68" rx="8" fill="#26313d"/><text x="-18" y="-8" font-size="20" fill="#ffd873" font-weight="800">~</text><text x="12" y="-8" font-size="20" fill="#ffd873" font-weight="800">+</text><text x="-18" y="24" font-size="20" fill="#ffd873" font-weight="800">~</text><text x="12" y="24" font-size="20" fill="#ffd873" font-weight="800">−</text><text y="58" ' + t + ' fill="#fff">Cầu diode</text>';
+  if(id === "tu-hoa") return '<circle r="40" fill="#1d4e79" stroke="#0d2b45" stroke-width="4"/><path d="M-40 0 a40 40 0 0 1 80 0 Z" fill="#d7e6f2"/><path d="M-16 -16 h32 M0 -32 v32" stroke="#5b6b7c" stroke-width="5"/><text x="24" y="30" font-size="22" font-weight="800" fill="#ffd873">−</text><text y="64" ' + t + ' fill="#fff">Tụ hóa</text>';
+  if(id === "tu-gom") return '<path d="M-14 34 V8 M14 34 V8" stroke="#d9b64a" stroke-width="6"/><circle cy="-16" r="30" fill="#e8912d" stroke="#b96a12" stroke-width="4"/><text y="-9" font-size="18" font-weight="800" text-anchor="middle" fill="#4a2c00">104</text><text y="60" ' + t + ' fill="#fff">Tụ gốm</text>';
+  if(id === "bien-ap-xung") return '<rect x="-46" y="-42" width="92" height="78" rx="8" fill="#e8c33c" stroke="#b97e00" stroke-width="4"/><path d="M-46 -18 h92 M-46 2 h92 M-46 22 h92" stroke="#b97e00" stroke-width="4"/><text y="62" ' + t + ' fill="#fff">Biến áp xung</text>';
+  if(id === "mosfet") return '<rect x="-30" y="-46" width="60" height="30" rx="5" fill="#8a97a5"/><circle cy="-31" r="8" fill="#14632f"/><rect x="-34" y="-16" width="68" height="42" rx="5" fill="#26313d"/><path d="M-22 26 v24 M0 26 v24 M22 26 v24" stroke="#d9b64a" stroke-width="6"/><text y="72" ' + t + ' fill="#fff">MOSFET</text>';
+  if(id === "ic-nguon") return '<rect x="-48" y="-26" width="96" height="52" rx="6" fill="#26313d"/><path d="M-38 -26 v-14 M-14 -26 v-14 M14 -26 v-14 M38 -26 v-14 M-38 26 v14 M-14 26 v14 M14 26 v14 M38 26 v14" stroke="#d9b64a" stroke-width="6"/><circle cx="-34" cy="-12" r="5" fill="#ffd873"/><text y="8" font-size="19" font-weight="800" text-anchor="middle" fill="#fff">IC</text><text y="64" ' + t + ' fill="#fff">IC nguồn</text>';
+  if(id === "opto") return '<rect x="-42" y="-24" width="84" height="48" rx="6" fill="#f2f2f2" stroke="#8a97a5" stroke-width="3"/><path d="M-28 -24 v-14 M28 -24 v-14 M-28 24 v14 M28 24 v14" stroke="#d9b64a" stroke-width="6"/><circle cx="-28" cy="-10" r="5" fill="#c0392b"/><text y="8" font-size="17" font-weight="800" text-anchor="middle" fill="#26313d">PC817</text><text y="62" ' + t + ' fill="#fff">Opto</text>';
+  if(id === "cuon-cam") return '<circle r="40" fill="none" stroke="#c96a1e" stroke-width="17"/><circle r="40" fill="none" stroke="#8a4a12" stroke-width="17" stroke-dasharray="7 9"/><circle r="20" fill="#14632f"/><text y="66" ' + t + ' fill="#fff">Cuộn cảm</text>';
+  if(id === "transistor") return '<path d="M-34 22 A38 38 0 0 1 34 22 Z" fill="#26313d"/><path d="M-22 22 v28 M0 22 v28 M22 22 v28" stroke="#d9b64a" stroke-width="6"/><text y="74" ' + t + ' fill="#fff">Transistor</text>';
+  if(id === "dien-tro") return '<path d="M-60 0 h24 M36 0 h24" stroke="#d9b64a" stroke-width="6"/><rect x="-38" y="-15" width="76" height="30" rx="14" fill="#d9b98a"/><path d="M-20 -15 v30 M-4 -15 v30 M12 -15 v30" stroke="#c0392b" stroke-width="8"/><path d="M24 -15 v30" stroke="#b97e00" stroke-width="6"/><text y="42" ' + t + ' fill="#fff">Điện trở</text>';
+  if(id === "diode") return '<path d="M-60 0 h24 M36 0 h24" stroke="#d9b64a" stroke-width="6"/><rect x="-38" y="-15" width="76" height="30" rx="8" fill="#26313d"/><rect x="16" y="-15" width="11" height="30" fill="#f2f2f2"/><text y="42" ' + t + ' fill="#fff">Diode</text>';
+  if(id === "led") return '<circle cy="-18" r="34" fill="#ffd23e" opacity=".35"/><path d="M-24 26 V-8 a24 24 0 0 1 48 0 V26 Z" fill="#e23b2e"/><rect x="-28" y="26" width="56" height="9" fill="#b02a20"/><path d="M-12 35 v18 M14 35 v12" stroke="#d9b64a" stroke-width="6"/><text y="76" ' + t + ' fill="#fff">LED</text>';
+  if(id === "ro-le") return '<rect x="-46" y="-38" width="92" height="70" rx="8" fill="#1d4e79" stroke="#0d2b45" stroke-width="4"/><text y="-8" font-size="19" font-weight="800" text-anchor="middle" fill="#fff">12V</text><text y="16" font-size="15" text-anchor="middle" fill="#cfe2f2">10A</text><text y="58" ' + t + ' fill="#fff">Rơ-le</text>';
+  return "";
+}
+var BOARD_LAYOUT = [
+ ["cau-chi",72,96],["cau-diode",204,96],["tu-hoa",336,96],["tu-gom",468,96],["bien-ap-xung",592,96],
+ ["mosfet",72,238],["ic-nguon",204,238],["opto",336,238],["cuon-cam",468,238],["transistor",592,238],
+ ["dien-tro",138,382],["diode",270,382],["led",402,382],["ro-le",534,382]
+];
+var dictState = {comp:"tu-hoa"};
+function renderBoard(){
+  var svg = '<svg viewBox="0 0 680 492" role="img" aria-label="Bo mạch mẫu, bấm vào từng linh kiện để tra cứu">';
+  svg += '<rect x="6" y="6" width="668" height="480" rx="20" fill="#14632f"/>';
+  svg += '<path d="M30 150 H650 M30 300 H650 M140 30 V462 M400 30 V462" stroke="#1e7d3d" stroke-width="7"/>';
+  svg += '<path d="M470 20 V472" stroke="#ffd873" stroke-width="3" stroke-dasharray="10 8"/>';
+  svg += '<text x="36" y="42" font-size="18" font-weight="800" fill="#bfe8cc">PHÍA ĐIỆN LƯỚI</text>';
+  svg += '<text x="644" y="42" font-size="18" font-weight="800" fill="#bfe8cc" text-anchor="end">ÁP THẤP RA</text>';
+  BOARD_LAYOUT.forEach(function(item){
+    var comp = COMPONENTS.filter(function(c){ return c.id === item[0]; })[0];
+    svg += '<g class="hot' + (dictState.comp === item[0] ? " active" : "") + '" data-comp="' + item[0]
+      + '" tabindex="0" role="button" aria-label="Tra cứu ' + escHtml(comp.name) + '" transform="translate(' + item[1] + ' ' + item[2] + ')">'
+      + '<rect class="hit" x="-63" y="-62" width="126" height="140" rx="16"/>'
+      + compShape(item[0]) + '</g>';
+  });
+  svg += '</svg>';
+  document.getElementById("pcb-board").innerHTML = svg;
+}
+function renderCompDetail(scroll){
+  var comp = COMPONENTS.filter(function(c){ return c.id === dictState.comp; })[0];
+  if(!comp) return;
+  document.getElementById("comp-detail").innerHTML =
+    '<div class="card dict-detail" style="margin:14px 0 0"><div class="dict-head">'
+    + '<figure class="dict-sym" style="margin:0">' + symbolSVG(comp.id) + '<figcaption>' + escHtml(comp.sym) + '</figcaption></figure>'
+    + '<div class="dict-main"><span class="tag amber">Tra cứu linh kiện</span>'
+    + '<h3>' + escHtml(comp.name) + '</h3><p class="dict-en">' + escHtml(comp.en) + '</p>'
+    + '<p style="margin:0"><b>Nhiệm vụ trong mạch:</b> ' + escHtml(comp.job) + '</p></div></div>'
+    + '<div class="kv"><div><b>Cách đo kiểm bằng máy của anh</b>' + escHtml(comp.measure) + '</div>'
+    + '<div><b>Lỗi thường gặp &amp; dấu hiệu</b>' + escHtml(comp.fault) + '</div></div>'
+    + '<button type="button" class="bigbtn" data-goto="' + comp.goto + '">' + escHtml(comp.gotoLabel) + ' →</button></div>';
+  document.querySelectorAll("#dict-results button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-comp-chip") === comp.id);
+  });
+  renderBoard();
+  if(scroll){
+    var d = document.getElementById("comp-detail");
+    if(d) d.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+}
+function renderDictChips(){
+  var q = normalizeText(document.getElementById("dict-search").value);
+  var matches = COMPONENTS.filter(function(c){
+    return !q || normalizeText(c.name + " " + c.en + " " + c.kw).indexOf(q) !== -1;
+  });
+  var box = document.getElementById("dict-results");
+  box.innerHTML = matches.length
+    ? matches.map(function(c){
+        return '<button type="button" class="chipbtn' + (c.id === dictState.comp ? " active" : "")
+          + '" data-comp-chip="' + c.id + '">' + escHtml(c.name) + '</button>';
+      }).join("")
+    : '<span style="color:var(--muted)">Không thấy linh kiện này. Thử gõ: tu, diode, mosfet, opto, cau chi…</span>';
+  if(q && matches.length === 1 && matches[0].id !== dictState.comp){
+    dictState.comp = matches[0].id;
+    renderCompDetail(false);
+  }
+}
+function selectComp(id, scroll){
+  dictState.comp = id;
+  renderCompDetail(scroll);
+  renderDictChips();
+}
+document.getElementById("dict-search").addEventListener("input", renderDictChips);
+document.getElementById("dict-results").addEventListener("click", function(e){
+  var b = e.target.closest("[data-comp-chip]");
+  if(b) selectComp(b.getAttribute("data-comp-chip"), true);
+});
+document.getElementById("pcb-board").addEventListener("click", function(e){
+  var g = e.target.closest("[data-comp]");
+  if(g) selectComp(g.getAttribute("data-comp"), true);
+});
+document.getElementById("pcb-board").addEventListener("keydown", function(e){
+  var g = e.target.closest("[data-comp]");
+  if(g && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); selectComp(g.getAttribute("data-comp"), true); }
+});
+renderDictChips();
+renderCompDetail(false);
+
+/* ================= TRA CỨU MÁY ĐO ================= */
+var METER_PARTS = {
+ digital: [
+  {id:"display", label:"Màn hình LCD", title:"Màn hình LCD — 6000 số đếm",
+   desc:"Hiện số đo và ký hiệu chế độ: DC/AC, V, Ω, F (tụ), biểu tượng diode/thông mạch, NCV. Máy tự chọn dải đo (AUTO) nên anh không phải xoay núm chọn dải như đồng hồ kim.",
+   use:"Đọc số kèm đơn vị ở góc màn hình: 4,52 V khác hẳn 452 mV. Hiện OL nghĩa là vượt thang hoặc đứt mạch."},
+  {id:"power", label:"Nút POWER", title:"Nút POWER — bật/tắt, đổi nhóm đo",
+   desc:"Nhấn giữ khoảng 2 giây để bật/tắt máy. Khi máy đang bật, nhấn ngắn để chuyển nhóm chức năng đo.",
+   use:"Máy tự tắt sau một lúc không dùng để tiết kiệm pin AAA. Đo xong tắt máy, tháo que khỏi mạch điện."},
+  {id:"select", label:"Nút SELECT", title:"Nút SELECT — đổi chế độ trong nhóm",
+   desc:"Chuyển qua lại giữa các chế độ cùng nhóm: điện áp DC ↔ AC, điện trở Ω ↔ diode ↔ thông mạch ↔ tụ điện. Đây là nút anh bấm nhiều nhất trên M118A.",
+   use:"Trước khi chạm que, nhìn màn hình xác nhận đúng ký hiệu chế độ. Đo pin mà màn hình hiện V~ là sai chế độ, bấm SELECT về V⎓."},
+  {id:"ncv", label:"Nút + đầu NCV", title:"NCV — dò điện không chạm",
+   desc:"Đầu cảm biến ở đỉnh máy phát hiện điện trường xoay chiều quanh dây có điện mà không cần chạm que. Máy kêu bíp, đèn đỏ nhấp nháy khi gần dây nóng.",
+   use:"Chỉ để dò sơ bộ dây nào có điện. NCV không kêu không có nghĩa chắc chắn hết điện — muốn chắc phải đo bằng que ở thang V~."},
+  {id:"hbl", label:"Nút H/BL", title:"Nút H/BL — giữ số đo, đèn nền",
+   desc:"Nhấn ngắn: giữ nguyên số đo trên màn hình (HOLD) để rút que ra đọc. Nhấn giữ: bật đèn nền màn hình, tự tắt sau khoảng 15 giây.",
+   use:"Hữu ích khi đo trong tủ điện tối, một tay giữ que một tay giữ máy."},
+  {id:"vdc", label:"Thang V⎓ (áp DC)", title:"Đo điện áp một chiều V⎓",
+   desc:"Đo pin, hộp pin 4,5V, áp ra adapter, áp trên LED, áp nguồn 5V/12V/24V trên bo. Que đỏ lỗ VΩHz, que đen lỗ COM, đo song song hai điểm cần đo.",
+   use:"Đảo que máy hiện số âm, không hỏng — nhưng cứ tập đúng cực: đỏ (+), đen (−)."},
+  {id:"vac", label:"Thang V~ (áp AC)", title:"Đo điện áp xoay chiều V~",
+   desc:"Đo điện lưới, đầu ra biến áp, áp vào bo nguồn. Không phân biệt cực que đo.",
+   use:"Chưa quen tay chưa tự đo điện lưới. Đo biến áp ra 12V AC để luyện trước."},
+  {id:"ohm", label:"Thang Ω (điện trở)", title:"Đo điện trở Ω",
+   desc:"Máy tự chọn dải từ 0,1Ω đến 60MΩ. Đo điện trở rời hoặc nhấc một chân khỏi bo để số đo không bị mạch xung quanh kéo lệch.",
+   use:"Bắt buộc ngắt điện trước khi đo Ω. Chạm que vào mạch đang có điện ở thang Ω có thể hỏng máy."},
+  {id:"diode", label:"Thang diode", title:"Đo diode / LED",
+   desc:"Máy cấp dòng nhỏ qua mối nối và hiện áp rơi: diode silicon tốt 0,5–0,7V, LED đỏ 1,8–2,2V kèm sáng mờ, đảo que OL.",
+   use:"Đây là thang kiểm tra sống/chết nhanh nhất cho diode, LED, mối nối transistor và diode nội MOSFET."},
+  {id:"cont", label:"Thông mạch (bíp)", title:"Đo thông mạch — kêu bíp",
+   desc:"Hai điểm nối liền, điện trở thấp (khoảng dưới 50Ω) máy kêu bíp liên tục: kiểm tra dây đứt, cầu chì, mối hàn, đường mạch in.",
+   use:"Ngắt điện trước khi đo. Bíp không có nghĩa điện trở bằng 0 tuyệt đối — nhìn cả số Ω trên màn hình."},
+  {id:"cap", label:"Đo tụ (F)", title:"Đo điện dung tụ điện",
+   desc:"Bấm SELECT tới ký hiệu F. Đo tụ đã xả điện, đúng cực với tụ hóa. Số µF/nF gần trị ghi trên thân là tụ còn tốt.",
+   use:"Tụ lớn đo hơi lâu, chờ số ổn định. Tụ chưa xả mà đo có thể làm hỏng máy."},
+  {id:"current", label:"Đo dòng A (lỗ 10A)", title:"Đo dòng điện — que đỏ sang lỗ 10A",
+   desc:"Đo dòng phải ngắt mạch, mắc máy nối tiếp và chuyển que đỏ sang lỗ 10A. Đo xong chuyển que đỏ về lỗ VΩHz ngay.",
+   use:"Quên chuyển que về mà đo điện áp là chập mạch qua máy, nổ cầu chì trong máy. Người mới hạn chế đo dòng trực tiếp, tính bằng định luật Ohm an toàn hơn."},
+  {id:"jacks", label:"Lỗ que COM / VΩHz / 10A", title:"Ba lỗ cắm que đo",
+   desc:"COM: que đen, dùng cho mọi phép đo. VΩHz: que đỏ cho đo áp, trở, diode, thông mạch, tụ. 10A: que đỏ chỉ khi đo dòng lớn nối tiếp.",
+   use:"Mặc định que đỏ luôn ở VΩHz. Chỉ sang 10A khi đo dòng và chuyển về ngay sau đó."}
+ ],
+ analog: [
+  {id:"face", label:"Mặt thang đo", title:"Mặt thang đo — nhiều hàng số chồng nhau",
+   desc:"Hàng Ω trên cùng chạy ngược (0 ở bên phải, ∞ bên trái). Hàng số V ở dưới dùng cho DCV/ACV: dải nào đọc hàng đó (10V đọc 0–10, 50V đọc 0–50, 250V đọc 0–250).",
+   use:"Trước khi đọc luôn tự hỏi: mình đang ở dải nào, đọc hàng nào? Đọc nhầm hàng là sai gấp nhiều lần."},
+  {id:"needle", label:"Kim chỉ thị", title:"Kim chỉ thị",
+   desc:"Kim quay nhờ cuộn dây trong từ trường: dòng qua cuộn càng lớn kim lệch càng xa. Phản ứng nhanh, nhìn được dao động mà đồng hồ số bỏ qua.",
+   use:"Chờ kim đứng yên, mắt nhìn thẳng góc với mặt đồng hồ mới đọc. Kim đập mạnh vào chốt là sai dải hoặc ngược cực."},
+  {id:"dial", label:"Núm xoay chọn thang", title:"Núm xoay chọn thang đo",
+   desc:"Xoay chọn OFF, DCV, ACV, DCmA, Ω và dải đo. Khác M118A tự nhận thang, đồng hồ kim anh phải tự chọn đúng trước khi chạm que.",
+   use:"Chưa biết giá trị khoảng bao nhiêu thì bắt đầu ở dải lớn nhất rồi hạ dần cho kim lên quá nửa thang."},
+  {id:"dcv", label:"Thang DCV", title:"DCV — đo điện áp một chiều",
+   desc:"Các dải thường gặp 10V/50V/250V/1000V (máy có thêm dải nhỏ tùy phiên bản). Đo pin 4,5V chọn DCV 10, que đỏ cực (+), que đen cực (−).",
+   use:"Ngược que kim quay ngược đập chốt. Dải nhỏ hơn giá trị đo kim vượt thang đập mạnh bên phải."},
+  {id:"acv", label:"Thang ACV", title:"ACV — đo điện áp xoay chiều",
+   desc:"Dải 10V/50V/250V/1000V cho điện lưới và đầu ra biến áp. Không phân biệt cực que đo.",
+   use:"Đo biến áp ra 12V chọn ACV 50, đọc hàng 0–50."},
+  {id:"ohm", label:"Thang Ω ×1 ×10 ×1k ×10k", title:"Thang điện trở Ω",
+   desc:"Nhân số kim chỉ với hệ số dải: kim chỉ 33 ở Ω×10 là 330Ω. Vạch Ω không đều, dồn về phía trái nên đo trở lớn khó đọc — lúc đó dùng M118A.",
+   use:"Đổi dải Ω nào cũng phải chỉnh 0Ω lại. Chỉ đo khi mạch đã ngắt điện."},
+  {id:"zeroadj", label:"Nút 0Ω ADJ", title:"Nút chỉnh 0Ω (0Ω ADJ)",
+   desc:"Trước khi đo điện trở/thông mạch: chập hai đầu que đo, vặn nút này cho kim về đúng số 0 ở bên phải thang Ω.",
+   use:"Không chỉnh được kim về 0 thường do pin trong đồng hồ yếu — thay pin AAA/9V rồi chỉnh lại."},
+  {id:"zeroscrew", label:"Vít chỉnh 0 cơ", title:"Vít chỉnh điểm 0 cơ học",
+   desc:"Vít nhỏ dưới mặt thang đo, chỉnh kim về đúng vạch 0 khi chưa đo gì và núm ở OFF. Chỉ chỉnh khi kim lệch hẳn khỏi vạch 0 lúc nghỉ.",
+   use:"Chỉnh nhẹ tay từng chút một. Đây không phải nút chỉnh 0Ω — đừng nhầm hai thứ."},
+  {id:"dcma", label:"Thang DCmA", title:"DCmA — đo dòng một chiều nhỏ",
+   desc:"Dải 50µA/2,5mA/250mA. Đo dòng phải ngắt mạch, mắc nối tiếp đúng cực.",
+   use:"Mắc thang dòng song song với nguồn là chập mạch, cháy cầu chì đồng hồ. Người mới nên tính dòng bằng Ohm thay vì đo trực tiếp."},
+  {id:"jacks", label:"Lỗ que COM / VΩmA", title:"Lỗ cắm que đo",
+   desc:"Que đen vào COM (−), que đỏ vào VΩmA (+). Mọi phép đo thường ngày đều dùng cặp lỗ này.",
+   use:"Đo DC đúng cực đỏ (+), đen (−). Lưu ý thang Ω của đồng hồ kim cực tính tại que ngược với thang V — kiểm tra diode bằng M118A cho đỡ nhầm."}
+ ]
+};
+var meterState = {meter:"digital", part:"display"};
+function meterSVG(){
+  if(meterState.meter === "digital"){
+    var p = meterState.part;
+    function hot(id, x, y, w, h, inner){
+      return '<g class="hot' + (p === id ? " active" : "") + '" data-part="' + id + '" tabindex="0" role="button">'
+        + '<rect class="hit" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"/>' + inner + '</g>';
+    }
+    var s = '<svg viewBox="0 0 440 660" role="img" aria-label="Đồng hồ số ANENG M118A, bấm vào từng bộ phận">';
+    s += '<rect x="80" y="26" width="280" height="606" rx="42" fill="#26313d"/>';
+    s += hot("ncv", 150, 30, 140, 54, '<rect x="168" y="42" width="104" height="30" rx="15" fill="#c0392b"/><text x="220" y="63" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">NCV</text>');
+    s += hot("display", 104, 96, 232, 118, '<rect x="112" y="104" width="216" height="102" rx="12" fill="#d8e6d0"/><text x="128" y="132" font-size="16" font-weight="800" fill="#33414f">AUTO  DC</text><text x="312" y="178" text-anchor="end" font-size="52" font-weight="800" fill="#14202e">4,52</text><text x="312" y="200" text-anchor="end" font-size="17" font-weight="800" fill="#33414f">V⎓</text>');
+    s += '<text x="220" y="242" text-anchor="middle" font-size="19" font-weight="800" fill="#ffd873">ANENG M118A</text>';
+    s += hot("power", 104, 258, 62, 58, '<rect x="110" y="264" width="50" height="46" rx="12" fill="#c0392b"/><text x="135" y="293" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">POWER</text>');
+    s += hot("select", 172, 258, 76, 58, '<rect x="178" y="264" width="64" height="46" rx="12" fill="#1463a5"/><text x="210" y="293" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">SELECT</text>');
+    s += hot("ncv", 254, 258, 52, 58, '<rect x="260" y="264" width="40" height="46" rx="12" fill="#e8a00c"/><text x="280" y="293" text-anchor="middle" font-size="14" font-weight="800" fill="#2a1d00">NCV</text>');
+    s += hot("hbl", 312, 258, 56, 58, '<rect x="318" y="264" width="44" height="46" rx="12" fill="#5b6b7c"/><text x="340" y="293" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">H/BL</text>');
+    s += '<g font-size="21" font-weight="800" fill="#d7e6f2" text-anchor="middle">'
+      + '<text x="140" y="372">V⎓</text><text x="205" y="372">V~</text><text x="262" y="372">Ω</text>'
+      + '<text x="140" y="426">diode</text><text x="215" y="426">bíp</text><text x="282" y="426">tụ F</text>'
+      + '<text x="220" y="478" font-size="16" fill="#9db2c6">bấm SELECT để đổi chế độ · máy tự chọn dải</text></g>';
+    s += hot("jacks", 96, 512, 248, 104,
+      '<circle cx="142" cy="552" r="24" fill="#7c1d12" stroke="#e23b2e" stroke-width="5"/>'
+      + '<circle cx="220" cy="552" r="24" fill="#10181f" stroke="#8a97a5" stroke-width="5"/>'
+      + '<circle cx="298" cy="552" r="24" fill="#10181f" stroke="#e8a00c" stroke-width="5"/>'
+      + '<text x="142" y="602" text-anchor="middle" font-size="16" font-weight="800" fill="#ffb3a7">10A</text>'
+      + '<text x="220" y="602" text-anchor="middle" font-size="16" font-weight="800" fill="#d7e6f2">COM</text>'
+      + '<text x="298" y="602" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd873">VΩHz</text>');
+    return s + '</svg>';
+  }
+  var q = meterState.part;
+  function hotA(id, x, y, w, h, inner){
+    return '<g class="hot' + (q === id ? " active" : "") + '" data-part="' + id + '" tabindex="0" role="button">'
+      + '<rect class="hit" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"/>' + inner + '</g>';
+  }
+  var a = '<svg viewBox="0 0 560 660" role="img" aria-label="Đồng hồ kim DE-960TR, bấm vào từng bộ phận">';
+  a += '<rect x="30" y="16" width="500" height="628" rx="36" fill="#12324f"/>';
+  a += hotA("face", 56, 36, 448, 238,
+    '<rect x="64" y="44" width="432" height="222" rx="20" fill="#fdf8ec"/>'
+    + '<path d="M96 224 A210 210 0 0 1 464 224" fill="none" stroke="#9a6a00" stroke-width="3.5"/>'
+    + '<path d="M116 224 A182 182 0 0 1 444 224" fill="none" stroke="#26313d" stroke-width="3.5"/>'
+    + '<g font-size="19" font-weight="800" fill="#7a5500"><text x="104" y="212">∞</text><text x="210" y="86">Ω</text><text x="438" y="212" fill="#178a4c">0</text></g>'
+    + '<g font-size="18" font-weight="800" fill="#26313d"><text x="116" y="248">0</text><text x="268" y="112">5</text><text x="428" y="248">10</text></g>'
+    + '<text x="280" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#5b6b7c">DE-960TR</text>');
+  a += hotA("needle", 236, 92, 88, 196,
+    '<path d="M280 282 L352 118" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/><circle cx="280" cy="282" r="13" fill="#26313d"/>');
+  a += hotA("zeroscrew", 248, 282, 64, 44,
+    '<circle cx="280" cy="304" r="12" fill="#8a97a5" stroke="#5b6b7c" stroke-width="3"/><path d="M271 304 h18" stroke="#33414f" stroke-width="4"/>');
+  a += '<g font-size="17" font-weight="800" fill="#d7e6f2" text-anchor="middle">'
+    + '<text x="280" y="356">OFF</text><text x="150" y="392">DCV</text><text x="410" y="392">ACV</text>'
+    + '<text x="128" y="478">Ω ×1 ×10</text><text x="372" y="478">Ω ×1k ×10k</text><text x="280" y="590">DCmA</text></g>';
+  a += hotA("dial", 188, 372, 184, 184,
+    '<circle cx="280" cy="464" r="84" fill="#0d2b45" stroke="#3d5a73" stroke-width="5"/>'
+    + '<path d="M280 464 L214 404" stroke="#ffd873" stroke-width="11" stroke-linecap="round"/><circle cx="280" cy="464" r="15" fill="#ffd873"/>');
+  a += hotA("zeroadj", 428, 404, 84, 96,
+    '<circle cx="470" cy="440" r="34" fill="#0d2b45" stroke="#3d5a73" stroke-width="5"/>'
+    + '<path d="M470 440 L470 416" stroke="#d7e6f2" stroke-width="7" stroke-linecap="round"/>'
+    + '<text x="470" y="496" text-anchor="middle" font-size="16" font-weight="800" fill="#d7e6f2">0Ω ADJ</text>');
+  a += hotA("jacks", 66, 548, 428, 82,
+    '<circle cx="130" cy="584" r="23" fill="#10181f" stroke="#8a97a5" stroke-width="5"/>'
+    + '<circle cx="430" cy="584" r="23" fill="#7c1d12" stroke="#e23b2e" stroke-width="5"/>'
+    + '<text x="130" y="628" text-anchor="middle" font-size="16" font-weight="800" fill="#d7e6f2">COM −</text>'
+    + '<text x="430" y="628" text-anchor="middle" font-size="16" font-weight="800" fill="#ffb3a7">VΩmA +</text>');
+  return a + '</svg>';
+}
+function renderMeterDict(){
+  document.getElementById("meter-dict").innerHTML = meterSVG();
+  var parts = METER_PARTS[meterState.meter];
+  document.getElementById("meter-parts").innerHTML = parts.map(function(part){
+    return '<button type="button" class="chipbtn' + (part.id === meterState.part ? " active" : "")
+      + '" data-part-chip="' + part.id + '">' + escHtml(part.label) + '</button>';
+  }).join("");
+  var cur = parts.filter(function(part){ return part.id === meterState.part; })[0] || parts[0];
+  document.getElementById("meter-detail").innerHTML =
+    '<div class="card dict-detail" style="margin:14px 0 0"><span class="tag amber">'
+    + (meterState.meter === "digital" ? "ANENG M118A" : "DE-960TR") + '</span>'
+    + '<h3 style="margin-top:10px">' + escHtml(cur.title) + '</h3>'
+    + '<p>' + escHtml(cur.desc) + '</p>'
+    + '<div class="note info" style="margin-bottom:0"><b>Cách dùng đúng</b>' + escHtml(cur.use) + '</div></div>';
+  document.querySelectorAll("[data-meter]").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-meter") === meterState.meter);
+  });
+}
+document.querySelectorAll("[data-meter]").forEach(function(b){
+  b.addEventListener("click", function(){
+    meterState.meter = b.getAttribute("data-meter");
+    meterState.part = METER_PARTS[meterState.meter][0].id;
+    renderMeterDict();
+  });
+});
+document.getElementById("meter-parts").addEventListener("click", function(e){
+  var b = e.target.closest("[data-part-chip]");
+  if(b){ meterState.part = b.getAttribute("data-part-chip"); renderMeterDict(); }
+});
+document.getElementById("meter-dict").addEventListener("click", function(e){
+  var g = e.target.closest("[data-part]");
+  if(g){ meterState.part = g.getAttribute("data-part"); renderMeterDict(); }
+});
+document.getElementById("meter-dict").addEventListener("keydown", function(e){
+  var g = e.target.closest("[data-part]");
+  if(g && (e.key === "Enter" || e.key === " ")){
+    e.preventDefault(); meterState.part = g.getAttribute("data-part"); renderMeterDict();
+  }
+});
+renderMeterDict();
+
+/* ================= PHÒNG LAB KÉO THANH ================= */
+function vnNum(n, d){ return n.toFixed(d).replace(".", ","); }
+
+/* Lab 1: Ohm */
+(function(){
+  var vIn = document.getElementById("lab-ohm-v"), rIn = document.getElementById("lab-ohm-r");
+  if(!vIn) return;
+  function update(){
+    var v = parseFloat(vIn.value), r = parseFloat(rIn.value);
+    var vr = v - 2, ma = vr / r * 1000;
+    document.getElementById("lab-ohm-v-out").textContent = vnNum(v,1) + " V";
+    document.getElementById("lab-ohm-r-out").textContent = r + " Ω";
+    document.getElementById("lab-ohm-batt").textContent = vnNum(v,1) + "V";
+    document.getElementById("lab-ohm-rlabel").textContent = "R = " + r + "Ω";
+    document.getElementById("lab-ohm-vr").textContent = "áp trên R: " + vnNum(vr,1) + "V";
+    document.getElementById("lab-ohm-ilabel").textContent = "I = " + vnNum(ma,1) + " mA";
+    var glow = document.getElementById("lab-ohm-glow");
+    glow.setAttribute("opacity", String(Math.max(0.05, Math.min(0.95, ma / 22))));
+    glow.setAttribute("r", String(30 + Math.min(46, ma * 2.2)));
+    var out = document.getElementById("lab-ohm-out"), cls, title, body;
+    if(ma > 20){
+      cls = "readout bad"; title = "Quá dòng " + vnNum(ma,1) + " mA — LED cháy!";
+      body = "I = (V − 2) ÷ R = (" + vnNum(v,1) + " − 2) ÷ " + r + " = " + vnNum(ma,1) + " mA. Tăng R hoặc giảm áp nguồn để dòng về 5–15 mA.";
+    } else if(ma >= 3){
+      cls = "readout good"; title = "LED sáng tốt — I = " + vnNum(ma,1) + " mA";
+      body = "I = (V − 2) ÷ R = (" + vnNum(v,1) + " − 2) ÷ " + r + " = " + vnNum(ma,1) + " mA. Kéo V tăng thì I tăng, kéo R tăng thì I giảm — đúng định luật Ohm.";
+    } else {
+      cls = "readout warn"; title = "LED mờ — I chỉ " + vnNum(ma,1) + " mA";
+      body = "Điện trở đang cản dòng quá mạnh. Giảm R xuống hoặc tăng áp nguồn.";
+    }
+    out.className = cls;
+    out.innerHTML = "<b class='big'>" + title + "</b>" + body;
+  }
+  vIn.addEventListener("input", update);
+  rIn.addEventListener("input", update);
+  update();
+})();
+
+/* Lab 2: hàn nhiệt */
+(function(){
+  var tIn = document.getElementById("lab-solder-t"), timeIn = document.getElementById("lab-solder-time");
+  if(!tIn) return;
+  function update(){
+    var t = parseFloat(tIn.value), sec = parseFloat(timeIn.value);
+    document.getElementById("lab-solder-t-out").textContent = t + " °C";
+    document.getElementById("lab-solder-time-out").textContent = vnNum(sec,1) + " giây";
+    document.getElementById("solder-temp-label").textContent = t + "°C";
+    var glow = document.getElementById("solder-tipglow");
+    glow.setAttribute("opacity", String(Math.max(0.08, Math.min(0.9, (t - 200) / 320))));
+    glow.setAttribute("r", String(10 + (t - 200) / 22));
+    var state;
+    if(t < 280) state = "cold";
+    else if(t > 420 || sec > 4) state = "burnt";
+    else if(sec < 1.5) state = "cold";
+    else state = "good";
+    ["cold","good","burnt"].forEach(function(k){
+      document.getElementById("solder-" + k).setAttribute("opacity", k === state ? "1" : "0");
+    });
+    var out = document.getElementById("lab-solder-out"), cls, title, body;
+    if(state === "cold" && t < 280){
+      cls = "readout warn"; title = t + "°C — chưa đủ nhiệt, hàn nguội";
+      body = "Thiếc chảy chậm, vón cục xù xì, không bám pad và chân. Mối hàn nguội nhìn có vẻ dính nhưng dẫn điện chập chờn. Chờ mỏ nóng hẳn, tráng thiếc đầu mỏ cho bóng rồi mới hàn.";
+    } else if(state === "cold"){
+      cls = "readout warn"; title = "Chạm quá nhanh (" + vnNum(sec,1) + " giây) — thiếc chưa kịp chảy lan";
+      body = "Nhiệt đủ nhưng thời gian chưa đủ để thiếc chảy và bám cả chân lẫn pad. Giữ mỏ 2–3 giây, thấy thiếc lan bóng đều rồi mới rút.";
+    } else if(state === "burnt" && sec > 4){
+      cls = "readout bad"; title = "Chạm " + vnNum(sec,1) + " giây — quá lâu, cháy nhựa thông, bong pad";
+      body = "Giữ mỏ lâu làm nhựa thông cháy đen, pad đồng bong khỏi bo, linh kiện nóng hỏng. Hàn đúng chỉ 2–3 giây: thiếc chảy lan là rút mỏ ngay.";
+    } else if(state === "burnt"){
+      cls = "readout bad"; title = t + "°C — quá nóng, đầu mỏ oxy hóa nhanh";
+      body = "Nhiệt quá cao làm nhựa thông cháy trước khi thiếc bám, mối hàn đen, đầu mỏ mau đen và ăn thiếc kém. Vùng đẹp cho thiếc thường là khoảng 320–380°C. Mỏ KS-30R của anh không chỉnh nhiệt nên bù bằng thời gian chạm ngắn 2–3 giây.";
+    } else {
+      cls = "readout good"; title = t + "°C · " + vnNum(sec,1) + " giây — mối hàn bóng đẹp";
+      body = "Thiếc chảy lan ôm chân linh kiện, mặt bóng hình nón. Đây là nhịp hàn chuẩn: chạm cả chân và pad, đưa thiếc vào điểm chạm, rút thiếc trước, rút mỏ sau.";
+    }
+    out.className = cls;
+    out.innerHTML = "<b class='big'>" + title + "</b>" + body;
+  }
+  tIn.addEventListener("input", update);
+  timeIn.addEventListener("input", update);
+  update();
+})();
+
+/* Lab 3: đo đạc */
+(function(){
+  var objBox = document.getElementById("lab-meas-obj");
+  if(!objBox) return;
+  var OBJECTS = [
+    {id:"pin", label:"Hộp pin 4,5V (DC)"},
+    {id:"res", label:"Điện trở 330Ω"},
+    {id:"led", label:"LED đỏ (kiểm diode)"},
+    {id:"wire", label:"Dây dẫn / cầu chì (thông mạch)"}
+  ];
+  var MODES = {
+    digital: [
+      {id:"vdc", label:"V⎓ áp DC"}, {id:"vac", label:"V~ áp AC"}, {id:"ohm", label:"Ω điện trở"},
+      {id:"diode", label:"Diode"}, {id:"cont", label:"Thông mạch bíp"}, {id:"cap", label:"Tụ F"}
+    ],
+    analog: [
+      {id:"vdc", label:"DCV 10"}, {id:"vac", label:"ACV 50"}, {id:"ohm", label:"Ω ×10 (đã chỉnh 0Ω)"},
+      {id:"dcma", label:"DCmA dòng"}
+    ]
+  };
+  var state = {obj:"pin", meter:"digital", mode:"vdc"};
+  function result(){
+    var o = state.obj, m = state.mode, dig = state.meter === "digital";
+    var R = {ok:false, danger:false, num:"—", sub:"", title:"", body:""};
+    if(o === "pin"){
+      if(m === "vdc"){
+        R.ok = true;
+        R.num = dig ? "4,52 V" : "Kim chỉ 4,5";
+        R.sub = dig ? "M118A tự chọn dải · que đỏ (+), đen (−)" : "DCV 10 đọc hàng 0–10 · que đỏ (+), đen (−)";
+        R.title = "Đúng thang — hộp pin 4,5V";
+        R.body = "Đo điện áp mắc song song, mạch giữ nguyên. Pin mới 3 viên AA đo khoảng 4,5–4,8V.";
+      } else if(m === "vac"){
+        R.num = dig ? "0,02 V~" : "Kim rung ở 0";
+        R.sub = "thang AC không đọc điện một chiều";
+        R.title = "Sai thang — pin là điện DC";
+        R.body = "Thang V~/ACV chỉ đo điện xoay chiều. Bấm SELECT (M118A) hoặc xoay núm về DCV (DE-960TR).";
+      } else if(m === "dcma"){
+        R.danger = true; R.num = "CHẬP MẠCH";
+        R.sub = "thang dòng mắc song song với nguồn";
+        R.title = "NGUY HIỂM — thang dòng chạm thẳng vào pin";
+        R.body = "Thang dòng điện trở gần 0, mắc song song với nguồn là nối tắt nguồn: cháy cầu chì đồng hồ. Đo dòng phải ngắt mạch, mắc nối tiếp.";
+      } else {
+        R.danger = true; R.num = dig ? "OL" : "Kim vượt thang";
+        R.sub = "thang Ω/diode/thông mạch/tụ chỉ đo khi ngắt điện";
+        R.title = "NGUY HIỂM — thang này chạm vào mạch đang có điện";
+        R.body = "Ω, diode, thông mạch và tụ chỉ đo khi đã ngắt điện và xả tụ. Đo điện áp pin phải dùng thang V⎓/DCV.";
+      }
+    } else if(o === "res"){
+      if(m === "ohm"){
+        R.ok = true;
+        R.num = dig ? "329 Ω" : "Kim chỉ 33 ×10";
+        R.sub = dig ? "M118A thang Ω tự chọn dải" : "đã chỉnh 0Ω · 33 × 10 = 330Ω";
+        R.title = "Đúng thang — điện trở 330Ω còn tốt";
+        R.body = "Số đo gần trị ghi trên thân (±5%) là tốt. Đo trên bo nhớ nhấc một chân để mạch xung quanh không kéo lệch số đo.";
+      } else if(m === "cont"){
+        R.num = "Không bíp · 330Ω";
+        R.sub = "thông mạch chỉ bíp khi điện trở rất thấp";
+        R.title = "Không bíp là đúng — nhưng chưa biết trị số";
+        R.body = "Thang bíp chỉ kêu khi gần 0Ω (dây dẫn, cầu chì). Muốn biết điện trở bao nhiêu ôm phải dùng thang Ω.";
+      } else if(m === "diode"){
+        R.num = "0,33 V";
+        R.sub = "số này là áp rơi do dòng thử của máy, không phải trị điện trở";
+        R.title = "Sai thang — thang diode không đo điện trở";
+        R.body = "Chuyển về thang Ω để đọc trực tiếp số ôm.";
+      } else if(m === "cap"){
+        R.num = "OL";
+        R.sub = "thang tụ không đo điện trở";
+        R.title = "Sai thang";
+        R.body = "Thang F chỉ đo điện dung tụ điện. Điện trở dùng thang Ω.";
+      } else {
+        R.num = dig ? "0,00 V" : "Kim nằm ở 0";
+        R.sub = "điện trở rời không có điện áp";
+        R.title = "Kim/số ở 0 — sai thang";
+        R.body = "Thang áp đo điện áp, điện trở rời không sinh áp. Dùng thang Ω (ngắt điện, chỉnh 0Ω nếu đồng hồ kim).";
+      }
+    } else if(o === "led"){
+      if((dig && m === "diode") || (!dig && m === "ohm")){
+        R.ok = true;
+        R.num = dig ? "1,95 V · LED sáng mờ" : "Kim lệch lên rõ";
+        R.sub = dig ? "que đỏ chân dài (+), đen chân ngắn (−)" : "thang Ω kiểm mối nối một chiều";
+        R.title = "Đúng cách kiểm — LED còn tốt";
+        R.body = "LED đỏ áp rơi khoảng 1,8–2,2V, sáng mờ ở thang diode. Đảo que phải OL/kim không lên. Lên cả hai chiều gần 0 là chập, không lên chiều nào là đứt.";
+      } else if(dig && m === "ohm"){
+        R.num = "OL";
+        R.sub = "thang Ω của máy số cấp áp thử thấp, LED chưa dẫn";
+        R.title = "Chưa kết luận được — dùng thang diode";
+        R.body = "Kiểm LED/diode bằng M118A phải bấm SELECT tới thang diode, que đỏ vào chân dài.";
+      } else if(m === "cont"){
+        R.num = "Không bíp";
+        R.sub = "áp rơi LED cao hơn ngưỡng bíp";
+        R.title = "Không bíp không có nghĩa LED hỏng";
+        R.body = "Dùng thang diode để thấy áp rơi 1,95V và LED sáng mờ.";
+      } else if(m === "dcma"){
+        R.danger = true; R.num = "SAI CÁCH MẮC";
+        R.sub = "thang dòng phải nối tiếp trong mạch có nguồn";
+        R.title = "Sai thang";
+        R.body = "Kiểm LED rời dùng thang diode (M118A) hoặc thang Ω (đồng hồ kim).";
+      } else {
+        R.num = dig ? "0,00 V" : "Kim nằm ở 0";
+        R.sub = "LED rời không tự sinh điện áp";
+        R.title = "Sai thang";
+        R.body = "Thang áp/tụ không kiểm được LED. Dùng thang diode: đỏ chân dài, đen chân ngắn.";
+      }
+    } else {
+      if((dig && m === "cont") || (!dig && m === "ohm")){
+        R.ok = true;
+        R.num = dig ? "BÍP · 0,4Ω" : "Kim về 0Ω";
+        R.sub = dig ? "điện trở rất thấp, dây liền mạch" : "đã chỉnh 0Ω · kim về đúng 0 bên phải";
+        R.title = "Thông mạch tốt — dây/cầu chì không đứt";
+        R.body = "Nếu OL/kim nằm yên bên trái (∞) là đứt. Cầu chì đứt thì tìm nguyên nhân chập trước khi thay.";
+      } else if(dig && m === "ohm"){
+        R.ok = true; R.num = "0,4 Ω";
+        R.sub = "thang Ω cũng đo được, thang bíp tiện hơn";
+        R.title = "Thông mạch tốt";
+        R.body = "Gần 0Ω là liền mạch. Thang bíp cho kết quả nhanh bằng tai, không cần nhìn màn hình.";
+      } else if(m === "diode"){
+        R.num = "0,00 V";
+        R.sub = "dây dẫn không có mối nối diode";
+        R.title = "Chưa đúng thang tiện nhất";
+        R.body = "Dây dẫn/cầu chì kiểm bằng thông mạch bíp (M118A) hoặc Ω×1 đã chỉnh 0Ω (đồng hồ kim).";
+      } else if(m === "dcma"){
+        R.danger = true; R.num = "SAI CÁCH MẮC";
+        R.sub = "thang dòng không kiểm thông mạch";
+        R.title = "Sai thang";
+        R.body = "Kiểm thông mạch bằng thang bíp/Ω khi đã ngắt điện.";
+      } else {
+        R.num = dig ? "0,00 V" : "Kim nằm ở 0";
+        R.sub = "dây rời không có điện áp";
+        R.title = "Sai thang";
+        R.body = "Muốn biết dây đứt hay thông phải đo điện trở/thông mạch, không đo điện áp.";
+      }
+    }
+    return R;
+  }
+  function render(){
+    objBox.innerHTML = OBJECTS.map(function(o){
+      return '<button type="button" class="chipbtn' + (o.id === state.obj ? " active" : "")
+        + '" data-meas-obj="' + o.id + '">' + o.label + '</button>';
+    }).join("");
+    document.querySelectorAll("[data-meas-meter]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-meas-meter") === state.meter);
+    });
+    var modes = MODES[state.meter];
+    if(!modes.some(function(m){ return m.id === state.mode; })) state.mode = modes[0].id;
+    document.getElementById("lab-meas-mode").innerHTML = modes.map(function(m){
+      return '<button type="button" class="chipbtn' + (m.id === state.mode ? " active" : "")
+        + '" data-meas-mode="' + m.id + '">' + m.label + '</button>';
+    }).join("");
+    var modeLabel = modes.filter(function(m){ return m.id === state.mode; })[0].label;
+    var objLabel = OBJECTS.filter(function(o){ return o.id === state.obj; })[0].label;
+    document.getElementById("lab-meas-mode-label").textContent =
+      (state.meter === "digital" ? "M118A" : "DE-960TR") + " · " + modeLabel + " · đo " + objLabel;
+    var r = result();
+    var numEl = document.getElementById("lab-meas-num");
+    numEl.textContent = r.num;
+    numEl.style.fontSize = r.num.length > 14 ? "30px" : "44px";
+    numEl.style.color = r.danger ? "#ff8a7a" : (r.ok ? "#7dffb0" : "#ffd873");
+    document.getElementById("lab-meas-sub").textContent = r.sub;
+    var out = document.getElementById("lab-meas-out");
+    out.className = "readout " + (r.danger ? "bad" : r.ok ? "good" : "warn");
+    out.innerHTML = "<b class='big'>" + r.title + "</b>" + r.body;
+  }
+  objBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-meas-obj]");
+    if(b){ state.obj = b.getAttribute("data-meas-obj"); render(); }
+  });
+  document.getElementById("lab-meas-meter").addEventListener("click", function(e){
+    var b = e.target.closest("[data-meas-meter]");
+    if(b){ state.meter = b.getAttribute("data-meas-meter"); render(); }
+  });
+  document.getElementById("lab-meas-mode").addEventListener("click", function(e){
+    var b = e.target.closest("[data-meas-mode]");
+    if(b){ state.mode = b.getAttribute("data-meas-mode"); render(); }
+  });
+  render();
+})();
+
+/* Lab 4: chia áp */
+(function(){
+  var vIn = document.getElementById("lab-div-v");
+  if(!vIn) return;
+  var r1In = document.getElementById("lab-div-r1in"), r2In = document.getElementById("lab-div-r2in");
+  function update(){
+    var vin = parseFloat(vIn.value), r1 = parseFloat(r1In.value), r2 = parseFloat(r2In.value);
+    var vout = vin * r2 / (r1 + r2), vr1 = vin - vout, ma = vin / (r1 + r2);
+    document.getElementById("lab-div-v-out").textContent = vin + " V";
+    document.getElementById("lab-div-r1-out").textContent = r1 + " kΩ";
+    document.getElementById("lab-div-r2-out").textContent = r2 + " kΩ";
+    document.getElementById("lab-div-vin").textContent = vin + "V";
+    document.getElementById("lab-div-r1").textContent = "R1 = " + r1 + "kΩ";
+    document.getElementById("lab-div-r2").textContent = "R2 = " + r2 + "kΩ";
+    document.getElementById("lab-div-vout").textContent = "Vout = " + vnNum(vout,2) + "V";
+    var b1 = document.getElementById("lab-div-bar1"), b2 = document.getElementById("lab-div-bar2");
+    b1.style.flex = String(Math.max(vr1, 0.4)); b2.style.flex = String(Math.max(vout, 0.4));
+    b1.textContent = "R1 giữ " + vnNum(vr1,1) + "V";
+    b2.textContent = "R2 = Vout " + vnNum(vout,1) + "V";
+    var out = document.getElementById("lab-div-out");
+    out.className = "readout good";
+    out.innerHTML = "<b class='big'>Vout = " + vnNum(vout,2) + "V</b>"
+      + "Vout = Vin × R2 ÷ (R1 + R2) = " + vin + " × " + r2 + " ÷ (" + r1 + " + " + r2 + ") = " + vnNum(vout,2)
+      + "V. Dòng qua hai điện trở I = " + vnNum(ma,2) + " mA. R2 càng lớn so với R1, Vout càng gần Vin; R1 = R2 thì Vout đúng một nửa Vin.";
+  }
+  [vIn, r1In, r2In].forEach(function(el){ el.addEventListener("input", update); });
+  update();
+})();
+
+/* câu hỏi nhanh cuối mỗi lab */
+var QUICKQ = {
+ ohm:{q:"Câu hỏi nhanh: giữ nguyên điện trở, tăng áp nguồn từ 4,5V lên 9V thì dòng qua LED thế nào?",
+  opts:["Giảm một nửa","Tăng hơn gấp đôi, vì phải trừ áp LED 2V trước","Không đổi"], ans:1,
+  ex:"I = (V − 2) ÷ R: ở 4,5V phần áp trên điện trở là 2,5V, ở 9V là 7V — dòng tăng 7 ÷ 2,5 = 2,8 lần, hơn gấp đôi. Kéo thử thanh V trong lab để kiểm chứng."},
+ solder:{q:"Câu hỏi nhanh: hàn một mối đẹp, chạm mỏ hàn khoảng bao lâu?",
+  opts:["Chạm nhanh dưới 1 giây","2–3 giây, thiếc chảy lan là rút","Giữ 6 giây cho chắc"], ans:1,
+  ex:"2–3 giây đủ thiếc chảy bám chân và pad. Nhanh quá hàn nguội, lâu quá cháy nhựa thông và bong pad."},
+ measure:{q:"Câu hỏi nhanh: đo hộp pin 4,5V bằng M118A chọn chế độ nào?",
+  opts:["V~ điện áp xoay chiều","V⎓ điện áp một chiều","Thông mạch bíp"], ans:1,
+  ex:"Pin là điện một chiều DC: thang V⎓, que đỏ cực (+), que đen cực (−), đo song song."},
+ divider:{q:"Câu hỏi nhanh: Vin giữ nguyên, tăng R2 lên thì Vout thế nào?",
+  opts:["Vout tăng","Vout giảm","Vout không đổi"], ans:0,
+  ex:"Vout = Vin × R2 ÷ (R1 + R2): R2 chiếm phần lớn hơn trong tổng, nên phần áp rơi trên R2 (chính là Vout) lớn hơn."}
+};
+document.querySelectorAll("[data-quick]").forEach(function(box){
+  var item = QUICKQ[box.getAttribute("data-quick")];
+  if(!item) return;
+  box.innerHTML = "<h4>" + item.q + "</h4><div class='read-opts'>"
+    + item.opts.map(function(o, i){ return "<button type='button' data-quick-opt='" + i + "'>" + o + "</button>"; }).join("")
+    + "</div><div class='explain' role='status'></div>";
+  box.addEventListener("click", function(e){
+    var b = e.target.closest("[data-quick-opt]");
+    if(!b) return;
+    var pick = +b.getAttribute("data-quick-opt");
+    box.querySelectorAll("[data-quick-opt]").forEach(function(x, i){
+      x.disabled = true;
+      if(i === item.ans) x.classList.add("right");
+      else if(i === pick) x.classList.add("wrong");
+    });
+    var ex = box.querySelector(".explain");
+    ex.className = "explain show " + (pick === item.ans ? "ok" : "no");
+    ex.innerHTML = "<b>" + (pick === item.ans ? "Đúng rồi anh!" : "Chưa đúng.") + "</b> " + item.ex;
+  });
+});
+
+/* thuật ngữ bấm được ngay trong thân bài */
+(function(){
+  var PHRASES = [
+    ["bóng đèn nối tiếp", "bong-den-noi-tiep"], ["định luật Ohm", "ohm"],
+    ["đồng hồ kim VOM", "vom"], ["điện một chiều", "dc-ac"], ["điện xoay chiều", "dc-ac"],
+    ["mắc nối tiếp", "noi-tiep"], ["mắc song song", "song-song"], ["nguồn xung", "nguon-xung"],
+    ["thông mạch", "thong-mach"], ["điện áp", "dien-ap"], ["dòng điện", "dong-dien"],
+    ["điện trở", "dien-tro"], ["tụ điện", "tu-dien"], ["xả tụ", "xa-tu"],
+    ["thang đo", "thang-do"], ["dải đo", "thang-do"], ["biến áp", "bien-ap"], ["que đo", "que-do"]
+  ];
+  var counts = {};
+  function wrapIn(root){
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        if(!node.nodeValue || node.nodeValue.trim().length < 4) return NodeFilter.FILTER_REJECT;
+        var el = node.parentElement;
+        while(el && el !== root){
+          var tag = el.tagName;
+          if(tag === "A" || tag === "BUTTON" || tag === "SVG" || tag === "LABEL" || tag === "SUMMARY"
+             || el.classList.contains("term") || el.classList.contains("q")
+             || el.classList.contains("readalong") || el.classList.contains("formula")) return NodeFilter.FILTER_REJECT;
+          el = el.parentElement;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var text = node.nodeValue;
+      for(var i = 0; i < PHRASES.length; i++){
+        var phrase = PHRASES[i][0], termId = PHRASES[i][1];
+        if((counts[termId] || 0) >= 3) continue;
+        var idx = text.toLowerCase().indexOf(phrase.toLowerCase());
+        if(idx === -1) continue;
+        var before = text.slice(0, idx), match = text.slice(idx, idx + phrase.length), after = text.slice(idx + phrase.length);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "term-inline";
+        btn.setAttribute("data-term-inline", termId);
+        btn.textContent = match;
+        var parent = node.parentNode;
+        if(after) parent.insertBefore(document.createTextNode(after), node.nextSibling);
+        parent.insertBefore(btn, node.nextSibling);
+        node.nodeValue = before;
+        counts[termId] = (counts[termId] || 0) + 1;
+        break;
+      }
+    });
+  }
+  ["page-lesson1", "page-lesson2"].forEach(function(id){
+    var page = document.getElementById(id);
+    if(page) wrapIn(page);
+  });
+  var sheet = document.getElementById("term-sheet");
+  var backdrop = document.getElementById("term-backdrop");
+  function closeSheet(){
+    sheet.classList.remove("show");
+    backdrop.classList.remove("show");
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-term-inline]");
+    if(!b) return;
+    var term = TERMS.filter(function(t){ return t.id === b.getAttribute("data-term-inline"); })[0];
+    if(!term) return;
+    document.getElementById("term-sheet-title").textContent = term.name;
+    document.getElementById("term-sheet-en").textContent = term.en;
+    document.getElementById("term-sheet-def").textContent = term.def;
+    document.getElementById("term-sheet-like").textContent = term.like;
+    sheet.classList.add("show");
+    backdrop.classList.add("show");
+    document.getElementById("term-sheet-ok").focus();
+  });
+  document.getElementById("term-sheet-close").addEventListener("click", closeSheet);
+  document.getElementById("term-sheet-ok").addEventListener("click", closeSheet);
+  backdrop.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeSheet();
+  });
+  document.getElementById("term-sheet-glossary").addEventListener("click", function(){
+    closeSheet();
+    gotoPage("glossary");
+  });
+})();
+
+/* thu gọn phần đọc thêm chuyên sâu cho trang gọn */
+document.querySelectorAll(".card > h3").forEach(function(h3){
+  if(h3.textContent.indexOf("Đọc thêm chuyên sâu") === -1) return;
+  var card = h3.parentElement;
+  var body = document.createElement("div");
+  body.style.display = "none";
+  var node = h3.nextSibling;
+  var moved = [];
+  while(node){ var next = node.nextSibling; moved.push(node); node = next; }
+  moved.forEach(function(n){ body.appendChild(n); });
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "bigbtn ghost deep-toggle";
+  btn.textContent = "Mở phần đọc thêm chuyên sâu";
+  btn.setAttribute("aria-expanded", "false");
+  btn.addEventListener("click", function(){
+    var open = body.style.display === "none";
+    body.style.display = open ? "" : "none";
+    btn.textContent = open ? "Thu gọn phần đọc thêm" : "Mở phần đọc thêm chuyên sâu";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  card.appendChild(btn);
+  card.appendChild(body);
+});
+
+
 /* mở đúng trang theo hash khi tải lại */
 (function(){
   var h = (location.hash || "").replace("#","");
-  if(["home","roadmap","lesson1","lesson2","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
+  if(["home","roadmap","lesson1","lesson2","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
     gotoPage(h);
   }
 })();
