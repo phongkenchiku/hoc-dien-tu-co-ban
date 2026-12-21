@@ -54,10 +54,10 @@ header.hero::after{content:"";position:absolute;inset:auto -40px -70px auto;widt
 /* ---------- nav ---------- */
 nav.tabs{position:sticky;top:0;z-index:50;background:var(--bg);
   border-bottom:1px solid var(--line);padding:10px 0 8px}
-nav.tabs .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 12px;max-width:880px;margin:0 auto}
-@media(min-width:760px){:root{--nav-offset:80px} nav.tabs .row{grid-template-columns:repeat(10,1fr)}}
+nav.tabs .row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 12px;max-width:880px;margin:0 auto}
+@media(min-width:760px){:root{--nav-offset:80px} nav.tabs .row{grid-template-columns:repeat(11,1fr)}}
 nav.tabs button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
-  font:inherit;font-size:13.5px;font-weight:700;line-height:1.25;padding:8px 2px;border-radius:12px;cursor:pointer}
+  font:inherit;font-size:12.5px;font-weight:700;line-height:1.25;padding:8px 2px;border-radius:12px;cursor:pointer}
 @media(min-width:760px){nav.tabs button{font-size:14.5px;padding:8px 4px}}
 nav.tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
 @media (prefers-color-scheme:dark){nav.tabs button.active{background:var(--blue);border-color:var(--blue);color:#06121e}}
@@ -98,7 +98,8 @@ p.lead{color:var(--muted);margin:0 0 18px}
 .bigbtn.amber{background:var(--amber);color:#2a1d00}
 .bigbtn.ghost{background:var(--panel);color:var(--blue);border:2px solid var(--blue)}
 .btnrow{display:grid;gap:10px;margin:14px 0}
-@media(min-width:640px){.btnrow{grid-template-columns:1fr 1fr}}
+@media(min-width:640px){.btnrow{grid-template-columns:1fr 1fr} .btnrow.c3{grid-template-columns:repeat(3,1fr)}}
+.bigbtn:disabled{opacity:.55;cursor:not-allowed}
 
 /* progress */
 .pbar{height:16px;background:var(--chip);border-radius:999px;overflow:hidden;margin:10px 0 6px}
@@ -208,7 +209,8 @@ table.tbl th{background:var(--chip)}
 .calc-out{font-size:19px;font-weight:800;text-align:center;background:var(--chip);
   border-radius:12px;padding:16px;margin-top:14px;min-height:60px}
 /* mindmap: nút HTML thật, mở ngay dưới nhánh — không kéo/phóng */
-.mm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.mm-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(min-width:640px){.mm-tabs{grid-template-columns:repeat(4,1fr)}}
 .mm-tabs button{font:inherit;font-weight:800;font-size:15.5px;padding:12px 6px;border-radius:12px;
   border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .mm-tabs button.active{border-color:var(--blue);background:var(--chip);color:var(--blue)}
@@ -398,7 +400,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <h1>Học điện tử cơ bản</h1>
     <p>Ôn tập theo từng video của khóa: xem video, hiểu thuật ngữ bằng ví dụ đời thường, thực hành với đồ nghề của mình, rồi làm trắc nghiệm như luyện Tokutei Gino 2.</p>
     <div class="hero-stats">
-      <div class="stat"><b id="stat-lessons">0/2</b>buổi đã học</div>
+      <div class="stat"><b id="stat-lessons">0/3</b>buổi đã học</div>
       <div class="stat"><b id="stat-practice">0/0</b>bài thực hành</div>
       <div class="stat"><b id="stat-quiz">—</b>điểm trắc nghiệm tốt nhất</div>
     </div>
@@ -411,6 +413,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button data-page="roadmap">Lộ trình</button>
     <button data-page="lesson1">Buổi 1</button>
     <button data-page="lesson2">Buổi 2</button>
+    <button data-page="lesson3">Buổi 3</button>
     <button data-page="dict">Tra cứu</button>
     <button data-page="lab">Phòng lab</button>
     <button data-page="mindmap">Mindmap</button>
@@ -430,7 +433,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <h3>Giai đoạn 1 — Nền tảng <span class="tag amber">đang học</span></h3>
     <div class="pbar"><i id="home-progress"></i></div>
     <p id="home-progress-text" style="margin:4px 0 0;color:var(--muted)"></p>
-    <p style="margin:10px 0 0">Điều kiện qua giai đoạn: trắc nghiệm buổi 1 và buổi 2 đều đạt từ <b>8/10</b>, thực hành đủ các mục đo cơ bản. Xem toàn bộ lộ trình ở mục <a href="#" data-goto="roadmap">Lộ trình học</a>.</p>
+    <p style="margin:10px 0 0">Điều kiện qua giai đoạn: trắc nghiệm buổi 1, buổi 2 và buổi 3 đều đạt từ <b>8/10</b>, thực hành đủ các mục đo áp, đo dòng và đo điện trở. Xem toàn bộ lộ trình ở mục <a href="#" data-goto="roadmap">Lộ trình học</a>.</p>
   </div>
 
   <div class="pro-cards">
@@ -449,7 +452,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   Trong bài học, chữ có <b>gạch chấm xanh</b> là thuật ngữ bấm được tại chỗ — chạm vào là mở giải thích như từ điển, không cần rời bài đang học.</div>
 
   <h2 class="sec" style="margin-top:26px">Bài học theo buổi</h2>
-  <p class="lead">Học lần lượt buổi 1 rồi buổi 2. Mỗi buổi đi theo 5 bước dưới đây — bước nhìn hình và thử mô phỏng là bước giúp hiểu nhanh nhất, đừng bỏ qua.</p>
+  <p class="lead">Học lần lượt buổi 1, buổi 2 rồi buổi 3. Mỗi buổi đi theo 5 bước dưới đây — bước nhìn hình và thử mô phỏng là bước giúp hiểu nhanh nhất, đừng bỏ qua.</p>
   <div class="steps-strip" aria-label="Năm bước học mỗi buổi"><div class="stepbox"><span class="n">1</span>Xem video</div><div class="stepbox"><span class="n">2</span>Nhìn hình · thử mô phỏng</div><div class="stepbox"><span class="n">3</span>Chạm thuật ngữ chưa hiểu</div><div class="stepbox"><span class="n">4</span>Thực hành với đồ nghề</div><div class="stepbox"><span class="n">5</span>Trắc nghiệm 10 câu</div></div>
 
   <a class="card lesson-card" href="#" data-goto="lesson1">
@@ -474,16 +477,16 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson2">Chưa làm trắc nghiệm</span></div>
   </a>
 
-  <div class="card lesson-card" aria-disabled="true">
+  <a class="card lesson-card" href="#" data-goto="lesson3">
     <div class="head">
-      <div class="lesson-num soon">3</div>
+      <div class="lesson-num">3</div>
       <div>
-        <h3>Điện trở · Thông mạch · Dòng điện</h3>
-        <p class="meta">Buổi 18/12 · Đang chờ link video — sắp có</p>
+        <h3>Đo dòng điện · Cầu chì · Đo điện trở</h3>
+        <p class="meta">Buổi 18/12 · Video 1 giờ 40 phút + lab thang mA, chỉnh 0Ω, cực tính ngược, LED 12V + trắc nghiệm</p>
       </div>
     </div>
-    <div class="foot"><span class="tag">Giai đoạn 1 → 2</span><span class="score-pill">Sắp có</span></div>
-  </div>
+    <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson3">Chưa làm trắc nghiệm</span></div>
+  </a>
 
   <div class="card lesson-card" aria-disabled="true">
     <div class="head">
@@ -512,14 +515,15 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <h3>Giai đoạn 1 — Nền tảng <span class="tag amber">đang học</span></h3>
       <p>An toàn điện, các đại lượng điện cơ bản, định luật Ohm, đo kiểm bằng đồng hồ kim VOM và đồng hồ số.</p>
       <div class="kv">
-        <div><b>Mục tiêu đạt được</b>Giải thích được điện áp, dòng điện, điện trở bằng lời của mình; tính được V = I × R; đo đúng điện áp DC/AC, không đo nhầm thang làm hỏng đồng hồ; biết xả tụ và dùng bóng đèn nối tiếp khi thử mạch.</div>
-        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12, sắp có) · Buổi 4 Zoom trực tiếp 21/12</div>
-        <div><b>Bài thực hành</b>Đo áp hộp pin 4,5V bằng cả hai đồng hồ; mạch LED + điện trở trên breadboard, đo áp trên LED và trên điện trở, tính dòng bằng định luật Ohm.</div>
-        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1 và buổi 2 đều đạt từ 8/10; tick đủ bài thực hành đo điện áp.</div>
+        <div><b>Mục tiêu đạt được</b>Giải thích được điện áp, dòng điện, điện trở bằng lời của mình; tính được V = I × R; đo đúng điện áp DC/AC, đo dòng nối tiếp bằng thang mA, đo điện trở có chỉnh 0Ω và nhớ cực tính ngược; thay cầu chì đúng trị; biết xả tụ và dùng bóng đèn nối tiếp khi thử mạch.</div>
+        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 Zoom trực tiếp 21/12</div>
+        <div><b>Bài thực hành</b>Đo áp hộp pin 4,5V bằng cả hai đồng hồ; mạch LED + điện trở trên breadboard, đo áp từng linh kiện, đo dòng nối tiếp, chỉnh 0Ω đổi thang, kiểm tra LED bằng cực tính ngược thang Ω.</div>
+        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1, buổi 2 và buổi 3 đều đạt từ 8/10; tick đủ bài thực hành đo áp, đo dòng và đo điện trở.</div>
       </div>
-      <div class="btnrow">
+      <div class="btnrow c3">
         <button class="bigbtn" data-goto="lesson1">Học buổi 1</button>
         <button class="bigbtn ghost" data-goto="lesson2">Học buổi 2</button>
+        <button class="bigbtn ghost" data-goto="lesson3">Học buổi 3</button>
       </div>
     </div>
   </div>
@@ -531,7 +535,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <p>Điện trở, tụ điện, diode, transistor, LED: nhận dạng, đọc trị số, đo kiểm sống/chết bằng đồng hồ.</p>
       <div class="kv">
         <div><b>Mục tiêu đạt được</b>Đọc được vòng màu điện trở và mã tụ; phân biệt tụ hóa, tụ gốm, tụ film; đo diode và mối nối transistor; biết linh kiện nào hay hỏng trên bo mạch thật.</div>
-        <div><b>Buổi học</b>Các buổi sau của khóa (bổ sung khi có video)</div>
+        <div><b>Buổi học</b>Điện trở đã mở đầu ở buổi 3 (đo trị số, tăng trị, đứt); các buổi sau của khóa bổ sung tụ, diode, transistor khi có video</div>
         <div><b>Bài thực hành</b>Phân loại điện trở theo vòng màu; đo tụ gốm trong bộ 480 con; tháo linh kiện từ bo cũ gom được và đo kiểm.</div>
         <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm mỗi buổi từ 8/10; tự đo và kết luận đúng sống/chết cho 10 linh kiện tháo từ bo cũ.</div>
       </div>
@@ -1085,6 +1089,416 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 </section>
 
+<!-- ================= BUỔI 3 ================= -->
+<section class="page" id="page-lesson3">
+  <span class="tag">Giai đoạn 1 · Nền tảng</span><span class="tag amber">Buổi 18/12</span>
+  <h2 class="sec">Buổi 3 — Đo dòng điện, cầu chì, đo điện trở</h2>
+  <p class="lead">Buổi học dài 1 giờ 40 phút, đi sâu vào ba việc người thợ làm hằng ngày: đo dòng điện bằng thang DC mA, hiểu cầu chì để không thay sai trị số, và đo điện trở đúng cách — chỉnh 0Ω mỗi lần đổi thang, nhớ cực tính ngược ở thang Ω. Cuối buổi thầy Điệp thực hành đo nguội, đo nóng và kiểm tra mạch LED nguồn 12V.</p>
+  <div class="btnrow" aria-label="Bắt đầu học buổi 3">
+    <button type="button" class="bigbtn" data-scroll="l3-video-card">▶ Xem video buổi 3</button>
+    <button type="button" class="bigbtn ghost" data-scroll="l3-labs-card">Thử lab đo dòng · chỉnh 0Ω</button>
+  </div>
+
+  <div class="card">
+    <h3>Mục tiêu bài học</h3>
+    <ul>
+      <li>Mắc đúng <b>đo dòng nối tiếp</b>, chọn thang DC mA cao hơn dòng dự kiến và đọc đúng hàng số 250.</li>
+      <li>Biết vì sao <b>hạ thang phải rút que trước</b>, thay cầu chì đúng dòng/áp và nhận ra cầu chì cháy là dấu hiệu mạch đang chập.</li>
+      <li>Đo điện trở: <b>chỉnh 0Ω mỗi lần đổi thang</b>, lấy số kim nhân hệ số, đo trên mạch thì nhổ một chân.</li>
+      <li>Nhớ <b>cực tính ngược ở thang Ω</b>: que đen là cực dương, LED sáng khi que đen vào chân dài.</li>
+      <li>Phân biệt <b>đo nguội</b> và <b>đo nóng</b>, tính được mạch LED 12V và nhận ra điện trở tăng trị số.</li>
+    </ul>
+  </div>
+
+  <div class="readalong">
+    <b>Đọc kèm sách — buổi 3</b>
+    <ul>
+      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần đồng hồ vạn năng — đo dòng điện, đo điện trở, thông mạch; đọc trước khi xem video.</li>
+      <li><b>Giáo trình Sửa chữa Điện tử Dân dụng:</b> phần dụng cụ đo kiểm, cầu chì và quy trình kiểm tra an toàn — đọc kèm phần đo nguội/đo nóng.</li>
+      <li><b>Getting Started in Electronics:</b> các thí nghiệm LED + điện trở — làm lại bằng nguồn 12V trong lab cuối bài.</li>
+    </ul>
+    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  </div>
+
+  <div class="card" id="l3-video-card">
+    <h3>1 · Xem video buổi 3</h3>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3luAT9IJFUM" title="Video buổi 3 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/3luAT9IJFUM" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
+    <p>Video dài, anh xem theo 4 đoạn: <b>đo dòng điện → cầu chì và an toàn → đo điện trở, chỉnh 0Ω → thực hành đo nguội/đo nóng với thầy Điệp</b>. Đoạn nào chưa rõ, kéo xuống lab tương ứng trong bài này thử ngay bằng tay.</p>
+    <label class="check" data-check="l3-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 3</b><span>Chú ý ba chỗ dễ sai nhất: đọc thang 25mA trên hàng 250, cực tính ngược ở thang Ω, và lý do phải nhổ một chân điện trở khi đo trên mạch.</span></span></label>
+  </div>
+
+  <div class="card" id="l3-labs-card">
+    <h3>2 · Nhìn hình trước: đo áp song song — đo dòng nối tiếp</h3>
+    <p>Đây là khác biệt quan trọng nhất của buổi 3. Bấm hai nút dưới đây, nhìn đồng hồ <b>đứng ở đâu trong mạch</b>:</p>
+    <div class="chiprow" id="l3-connect-btns" role="group" aria-label="Chọn cách mắc đồng hồ">
+      <button type="button" class="chipbtn" data-l3-connect="voltage">Đo điện áp · song song</button>
+      <button type="button" class="chipbtn active" data-l3-connect="current">Đo dòng điện · nối tiếp</button>
+    </div>
+    <div class="fig" id="l3-connect-svg"></div>
+    <div class="readout" id="l3-connect-out" role="status"></div>
+    <div class="note warn"><b>Nhớ một câu</b>
+    Đo áp thì mạch <b>giữ nguyên</b>, hai que chạm hai đầu linh kiện. Đo dòng thì phải <b>hở mạch tại một điểm</b> và chen đồng hồ vào chỗ hở, cho toàn bộ dòng điện chạy xuyên qua đồng hồ.</div>
+
+    <h4>Lab chọn thang mA — kim chạy tới đâu, đọc thế nào?</h4>
+    <p>Chọn vật cần đo, rồi chọn thang DC mA. Thử cả thang quá nhỏ và thang quá lớn để thấy hậu quả trên mô phỏng — ngoài thật, sai thang là đứt cầu chì đồng hồ.</p>
+    <p class="chip-label">Bước A · Chọn dòng điện cần đo:</p>
+    <div class="chiprow" id="l3-ma-scenarios" role="group" aria-label="Chọn dòng điện cần đo"></div>
+    <div class="fig">
+      <svg viewBox="0 0 680 320" role="img" aria-label="Mặt đồng hồ kim hàng số 0 đến 250 dùng đọc thang mili-ampe">
+        <rect x="60" y="28" width="560" height="252" rx="26" fill="#fdf8ec" stroke="var(--line)" stroke-width="3"/>
+        <path d="M205 155 A165 165 0 0 1 475 155" fill="none" stroke="#26313d" stroke-width="4"/>
+        <g stroke="#26313d" stroke-width="3">
+          <path d="M205 155 l13 9 M247 108 l10 12 M304 86 l4 15 M376 86 l-4 15 M433 108 l-10 12 M475 155 l-13 9"/>
+        </g>
+        <g font-size="24" font-weight="800" fill="#26313d" text-anchor="middle">
+          <text x="178" y="150">0</text><text x="232" y="96">50</text><text x="300" y="66">100</text>
+          <text x="382" y="66">150</text><text x="450" y="96">200</text><text x="504" y="150">250</text>
+        </g>
+        <text x="340" y="122" text-anchor="middle" font-size="19" font-weight="800" fill="#5b6b7c">hàng số 0–250</text>
+        <text x="340" y="148" text-anchor="middle" font-size="17" fill="#5b6b7c" id="l3-ma-current-label">dòng cần đo: 11 mA</text>
+        <g id="l3-ma-needle">
+          <path d="M340 250 L340 92" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <circle cx="340" cy="250" r="13" fill="#26313d"/>
+        <rect x="238" y="286" width="204" height="30" rx="15" fill="var(--navy)"/>
+        <text x="340" y="307" text-anchor="middle" font-size="17" font-weight="800" fill="#ffd873" id="l3-ma-range-label">thang DC 250mA</text>
+      </svg>
+      <p class="figcap">Mọi thang mA đều đọc trên hàng 0–250 này, chỉ khác hệ số quy đổi. Thang 25mA: số kim chỉ <b>bỏ một số 0</b> (chia 10).</p>
+    </div>
+    <p class="chip-label">Bước B · Chọn thang DC mA (xoay núm):</p>
+    <div class="chiprow" id="l3-ma-ranges" role="group" aria-label="Chọn thang đo dòng"></div>
+    <div class="btnrow">
+      <button type="button" class="bigbtn ghost" id="l3-ma-reverse" aria-pressed="false">Thử đảo hai que đo</button>
+      <button type="button" class="bigbtn amber" id="l3-ma-reset">Đo lại từ thang cao nhất</button>
+    </div>
+    <div class="readout" id="l3-ma-out" role="status"></div>
+    <div class="quickq" data-quick="l3ma"></div>
+  </div>
+
+  <div class="card">
+    <h3>3 · Nội dung chính — đo dòng điện</h3>
+    <h4>3.1 Bốn bước đo dòng an toàn</h4>
+    <div class="step"><span class="n">1</span><span class="t"><b>Ước lượng dòng trước</b>Nhìn tải và nguồn để đoán dòng khoảng bao nhiêu. Chưa biết thì bắt đầu ở thang cao nhất (2,5A), kim lên ít mới hạ dần.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Ngắt điện, hở mạch tại một điểm</b>Tháo một đầu dây hoặc nhấc một chân linh kiện để tạo chỗ hở. Đồng hồ sẽ chen vào đúng chỗ hở đó.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Mắc đồng hồ nối tiếp đúng cực</b>Que đỏ ở phía dòng điện đi vào (phía điện thế cao hơn), que đen ở phía dòng đi ra về tải. Ngược que, kim chạy ngược đập chốt.</span></div>
+    <div class="step"><span class="n">4</span><span class="t"><b>Cấp điện, đọc kim, muốn hạ thang thì rút que trước</b>Đọc hàng 250 rồi quy đổi theo thang. Hạ thang khi que còn đang chạm mạch rất dễ sai nấc, quá dòng, đứt cầu chì đồng hồ.</span></div>
+
+    <h4>3.2 Đọc thang mA trên hàng 250</h4>
+    <table class="tbl">
+      <thead><tr><th>Thang đã chọn</th><th>Kim chỉ trên hàng 250</th><th>Giá trị thật</th></tr></thead>
+      <tbody>
+        <tr><td data-h="Thang">50µA</td><td data-h="Kim chỉ">150</td><td data-h="Giá trị thật">30µA (số kim ÷ 5)</td></tr>
+        <tr><td data-h="Thang">25mA</td><td data-h="Kim chỉ">110</td><td data-h="Giá trị thật">11mA (bỏ một số 0, tức chia 10)</td></tr>
+        <tr><td data-h="Thang">250mA</td><td data-h="Kim chỉ">180</td><td data-h="Giá trị thật">180mA (đọc trực tiếp)</td></tr>
+        <tr><td data-h="Thang">2,5A</td><td data-h="Kim chỉ">180</td><td data-h="Giá trị thật">1,8A (số kim ÷ 100)</td></tr>
+      </tbody>
+    </table>
+    <p>Ví dụ trong buổi học: mạch LED nguồn 12V có dòng khoảng 10–11mA. Ở thang 25mA, kim chỉ khoảng 100–110 trên hàng 250, bỏ một số 0 là ra 10–11mA. Chọn thang 250mA thì kim chỉ nhích tới số 11, đọc rất thô.</p>
+
+    <h4>3.3 Chưa biết điện áp thì bật thang 1000V trước</h4>
+    <p>Nguyên tắc chọn thang cao hơn giá trị dự kiến áp dụng cho cả đo áp: điểm đo chưa rõ bao nhiêu vôn thì bắt đầu ở thang <b>1000V</b>, thấy kim lên ít mới rút que, hạ thang dần. Đặc biệt, phía sau cầu diode và tụ lọc của nguồn 220V, điện áp DC có thể lên tới khoảng <b>310V</b> (220 × 1,414). Ở Nhật điện lưới 100V thì điểm tương tự khoảng 140V — vẫn đủ nguy hiểm và vẫn phải bắt đầu ở thang cao.</p>
+    <div class="note warn"><b>Cấm hai việc</b>
+    Không dùng thang <b>Ω</b> hoặc thang <b>mA</b> để đo điện áp. Thang Ω sẽ bị điện áp mạch ngoài xông ngược vào đồng hồ; thang mA điện trở gần bằng 0, chạm vào nguồn là chập mạch. Đo xong luôn xoay núm về thang áp cao hoặc vị trí an toàn của máy trước khi cất.</div>
+
+    <h4>3.4 Dòng AC lớn: dùng ampe kìm</h4>
+    <p>Đo dòng xoay chiều lớn (dây nguồn quạt, máy giặt, điều hòa) không ngắt mạch để chen đồng hồ kim vào, mà dùng <b>ampe kìm</b>: mở hàm kìm, kẹp quanh <b>một sợi dây</b> duy nhất, máy đọc dòng qua từ trường quanh dây. Kẹp cả hai dây đi và về cùng lúc thì hai từ trường triệt tiêu nhau, máy chỉ gần 0.</p>
+  </div>
+
+  <div class="card">
+    <h3>4 · An toàn và cầu chì — thay đúng trị số</h3>
+    <p>Cầu chì là "lính gác" của mạch: dòng vượt quá trị ghi trên thân, dây chì bên trong đứt để ngắt mạch trước khi linh kiện khác cháy. Trong đồng hồ cũng có cầu chì; chọn sai thang, chạm nhầm que là cầu chì đồng hồ đứt trước để cứu khung kim.</p>
+    <div class="panels c3">
+      <div class="panel"><span class="badge-ok">ĐÚNG · thay đúng trị</span>
+        <svg viewBox="0 0 320 170" role="img" aria-label="Cầu chì 1 ampe 250 vôn thay đúng cầu chì cũ 1 ampe 250 vôn">
+          <path d="M18 82 H58 M262 82 H302" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="58" y="58" width="34" height="48" rx="7" fill="#8a97a5"/>
+          <rect x="228" y="58" width="34" height="48" rx="7" fill="#8a97a5"/>
+          <rect x="92" y="58" width="136" height="48" rx="22" fill="#eaf4fb" stroke="var(--blue)" stroke-width="3"/>
+          <path d="M92 82 H228" stroke="#c96a1e" stroke-width="5"/>
+          <text x="160" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">1A / 250V</text>
+          <text x="160" y="140" text-anchor="middle" font-size="16" fill="var(--muted)">cũ 1A → mới 1A, cùng áp 250V</text>
+        </svg>
+        <p>Đọc trị ghi trên thân cầu chì cũ, thay đúng cả <b>dòng (A)</b> lẫn <b>áp (V)</b>.</p></div>
+      <div class="panel"><span class="badge-ok">TẠM ĐƯỢC · nhỏ hơn một chút</span>
+        <svg viewBox="0 0 320 170" role="img" aria-label="Cầu chì 0,5 ampe thay tạm cho cầu chì 1 ampe, dễ đứt oan">
+          <path d="M18 82 H58 M262 82 H302" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="58" y="58" width="34" height="48" rx="7" fill="#8a97a5"/>
+          <rect x="228" y="58" width="34" height="48" rx="7" fill="#8a97a5"/>
+          <rect x="92" y="58" width="136" height="48" rx="22" fill="#fdf3dc" stroke="var(--amber)" stroke-width="3"/>
+          <path d="M92 82 H228" stroke="#c96a1e" stroke-width="3"/>
+          <text x="160" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">0,5A / 250V</text>
+          <text x="160" y="140" text-anchor="middle" font-size="16" fill="var(--muted)">nhỏ hơn trị cũ: an toàn nhưng dễ đứt oan</text>
+        </svg>
+        <p>Nhỏ hơn một chút vẫn bảo vệ được mạch, chỉ hay đứt oan khi dòng khởi động cao.</p></div>
+      <div class="panel"><span class="badge-no">CẤM · lớn hơn trị cũ</span>
+        <svg viewBox="0 0 320 170" role="img" aria-label="Cầu chì 10 ampe thay cho cầu chì 1 ampe làm mất bảo vệ">
+          <path d="M18 82 H58 M262 82 H302" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="58" y="58" width="34" height="48" rx="7" fill="#8a97a5"/>
+          <rect x="228" y="58" width="34" height="48" rx="7" fill="#8a97a5"/>
+          <rect x="92" y="58" width="136" height="48" rx="22" fill="#fdecea" stroke="var(--red)" stroke-width="3"/>
+          <path d="M92 82 H228" stroke="#c96a1e" stroke-width="9"/>
+          <path d="M160 18 l8 18 l-16 3 l12 17" fill="none" stroke="#e8a00c" stroke-width="5" stroke-linejoin="round"/>
+          <text x="160" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="var(--red)">10A thay 1A: mạch cháy trước cầu chì</text>
+        </svg>
+        <p>Lớn hơn trị cũ thì cầu chì không còn bảo vệ: linh kiện, đường mạch cháy trước khi chì đứt.</p></div>
+    </div>
+
+    <h4>Điện trở cầu chì — trông như điện trở, làm việc như cầu chì</h4>
+    <div class="panels c2">
+      <div class="panel"><span class="badge-ok">ĐÚNG · khoảng 22Ω / 2W</span>
+        <svg viewBox="0 0 340 170" role="img" aria-label="Điện trở cầu chì 22 ôm 2 oát mắc nối tiếp đường nguồn">
+          <path d="M20 84 H92 M248 84 H320" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="92" y="56" width="156" height="56" rx="28" fill="#d9c7a7" stroke="#9a6a00" stroke-width="3"/>
+          <path d="M126 56 v56 M152 56 v56 M196 56 v56" stroke="#c0392b" stroke-width="9"/>
+          <text x="170" y="36" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">22Ω · 2W</text>
+          <text x="170" y="146" text-anchor="middle" font-size="16" fill="var(--muted)">vừa hạn dòng khởi động, vừa đứt khi chập</text>
+        </svg>
+        <p>Nhiều bo nguồn dùng điện trở cầu chì khoảng <b>22Ω, công suất 2W</b> ở đầu vào. Thay phải đúng cả trị số lẫn công suất.</p></div>
+      <div class="panel"><span class="badge-no">SAI · thay bằng 1kΩ</span>
+        <svg viewBox="0 0 340 170" role="img" aria-label="Thay điện trở cầu chì bằng điện trở 1 kilo-ôm làm mạch không chạy">
+          <path d="M20 84 H92 M248 84 H320" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="92" y="56" width="156" height="56" rx="28" fill="#e8eef4" stroke="#8a97a5" stroke-width="3"/>
+          <path d="M126 56 v56 M152 56 v56 M196 56 v56" stroke="#6b4a2a" stroke-width="9"/>
+          <path d="M92 126 L248 42" stroke="var(--red)" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+          <text x="170" y="36" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">1kΩ</text>
+          <text x="170" y="146" text-anchor="middle" font-size="16" font-weight="800" fill="var(--red)">cản dòng quá mạnh, mạch không đủ điện</text>
+        </svg>
+        <p>1kΩ lớn gấp khoảng 45 lần 22Ω: áp rơi hết trên điện trở, bo không chạy, điện trở có thể nóng cháy.</p></div>
+    </div>
+
+    <div class="note warn"><b>Cầu chì cháy = mạch đang chập, không phải chỉ thay cầu chì là xong</b>
+    Cầu chì đứt vì phía sau nó có linh kiện chập, thường gặp là <b>FET/IGBT công suất</b>, cầu diode hoặc tụ lọc. Thay cầu chì mới rồi cắm điện ngay, cầu chì mới lại cháy, có khi cháy lan thêm linh kiện. Quy trình đúng: ngắt điện, xả tụ, đo nguội tìm linh kiện chập, sửa xong mới thay cầu chì đúng trị và cấp điện thử qua bóng đèn nối tiếp.</div>
+    <ul>
+      <li><b>Sai thang, que chạm nhầm:</b> cầu chì trong đồng hồ đứt — thay đúng trị ghi trong máy (thường gặp 0,5A / 1A / 10A, áp 250V tùy vị trí).</li>
+      <li><b>Hạ thang đo:</b> rút que khỏi mạch trước, xoay núm xong mới chạm lại.</li>
+      <li><b>Cất máy lâu:</b> tháo pin trong đồng hồ để tránh pin chảy làm hỏng máy; đừng chỉ dựa vào nấc OFF.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>5 · Đo điện trở — chỉnh 0Ω và cực tính ngược</h3>
+    <h4>Lab chỉnh 0Ω: đổi thang nào, chỉnh lại thang đó</h4>
+    <p>Chọn thang Ω, kéo núm <b>0Ω ADJ</b> cho kim về đúng số <b>0 ở bên phải</b> khi hai que đang chập nhau. Chỉnh đúng rồi mới bấm đo điện trở mẫu. Đổi sang thang khác, lab sẽ bắt anh chỉnh lại từ đầu — giống hệt ngoài thật.</p>
+    <p class="chip-label">Bước A · Chọn thang điện trở:</p>
+    <div class="chiprow" id="l3-zero-ranges" role="group" aria-label="Chọn thang điện trở"></div>
+    <div class="fig">
+      <svg viewBox="0 0 680 320" role="img" aria-label="Thang điện trở của đồng hồ kim, vô cực bên trái, 0 ôm bên phải">
+        <rect x="60" y="28" width="560" height="252" rx="26" fill="#fdf8ec" stroke="var(--line)" stroke-width="3"/>
+        <path d="M205 155 A165 165 0 0 1 475 155" fill="none" stroke="#9a6a00" stroke-width="4"/>
+        <g font-size="23" font-weight="800" fill="#26313d" text-anchor="middle">
+          <text x="168" y="158">∞</text><text x="222" y="96">100</text><text x="288" y="66">30</text>
+          <text x="352" y="60">10</text><text x="420" y="76">3</text><text x="468" y="114">1</text>
+          <text x="506" y="158" fill="#178a4c">0</text>
+        </g>
+        <text x="340" y="122" text-anchor="middle" font-size="20" font-weight="800" fill="#7a5500">Ω</text>
+        <text x="340" y="148" text-anchor="middle" font-size="17" fill="#5b6b7c" id="l3-zero-sample">hai que đang chập nhau</text>
+        <g id="l3-zero-needle">
+          <path d="M340 250 L340 92" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <circle cx="340" cy="250" r="13" fill="#26313d"/>
+        <rect x="238" y="286" width="204" height="30" rx="15" fill="var(--navy)"/>
+        <text x="340" y="307" text-anchor="middle" font-size="17" font-weight="800" fill="#ffd873" id="l3-zero-range-label">thang Ω ×10</text>
+      </svg>
+      <p class="figcap">Giá trị thật = <b>số kim chỉ × hệ số thang</b>. Ví dụ điện trở 450Ω ở thang ×10, kim chỉ 45.</p>
+    </div>
+    <div class="slider-row">
+      <label for="l3-zero-adj">Núm 0Ω ADJ — vặn chậm tay <output id="l3-zero-adj-out">đang vặn</output></label>
+      <input type="range" id="l3-zero-adj" min="0" max="100" step="1" value="18">
+    </div>
+    <div class="btnrow">
+      <button type="button" class="bigbtn" id="l3-zero-measure" disabled>Kim về 0 rồi — đo điện trở mẫu</button>
+      <button type="button" class="bigbtn ghost" id="l3-zero-short">Chập que, chỉnh 0Ω lại</button>
+    </div>
+    <div class="readout" id="l3-zero-out" role="status"></div>
+    <div class="quickq" data-quick="l3zero"></div>
+
+    <h4>Pin trong đồng hồ nuôi thang Ω</h4>
+    <div class="kv">
+      <div><b>Thang ×1 đến ×1k</b>Dùng 2 viên pin 1,5V (tổng 3V). Pin yếu thì chập que kim không về nổi số 0.</div>
+      <div><b>Thang ×10k</b>Dùng pin 9V riêng. Đo điện trở rất lớn mới cần thang này; thường ngày dùng đồng hồ số đọc chính xác hơn.</div>
+      <div><b>Thông mạch</b>Đường dây tốt, điện trở gần 0Ω, kim về sát số 0 bên phải. Kim nằm yên bên trái (∞) là đứt mạch.</div>
+    </div>
+
+    <h4>Cực tính ngược ở thang Ω — que đen là dương</h4>
+    <p>Đây là điểm ngược đời nhất của đồng hồ kim: ở thang đo áp, que đỏ là (+), que đen là (−). Nhưng ở thang Ω, pin trong máy cấp điện ra que đo theo chiều ngược lại: <b>que đen là cực dương (khoảng 3V), que đỏ là cực âm</b>. Vì vậy kiểm tra LED bằng thang Ω, LED sáng khi <b>que đen chạm chân dài</b> (cực dương của LED), que đỏ chạm chân ngắn. Bấm thử hai cách dưới đây:</p>
+    <div class="chiprow" id="l3-polarity-btns" role="group" aria-label="Chọn cách chạm que vào LED">
+      <button type="button" class="chipbtn active" data-l3-polarity="black-long">Que đen → chân dài</button>
+      <button type="button" class="chipbtn" data-l3-polarity="red-long">Que đỏ → chân dài</button>
+    </div>
+    <div class="fig" id="l3-polarity-svg"></div>
+    <div class="readout" id="l3-polarity-out" role="status"></div>
+    <table class="tbl">
+      <thead><tr><th>Thang đo</th><th>Que đỏ</th><th>Que đen</th><th>Ghi nhớ</th></tr></thead>
+      <tbody>
+        <tr><td data-h="Thang">Đo áp DCV / đo dòng DC mA</td><td data-h="Que đỏ">Cực (+)</td><td data-h="Que đen">Cực (−)</td><td data-h="Ghi nhớ">Đỏ vào phía điện thế cao</td></tr>
+        <tr><td data-h="Thang">Đo điện trở Ω</td><td data-h="Que đỏ">Cực (−)</td><td data-h="Que đen">Cực (+) khoảng 3V</td><td data-h="Ghi nhớ">Đen vào chân dài LED thì LED sáng</td></tr>
+      </tbody>
+    </table>
+    <div class="note info"><b>Chỉ đo Ω khi mạch đã ngắt điện</b>
+    Thang Ω tự cấp điện ra que đo. Chạm vào mạch đang có điện, điện áp ngoài xông vào làm sai số đo, đứt cầu chì, hỏng khung kim. Đo linh kiện trên bo: ngắt điện, xả tụ trước.</div>
+  </div>
+
+  <div class="card">
+    <h3>6 · Thực hành với thầy Điệp — đo nguội, đo nóng</h3>
+    <div class="panels c2">
+      <div class="panel"><span class="badge-ok">ĐO NGUỘI · chưa cấp điện</span>
+        <svg viewBox="0 0 340 200" role="img" aria-label="Đo nguội bằng thang ôm khi bo chưa cấp điện">
+          <rect x="34" y="58" width="120" height="92" rx="14" fill="var(--navy)"/>
+          <text x="94" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd873">ĐỒNG HỒ</text>
+          <text x="94" y="126" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">thang Ω</text>
+          <rect x="206" y="58" width="104" height="92" rx="12" fill="var(--panel)" stroke="var(--blue)" stroke-width="3"/>
+          <text x="258" y="98" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">BO MẠCH</text>
+          <text x="258" y="126" text-anchor="middle" font-size="16" fill="var(--muted)">đã rút điện · xả tụ</text>
+          <path d="M154 86 C182 76 188 76 206 86 M154 124 C182 134 188 134 206 124" fill="none" stroke="#e23b2e" stroke-width="5"/>
+          <path d="M154 124 C182 134 188 134 206 124" fill="none" stroke="#33414f" stroke-width="5" transform="translate(0 8)"/>
+          <text x="170" y="184" text-anchor="middle" font-size="16" fill="var(--muted)">kiểm tra chập, đứt, sống/chết linh kiện</text>
+        </svg>
+        <p>Bo chưa cấp điện, đo bằng thang Ω: thông mạch, điện trở, diode, mối nối transistor, kiểm tra FET/IGBT có chập không. Đây là bước đầu tiên với mọi bo hỏng.</p></div>
+      <div class="panel"><span class="badge-ok">ĐO NÓNG · đã cấp điện</span>
+        <svg viewBox="0 0 340 200" role="img" aria-label="Đo nóng bằng thang điện áp khi bo đã cấp điện qua bóng đèn nối tiếp">
+          <rect x="34" y="58" width="120" height="92" rx="14" fill="var(--navy)"/>
+          <text x="94" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd873">ĐỒNG HỒ</text>
+          <text x="94" y="126" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">DCV / ACV</text>
+          <rect x="206" y="58" width="104" height="92" rx="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="3"/>
+          <text x="258" y="98" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">BO MẠCH</text>
+          <text x="258" y="126" text-anchor="middle" font-size="16" fill="var(--muted)">cấp điện qua đèn nối tiếp</text>
+          <path d="M258 34 l-12 24 h18 l-14 24" fill="none" stroke="#e8a00c" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M154 86 C182 76 188 76 206 86 M154 132 C182 142 188 142 206 132" fill="none" stroke="var(--blue)" stroke-width="5"/>
+          <text x="170" y="184" text-anchor="middle" font-size="16" fill="var(--muted)">đo áp từng điểm, lần theo đường nguồn</text>
+        </svg>
+        <p>Bo đã cấp điện (qua bóng đèn nối tiếp cho an toàn), đo DCV/ACV tại từng điểm: áp vào có không, áp ra bao nhiêu, điểm nào mất áp.</p></div>
+    </div>
+    <p>Thầy Điệp nhấn mạnh đồng hồ kim đo <b>rò và đặc tính</b> của FET, IGBT, transistor, diode rất "có cảm giác": kim vọt lên rồi lùi, lên nửa chừng hay nằm yên đều cho thông tin về mối nối, trong khi đồng hồ số chỉ hiện một con số hoặc OL. Thợ giỏi dùng cả hai máy, mỗi máy một việc.</p>
+
+    <h4>Kiểm tra chính đồng hồ của mình</h4>
+    <div class="step"><span class="n">1</span><span class="t"><b>Thang ×1, cầm hai đầu que bằng tay</b>Kim không được nhúc nhích đáng kể — điện trở cơ thể người rất lớn so với thang ×1. Kim vọt lên là que đo, dây đo hoặc máy có vấn đề.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Chập hai que, chỉnh 0Ω</b>Kim phải về đúng số 0. Vặn hết núm 0Ω ADJ mà kim không tới 0: pin trong máy yếu, hoặc khung kim đã hỏng do va đập/quá dòng.</span></div>
+
+    <h4>Lab mạch LED nguồn 12V — kéo điện trở, xem áp và dòng</h4>
+    <p>Đúng mạch thầy Điệp thực hành: nguồn 12V, LED đỏ ăn khoảng 2V, điện trở gánh phần áp còn lại khoảng 10V. Kéo thanh điện trở và nhìn dòng thay đổi:</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 270" role="img" aria-label="Mạch nguồn 12 vôn nối tiếp điện trở hạn dòng và LED đỏ">
+        <circle id="l3-led-glow" cx="545" cy="72" r="56" fill="#ffd23e" opacity=".55"/>
+        <path d="M120 210 V72 H300" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M420 72 H545" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M545 112 V210 H120" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="72" y="148" width="96" height="88" rx="10" fill="var(--navy)"/>
+        <text x="120" y="188" text-anchor="middle" font-size="21" font-weight="800" fill="#ffd873">12V</text>
+        <text x="120" y="214" text-anchor="middle" font-size="14" fill="#cfe2f2">nguồn DC</text>
+        <path d="M300 72 l12 -20 l24 40 l24 -40 l24 40 l24 -40 l12 20" fill="none" stroke="#9a6a00" stroke-width="6" stroke-linejoin="round"/>
+        <text x="360" y="30" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)" id="l3-led-rlabel">Điện trở 910Ω</text>
+        <text x="360" y="132" text-anchor="middle" font-size="16" fill="var(--muted)" id="l3-led-vr">áp trên điện trở: 10,0V</text>
+        <path d="M522 50 L568 50 L545 92 Z" fill="#e23b2e"/>
+        <rect x="520" y="96" width="50" height="9" fill="#e23b2e"/>
+        <text x="545" y="152" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">LED đỏ ≈ 2V</text>
+        <text x="545" y="176" text-anchor="middle" font-size="15" fill="var(--muted)">áp LED gần như không đổi</text>
+        <path d="M250 210 h70 M302 198 l18 12 -18 12" fill="none" stroke="var(--blue)" stroke-width="5"/>
+        <text x="285" y="248" text-anchor="middle" font-size="17" font-weight="800" fill="var(--blue)" id="l3-led-ilabel">dòng I = 11,0 mA</text>
+      </svg>
+    </div>
+    <div class="slider-row">
+      <label for="l3-led-r">Điện trở hạn dòng R <output id="l3-led-r-out">910 Ω</output></label>
+      <input type="range" id="l3-led-r" min="100" max="2000" step="10" value="910">
+    </div>
+    <div class="readout good" id="l3-led-out" role="status"></div>
+    <div class="quickq" data-quick="l3led"></div>
+
+    <h4>Bài tập đọc điện trở — nhận ra con tăng trị số</h4>
+    <p>Chọn từng trường hợp, nhìn kim chỉ, tự tính rồi chọn đáp án. Điện trở hỏng thường <b>tăng trị số</b> hoặc <b>đứt hẳn</b> — đây là hai dạng anh sẽ gặp nhiều nhất:</p>
+    <div class="chiprow" id="l3-res-cases" role="group" aria-label="Chọn trường hợp đo điện trở"></div>
+    <div class="fig">
+      <svg viewBox="0 0 680 320" role="img" aria-label="Thang điện trở với kim chỉ giá trị cần đọc">
+        <rect x="60" y="28" width="560" height="252" rx="26" fill="#fdf8ec" stroke="var(--line)" stroke-width="3"/>
+        <path d="M205 155 A165 165 0 0 1 475 155" fill="none" stroke="#9a6a00" stroke-width="4"/>
+        <g font-size="23" font-weight="800" fill="#26313d" text-anchor="middle">
+          <text x="168" y="158">∞</text><text x="222" y="96">100</text><text x="288" y="66">30</text>
+          <text x="352" y="60">10</text><text x="420" y="76">3</text><text x="468" y="114">1</text>
+          <text x="506" y="158" fill="#178a4c">0</text>
+        </g>
+        <text x="340" y="122" text-anchor="middle" font-size="20" font-weight="800" fill="#7a5500">Ω</text>
+        <text x="340" y="148" text-anchor="middle" font-size="17" fill="#5b6b7c" id="l3-res-context">trường hợp A</text>
+        <g id="l3-res-needle">
+          <path d="M340 250 L340 92" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <circle cx="340" cy="250" r="13" fill="#26313d"/>
+        <rect x="218" y="286" width="244" height="30" rx="15" fill="var(--navy)"/>
+        <text x="340" y="307" text-anchor="middle" font-size="17" font-weight="800" fill="#ffd873" id="l3-res-range-label">thang Ω ×10 · đã chỉnh 0Ω</text>
+      </svg>
+    </div>
+    <div class="read-opts" id="l3-res-opts"></div>
+    <div class="readout" id="l3-res-out" role="status"></div>
+    <div class="note warn"><b>Đo điện trở trên mạch: nhổ một chân</b>
+    Điện trở còn nằm trên bo thì các linh kiện mắc song song với nó tạo thêm đường cho dòng đo, số đo sẽ nhỏ hơn trị thật và kết luận sai. Muốn đo chính xác: ngắt điện, xả tụ, <b>nhổ một chân</b> điện trở lên khỏi mạch rồi mới đo. Ví dụ trong buổi học: điện trở màu ghi 470Ω đo được 700Ω là đã tăng trị số, cần thay; điện trở 10Ω đo ở thang ×1 kim chỉ 10; 220Ω ở thang ×10 kim chỉ 22.</div>
+    <label class="check" data-check="l3-sim"><input type="checkbox"><span class="t"><b>Đã thử đủ các lab buổi 3</b><span>Chuyển đổi đo áp/đo dòng, chọn thang mA (kể cả thang sai và đảo que), chỉnh 0Ω ở hai thang khác nhau, thử cực tính ngược với LED, kéo lab LED 12V và làm bài tập đọc điện trở.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>7 · Định hướng nghề từ buổi 3</h3>
+    <p>Buổi học chốt lộ trình thực hành gần: sửa các thiết bị dân dụng đơn giản trước để luyện đo nguội, đo nóng và thay linh kiện, rồi mới đi lên bo nguồn xung và biến tần. Sắp tới khóa có phần <b>hút chì, hàn chì</b> — kỹ năng tay nghề đi cùng mọi phép đo.</p>
+    <div class="path-strip" aria-label="Lộ trình thực hành sửa chữa"><div class="st now">Quạt điện tử<small>bo điều khiển đơn giản</small></div><span class="arr">→</span><div class="st">Nồi cơm điện<small>rơ-le · cảm biến · nguồn</small></div><span class="arr">→</span><div class="st">Bếp điện<small>công suất lớn · cầu chì · IGBT</small></div><span class="arr">→</span><div class="st">Nguồn xung<small>đo nguội · đèn nối tiếp</small></div><span class="arr">→</span><div class="st">Biến tần / inverter<small>mục tiêu dài hạn</small></div></div>
+    <div class="note info"><b>An toàn khi luyện trên thiết bị thật</b>
+    Quạt, nồi cơm, bếp điện đều chạy điện lưới. Luôn rút điện, xả tụ, đo nguội trước; chỉ đo nóng khi đã rõ điểm đo, thang đo và có bóng đèn nối tiếp. Chưa chắc tay thì dừng ở đo nguội và hỏi lại trước khi cấp điện.</div>
+  </div>
+
+  <div class="card">
+    <h3>8 · Thuật ngữ buổi 3 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <div data-terms="l3"></div>
+  </div>
+
+  <div class="card">
+    <h3>9 · Ví dụ mẫu — từ đo nguội tới đo nóng mạch LED 12V</h3>
+    <p><b>Tình huống:</b> Mạch LED nguồn 12V không sáng. Anh kiểm tra theo đúng trình tự buổi 3:</p>
+    <div class="step"><span class="n">1</span><span class="t"><b>Đo nguội điện trở hạn dòng</b>Ngắt điện, nhổ một chân điện trở, thang Ω×10 đã chỉnh 0Ω. Kim chỉ 91 → 91 × 10 = 910Ω, đúng trị ghi. Điện trở tốt.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Đo nguội LED bằng cực tính ngược</b>Thang Ω, que đen vào chân dài, que đỏ vào chân ngắn: LED sáng mờ, kim lên. Đảo que kim nằm yên. LED còn tốt, đúng chiều.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Đo nóng điện áp</b>Cấp điện, thang DCV đo song song: nguồn 12V, trên LED khoảng 2V, trên điện trở khoảng 10V. Cộng hai số đo bằng áp nguồn — mạch đủ điện.</span></div>
+    <div class="step"><span class="n">4</span><span class="t"><b>Tính và đo dòng</b>I = 10V ÷ 910Ω ≈ 0,011A = 11mA. Muốn kiểm chứng: ngắt điện, hở mạch, mắc đồng hồ nối tiếp thang 25mA, cấp điện lại — kim chỉ khoảng 110 trên hàng 250, bỏ một số 0 là 11mA. Khớp tính toán.</span></div>
+    <div class="note info"><b>Bài học rút ra</b>Đo nguội loại trừ linh kiện chết, đo nóng kiểm tra điện áp thật, tính bằng Ohm rồi đo dòng kiểm chứng. Ba lớp kiểm tra khớp nhau thì kết luận mới chắc.</div>
+  </div>
+
+  <div class="card">
+    <h3>10 · Đọc thêm chuyên sâu</h3>
+    <p style="color:var(--muted);font-size:15.5px">Nội dung hệ thống hóa từ kiến thức đo kiểm trong <i>Điện Tử Căn Bản</i> và <i>Giáo trình Sửa chữa Điện tử Dân dụng</i>, viết lại bằng lời của app.</p>
+    <h4>Vì sao thang Ω cực tính ngược?</h4>
+    <p>Ở thang đo áp/dòng, dòng điện từ mạch ngoài chạy vào que đỏ, qua khung kim, ra que đen. Ở thang Ω, pin trong máy phải tự cấp dòng qua điện trở cần đo rồi qua khung kim; cách đấu dây bên trong khiến dòng rời máy ở que đen và trở về que đỏ. Hệ quả: que đen thành cực dương của nguồn 3V trong máy. Hiểu cơ chế này sẽ không bao giờ nhầm khi kiểm tra diode, LED, mối nối transistor bằng đồng hồ kim — luôn nhớ phía que đen là phía "phát" điện.</p>
+    <h4>Cầu chì đứt theo năng lượng, không chỉ theo dòng</h4>
+    <p>Dây chì nóng chảy nhờ nhiệt tích lũy tỉ lệ với I²×t: dòng quá lớn trong thời gian rất ngắn (dòng khởi động của tụ lọc, động cơ) có thể chưa đủ làm đứt cầu chì đúng trị, nhưng dòng chập kéo dài thì đứt ngay. Đó là lý do cầu chì nhỏ hơn trị cũ hay "đứt oan" lúc cắm điện, còn cầu chì lớn hơn trị cũ thì để dòng chập chạy đủ lâu làm cháy đường mạch, nổ linh kiện trước khi chì kịp đứt. Trị áp ghi trên cầu chì (250V) là áp tối đa cầu chì ngắt an toàn được mà không phóng hồ quang qua khe đứt.</p>
+    <h4>Đồng hồ kim và phép đo rò</h4>
+    <p>Thang Ω của đồng hồ kim cấp điện áp thật (3V hoặc 9V) và dòng đo đáng kể vào linh kiện, nên mối nối bán dẫn "mở" và kim phản ứng theo đặc tính thật: diode tốt kim lên một chiều, nằm yên chiều ngược; transistor có mối B–E, B–C lên kim, C–E nằm yên; FET/IGBT chập thì kim về gần 0 cả hai chiều. Đồng hồ số thang diode cấp dòng nhỏ cố định, cho con số áp rơi rõ ràng nhưng khó thấy rò nhẹ và dao động. Hai máy bổ sung nhau: kim để "cảm" đặc tính, số để đọc trị chính xác.</p>
+    <h4>Ampe kìm đo dòng bằng từ trường</h4>
+    <p>Dòng điện chạy trong dây tạo từ trường xoáy quanh dây, mạnh yếu tỉ lệ với dòng. Hàm kìm là lõi sắt gom từ trường đó vào cuộn dây cảm ứng bên trong máy, từ đó suy ra dòng điện mà không cần cắt dây, không cần tiếp xúc điện. Kẹp hai dây đi–về cùng lúc, hai từ trường ngược chiều triệt tiêu nhau nên máy chỉ gần 0 — muốn đo đúng phải tách riêng một sợi dây. Ampe kìm thông thường đo dòng AC; loại đo được DC dùng cảm biến Hall và giá cao hơn.</p>
+  </div>
+
+  <div class="card">
+    <h3>11 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <p>Dùng đúng đồ nghề anh đang có: đồng hồ kim DE-960TR, đồng hồ số ANENG M118A, breadboard, LED, điện trở, hộp pin 4,5V, dây jumper. Mọi bài dưới đây chỉ dùng điện pin 4,5V cho an toàn.</p>
+    <label class="check" data-check="l3-p0"><input type="checkbox"><span class="t"><b>Kiểm tra đồng hồ kim</b><span>Thang Ω×1: cầm hai đầu que bằng tay, kim không nhúc nhích. Chập hai que, vặn 0Ω ADJ, kim về đúng số 0. Không về được 0 thì ghi lại để kiểm tra pin trong máy.</span></span></label>
+    <label class="check" data-check="l3-p1"><input type="checkbox"><span class="t"><b>Chỉnh 0Ω đổi thang, đo điện trở 330Ω</b><span>Thang ×10 chỉnh 0Ω, đo 330Ω kim chỉ khoảng 33. Đổi sang ×100, chỉnh 0Ω lại từ đầu, đo lại: kim chỉ khoảng 3,3 — khó đọc hơn hẳn. Tự rút ra bài học chọn thang.</span></span></label>
+    <label class="check" data-check="l3-p2"><input type="checkbox"><span class="t"><b>Đo thông mạch dây jumper</b><span>Thang Ω×1 đã chỉnh 0Ω: hai que hai đầu dây jumper tốt, kim về sát 0. Bỏ một que ra không khí, kim nằm yên bên trái (∞) — đó là hình ảnh của mạch đứt.</span></span></label>
+    <label class="check" data-check="l3-p3"><input type="checkbox"><span class="t"><b>LED sáng bằng cực tính ngược thang Ω</b><span>LED rời, chưa cấp điện: thang Ω, que đen vào chân dài, que đỏ vào chân ngắn — LED đỏ sáng mờ. Đảo que: không sáng, kim nằm yên. Ghi nhớ: đen là dương ở thang Ω.</span></span></label>
+    <label class="check" data-check="l3-p4"><input type="checkbox"><span class="t"><b>Đo dòng mạch LED nối tiếp</b><span>Lắp mạch pin 4,5V + 330Ω + LED. Ngắt điện, hở mạch tại một điểm, mắc DE-960TR nối tiếp thang DC mA cao (250mA), que đỏ phía pin (+). Cấp điện, đọc kim: khoảng 7–8mA. Rút que trước khi hạ thang (nếu máy có thang 25mA, kim chỉ khoảng 76 trên hàng 250). So với tính toán (4,5 − 2) ÷ 330 ≈ 7,6mA.</span></span></label>
+    <label class="check" data-check="l3-p5"><input type="checkbox"><span class="t"><b>Đo trở song song rồi nhổ một chân</b><span>Trên breadboard, mắc hai điện trở 330Ω song song, đo cả cụm: khoảng 165Ω. Nhổ một chân của một con lên, đo riêng con còn lại: trở về 330Ω. Tự mắt thấy vì sao đo trên mạch phải nhổ chân.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>12 · Trắc nghiệm buổi 3 (10 câu)</h3>
+    <p><b>Luyện tập:</b> chạm đáp án, biết đúng/sai và đọc giải thích ngay. <b>Thi thử:</b> làm hết 10 câu rồi mới chấm điểm, giống thi thật.</p>
+    <div data-quiz="l3"></div>
+  </div>
+
+  <div class="card selfq">
+    <h3>13 · Tự kiểm tra cuối buổi</h3>
+    <p>Tự trả lời thành tiếng trước, rồi chạm để đối chiếu.</p>
+    <details><summary>1. Đo dòng điện khác đo điện áp ở cách mắc thế nào?</summary><p>Đo áp mắc song song, mạch giữ nguyên. Đo dòng phải hở mạch tại một điểm và mắc đồng hồ nối tiếp vào chỗ hở, cho dòng chạy xuyên qua đồng hồ.</p></details>
+    <details><summary>2. Thang 25mA, kim chỉ 110 trên hàng 250. Dòng điện là bao nhiêu?</summary><p>Bỏ một số 0 (chia 10): 11mA.</p></details>
+    <details><summary>3. Vì sao thay cầu chì lớn hơn trị cũ lại nguy hiểm?</summary><p>Cầu chì không còn đứt kịp khi mạch chập; linh kiện và đường mạch cháy trước khi chì đứt, mất tác dụng bảo vệ.</p></details>
+    <details><summary>4. Cầu chì vừa thay lại cháy ngay. Kết luận và việc phải làm?</summary><p>Phía sau cầu chì đang chập, thường là FET/IGBT, cầu diode hoặc tụ lọc. Ngắt điện, xả tụ, đo nguội tìm linh kiện chập, sửa xong mới thay cầu chì đúng trị và thử qua bóng đèn nối tiếp.</p></details>
+    <details><summary>5. Kiểm tra LED bằng thang Ω, que nào vào chân dài thì LED sáng? Vì sao?</summary><p>Que đen vào chân dài. Ở thang Ω cực tính tại que ngược với thang áp: que đen là cực dương khoảng 3V, que đỏ là cực âm.</p></details>
+    <details><summary>6. Điện trở màu ghi 470Ω, đo được 700Ω. Kết luận gì? Đo trên mạch cần lưu ý gì?</summary><p>Điện trở đã tăng trị số, cần thay. Đo trên mạch phải nhổ một chân, vì linh kiện song song làm số đo nhỏ hơn trị thật.</p></details>
+  </div>
+</section>
+
+
 <!-- ================= TRA CỨU LINH KIỆN & MÁY ĐO ================= -->
 <section class="page" id="page-dict">
   <h2 class="sec">Tra cứu linh kiện &amp; máy đo</h2>
@@ -1258,6 +1672,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button type="button" data-mm="all" class="active" aria-pressed="true">Toàn khóa</button>
     <button type="button" data-mm="l1" aria-pressed="false">Buổi 1</button>
     <button type="button" data-mm="l2" aria-pressed="false">Buổi 2</button>
+    <button type="button" data-mm="l3" aria-pressed="false">Buổi 3</button>
   </div>
   <div class="legendrow"><span><i style="background:var(--amber)"></i>Chủ đề trung tâm</span><span><i style="background:var(--navy)"></i>Nhánh lớn — chạm để mở</span><span><i style="background:var(--green-soft);border-color:var(--green)"></i>Đã học / đã thực hành</span><span><i style="background:var(--panel);border-color:var(--blue)"></i>Ý con — chạm để đọc</span></div>
   <div class="mm-board" id="mm-board"></div>
@@ -1269,7 +1684,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <section class="page" id="page-glossary">
   <h2 class="sec">Tra thuật ngữ toàn khóa</h2>
   <p class="lead">Gõ để tìm, chạm vào thuật ngữ để xem giải thích bằng ví dụ đời thường. Danh sách sẽ dài thêm theo từng buổi học.</p>
-  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button></div>
+  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button></div>
   <input class="search" id="glossary-search" type="search" placeholder="Tìm thuật ngữ… ví dụ: tụ điện, Ohm, biến áp" aria-label="Tìm thuật ngữ">
   <div id="glossary-list"></div>
   <p id="glossary-empty" style="display:none;color:var(--muted)">Không tìm thấy thuật ngữ này. Thử gõ ngắn hơn, ví dụ "tụ" hoặc "dòng".</p>
@@ -1411,7 +1826,29 @@ var TERMS = [
   like:"Như thổi hơi vào ống nước: hơi qua được là ống thông, tắc là không qua."},
  {id:"que-do", lesson:"l2", name:"Que đo đỏ / đen", en:"Test leads",
   def:"Que đỏ thường là cực dương, que đen cực âm (mass). Đo điện áp DC phải chạm đúng cực, ngược que kim đồng hồ kim sẽ quay ngược.",
-  like:"Như hai đầu ống: đầu vào và đầu ra không lắp ngược được nếu muốn nước chảy đúng chiều."}
+  like:"Như hai đầu ống: đầu vào và đầu ra không lắp ngược được nếu muốn nước chảy đúng chiều."},
+ {id:"do-nguoi", lesson:"l3", name:"Đo nguội", en:"Cold / power-off testing",
+  def:"Đo kiểm khi bo mạch chưa cấp điện, chủ yếu bằng thang Ω: thông mạch, điện trở, diode, mối nối transistor, kiểm tra FET/IGBT có chập không. Luôn ngắt điện và xả tụ trước khi đo nguội.",
+  like:"Như khám bệnh khi máy đang nghỉ: an toàn, tìm được linh kiện chết trước khi dám cấp điện."},
+ {id:"do-nong", lesson:"l3", name:"Đo nóng", en:"Live / powered testing",
+  def:"Đo khi mạch đã cấp điện, chủ yếu đo điện áp DCV/ACV tại từng điểm để lần theo đường nguồn. Chỉ đo nóng sau khi đo nguội không thấy chập, và cấp điện thử qua bóng đèn nối tiếp.",
+  like:"Như đo huyết áp khi tim đang đập: thấy được mạch làm việc thật, nhưng phải cẩn thận hơn đo nguội."},
+ {id:"cau-chi", lesson:"l3", name:"Cầu chì", en:"Fuse · trị ghi dạng 1A/250V",
+  def:"Linh kiện bảo vệ mắc nối tiếp đường nguồn: dòng vượt trị ghi trên thân, dây chì bên trong đứt để ngắt mạch. Thay đúng cả trị dòng (A) lẫn trị áp (V); lớn hơn trị cũ là mất bảo vệ.",
+  like:"Như lính gác tự hy sinh: mạch chập thì cầu chì đứt trước để linh kiện đắt tiền không cháy."},
+ {id:"dien-tro-cau-chi", lesson:"l3", name:"Điện trở cầu chì", en:"Fusible resistor · thường khoảng 22Ω/2W",
+  def:"Điện trở đặc biệt ở đầu vào bo nguồn: vừa hạn dòng khởi động, vừa đứt như cầu chì khi mạch chập. Thay phải đúng cả trị số ôm lẫn công suất oát; thay bằng 1kΩ là mạch không đủ điện để chạy.",
+  like:"Vừa là van giảm áp, vừa là cầu chì: hai nhiệm vụ trong một linh kiện."},
+ {id:"ampe-kim", lesson:"l3", name:"Ampe kìm", en:"Clamp meter",
+  def:"Đồng hồ đo dòng bằng cách kẹp hàm quanh một sợi dây, đọc từ trường quanh dây mà không cần ngắt mạch. Dùng cho dòng AC lớn; kẹp cả hai dây đi và về cùng lúc sẽ chỉ gần 0.",
+  like:"Như nghe tiếng nước chảy qua ống từ bên ngoài, không cần cắt ống ra."},
+ {id:"khung-kim", lesson:"l3", name:"Khung kim", en:"Meter movement",
+  def:"Cơ cấu đo trong đồng hồ kim: cuộn dây nhẹ quấn trên khung, đặt trong từ trường nam châm, gắn với kim và lò xo. Quá dòng, ngược cực mạnh hoặc va đập có thể làm cong kim, hỏng khung kim — chập que không chỉnh được về 0Ω là một dấu hiệu.",
+  like:"Như trái tim của đồng hồ: kim chỉ thị chỉ là cánh tay, khung kim mới là bộ phận cảm nhận dòng điện."},
+ {id:"chinh-0-ohm", lesson:"l3", name:"Chỉnh 0Ω (0Ω ADJ)", en:"Zero-ohm adjustment",
+  def:"Trước khi đo điện trở: chập hai đầu que đo, vặn nút 0Ω ADJ cho kim về đúng số 0 ở bên phải thang Ω. Mỗi lần đổi thang ×1/×10/×100/×1k/×10k phải chỉnh lại. Không về được 0 thường do pin trong máy yếu.",
+  like:"Như cân lại số 0 của cân trước khi cân hàng: không chỉnh, mọi số đo đều lệch."}
+
 ];
 
 var QUIZZES = {
@@ -1478,7 +1915,40 @@ var QUIZZES = {
   {q:"Bài tập về nhà buổi 2 gồm những việc nào?",
    opts:["Mua thêm đồng hồ mới","Đo điện áp các viên pin và gom bo mạch cũ","Tháo tung một chiếc tivi","Học thuộc bảng màu điện trở"], ans:1,
    ex:"Đo pin ở nhà để luyện đọc thang đo, và gom bo cũ để dành tháo linh kiện đo kiểm các buổi sau."}
+ ],
+ l3: [
+  {q:"Đo dòng điện bằng đồng hồ kim phải mắc đồng hồ như thế nào?",
+   opts:["Song song với linh kiện","Nối tiếp vào mạch sau khi hở mạch tại một điểm","Chạm hai que vào hai cực nguồn","Kẹp ngoài sợi dây"], ans:1,
+   ex:"Đo dòng phải hở mạch tại một điểm và chen đồng hồ nối tiếp vào chỗ hở, cho toàn bộ dòng chạy qua đồng hồ."},
+  {q:"Đang ở thang 25mA, kim chỉ 110 trên hàng số 250. Dòng điện là bao nhiêu?",
+   opts:["110mA","11mA","1,1mA","25mA"], ans:1,
+   ex:"Thang 25mA đọc trên hàng 250 rồi bỏ một số 0 (chia 10): 110 ÷ 10 = 11mA."},
+  {q:"Đo dòng DC mà chạm ngược que đo, kim đồng hồ sẽ thế nào?",
+   opts:["Chỉ gấp đôi giá trị thật","Chạy ngược, đập vào chốt bên trái","Tự đổi cực và chỉ đúng","Đứng yên ở số 0"], ans:1,
+   ex:"Đồng hồ kim phân biệt cực: que đỏ phải ở phía dòng đi vào (điện thế cao), que đen phía dòng đi ra. Ngược que kim chạy ngược."},
+  {q:"Chưa biết một điểm đo có bao nhiêu vôn DC, bước đầu tiên đúng là gì?",
+   opts:["Bật thang Ω kiểm tra trước","Bật thang mA đo thử","Bật thang 1000V đo trước, kim lên ít mới hạ thang dần","Bật thang DCV nhỏ nhất cho dễ đọc"], ans:2,
+   ex:"Luôn bắt đầu ở thang cao hơn giá trị dự kiến. Sau cầu diode/tụ lọc nguồn 220V có thể tới khoảng 310V DC nên bật thang 1000V trước."},
+  {q:"Đang đo mà muốn hạ thang đo, thao tác đúng là gì?",
+   opts:["Giữ nguyên que, xoay núm thật nhanh","Rút que khỏi mạch trước, xoay núm xong mới chạm lại","Chập hai que rồi xoay núm","Tắt nguồn mạch rồi xoay núm khi que còn chạm"], ans:1,
+   ex:"Hạ thang khi que còn đang chạm mạch dễ sai nấc, quá dòng, đứt cầu chì đồng hồ. Rút que trước, xoay núm, rồi mới đo lại."},
+  {q:"Cầu chì cũ ghi 1A/250V. Cách thay nào đúng?",
+   opts:["Thay 10A/250V cho đỡ đứt","Thay đúng 1A/250V","Nối tắt hai đầu bằng dây đồng","Thay điện trở 1kΩ"], ans:1,
+   ex:"Thay đúng cả trị dòng và trị áp. Lớn hơn trị cũ thì cầu chì không còn bảo vệ, mạch cháy trước khi chì đứt."},
+  {q:"Cầu chì vừa thay đúng trị lại cháy ngay khi cấp điện. Kết luận đúng nhất là gì?",
+   opts:["Cầu chì mới bị lỗi, thay cầu chì lớn hơn","Mạch phía sau đang chập, cần đo nguội tìm linh kiện hỏng","Điện áp nguồn quá thấp","Đồng hồ đo sai"], ans:1,
+   ex:"Cầu chì cháy là dấu hiệu mạch chập, thường do FET/IGBT, cầu diode hoặc tụ lọc. Ngắt điện, xả tụ, đo nguội tìm nguyên nhân trước khi thay cầu chì tiếp."},
+  {q:"Vừa đổi thang điện trở từ ×10 sang ×100, việc phải làm trước khi đo là gì?",
+   opts:["Đo ngay, không cần chỉnh gì","Chập hai que, chỉnh 0Ω lại cho thang mới","Đổi que đỏ và que đen cho nhau","Tháo pin trong đồng hồ ra"], ans:1,
+   ex:"Mỗi lần đổi thang Ω phải chập que và chỉnh 0Ω lại. Giá trị thật bằng số kim chỉ nhân hệ số thang."},
+  {q:"Kiểm tra LED bằng thang Ω của đồng hồ kim, LED sáng khi nào?",
+   opts:["Que đỏ vào chân dài, que đen vào chân ngắn","Que đen vào chân dài, que đỏ vào chân ngắn","Hai que chạm cùng một chân","LED không bao giờ sáng ở thang Ω"], ans:1,
+   ex:"Ở thang Ω cực tính ngược: que đen là cực dương khoảng 3V, que đỏ là cực âm. Que đen vào chân dài LED mới sáng."},
+  {q:"Điện trở màu ghi 470Ω, đo riêng được 700Ω. Kết luận đúng là gì?",
+   opts:["Điện trở còn tốt, sai số bình thường","Điện trở đã tăng trị số, cần thay","Đồng hồ đang ở sai thang nên không kết luận được","Điện trở đã chập"], ans:1,
+   ex:"700Ω lớn hơn hẳn 470Ω ghi trên thân: điện trở đã tăng trị số, dạng hỏng rất thường gặp. Đo trên mạch phải nhổ một chân để tránh linh kiện song song làm sai số."}
  ]
+
 };
 
 /* ================= LƯU TIẾN ĐỘ ================= */
@@ -1521,7 +1991,7 @@ document.addEventListener("click", function(e){
 /* ================= THUẬT NGỮ ================= */
 function termHTML(t){
   return '<div class="term" data-lesson="'+t.lesson+'" data-name="'+t.name.toLowerCase()+' '+t.en.toLowerCase()+'">'
-    + '<button type="button" aria-expanded="false"><span><span class="tag">'+(t.lesson==="l1"?"Buổi 1":"Buổi 2")+'</span>'+t.name+' <span class="en">'+t.en+'</span></span><span class="chev">▾</span></button>'
+    + '<button type="button" aria-expanded="false"><span><span class="tag">'+("Buổi "+t.lesson.slice(1))+'</span>'+t.name+' <span class="en">'+t.en+'</span></span><span class="chev">▾</span></button>'
     + '<div class="body"><p>'+t.def+'</p><div class="like"><b>Hình dung đời thường:</b> '+t.like+'</div></div></div>';
 }
 function bindTerms(container){
@@ -1534,7 +2004,7 @@ function bindTerms(container){
     b.querySelector(".chev").textContent = open ? "▴" : "▾";
   });
 }
-["l1","l2"].forEach(function(lesson){
+["l1","l2","l3"].forEach(function(lesson){
   var box = document.querySelector('[data-terms="'+lesson+'"]');
   box.innerHTML = TERMS.filter(function(t){return t.lesson===lesson;}).map(termHTML).join("");
   bindTerms(box);
@@ -1692,6 +2162,7 @@ function buildQuiz(lesson){
 }
 buildQuiz("l1");
 buildQuiz("l2");
+buildQuiz("l3");
 
 /* ================= TIẾN ĐỘ TRANG CHỦ ================= */
 function refreshProgress(){
@@ -1705,26 +2176,26 @@ function refreshProgress(){
     if(k.indexOf("-p") !== -1){ practiceTotal++; if(store.checks[k]) practiceDone++; }
   });
   var lessonsDone = 0;
-  ["l1","l2"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
+  ["l1","l2","l3"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
   var best = null;
-  ["l1","l2"].forEach(function(l){
+  ["l1","l2","l3"].forEach(function(l){
     if(typeof store.scores[l] === "number" && (best === null || store.scores[l] > best)) best = store.scores[l];
   });
-  document.getElementById("stat-lessons").textContent = lessonsDone + "/2";
+  document.getElementById("stat-lessons").textContent = lessonsDone + "/3";
   document.getElementById("stat-practice").textContent = practiceDone + "/" + practiceTotal;
   document.getElementById("stat-quiz").textContent = best === null ? "—" : best + "/10";
 
   var quizPoints = 0;
-  ["l1","l2"].forEach(function(l){
+  ["l1","l2","l3"].forEach(function(l){
     if(typeof store.scores[l] === "number") quizPoints += Math.min(store.scores[l], 8) / 8;
   });
-  var pct = Math.round(((doneChecks / totalChecks) * 0.6 + (quizPoints / 2) * 0.4) * 100);
+  var pct = Math.round(((doneChecks / totalChecks) * 0.6 + (quizPoints / 3) * 0.4) * 100);
   document.getElementById("home-progress").style.width = pct + "%";
   document.getElementById("home-progress-text").textContent =
     "Đã hoàn thành " + pct + "% giai đoạn 1 · " + doneChecks + "/" + totalChecks + " mục học và thực hành đã tick"
     + (best === null ? " · chưa làm trắc nghiệm" : " · điểm cao nhất " + best + "/10");
 
-  [["l1","pill-lesson1"],["l2","pill-lesson2"]].forEach(function(pair){
+  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"]].forEach(function(pair){
     var pill = document.getElementById(pair[1]);
     var s = store.scores[pair[0]];
     if(typeof s === "number"){
@@ -1796,7 +2267,7 @@ var BOOKS = [
   author:"Sách tham khảo · đọc kèm các buổi học", stage:"Giai đoạn 1–4 · đọc theo từng buổi",
   topics:["An toàn điện, xả tụ, bóng đèn nối tiếp thử mạch","Đại lượng điện cơ bản và định luật Ohm","Đồng hồ vạn năng: đo áp, đo dòng, đo điện trở, thông mạch","Linh kiện: điện trở, tụ điện, diode, transistor","Mạch nguồn, nguồn xung và ứng dụng sửa chữa thực tế"],
   read:"Đọc chương/phần tương ứng trước mỗi buổi Zoom, sau buổi học đọc lại phần hình vẽ và làm bài tập. Đây là xương sống của cả khóa.",
-  lessons:[["lesson1","Buổi 1: phần an toàn điện + đại lượng điện"],["lesson2","Buổi 2: phần đồng hồ vạn năng, đo điện áp"]]},
+  lessons:[["lesson1","Buổi 1: phần an toàn điện + đại lượng điện"],["lesson2","Buổi 2: phần đồng hồ vạn năng, đo điện áp"],["lesson3","Buổi 3: đo dòng, đo điện trở, thông mạch"]]},
  {id:"mims", title:"Getting Started in Electronics",
   author:"Forrest M. Mims III", stage:"Giai đoạn 1–2 · thực hành cuối tuần",
   topics:["Điện học nhập môn bằng hình vẽ tay dễ hiểu","Pin, LED, điện trở, tụ điện qua thí nghiệm nhỏ","Transistor và mạch đơn giản lắp trên breadboard","Đọc trị số linh kiện và ký hiệu cơ bản"],
@@ -1811,7 +2282,7 @@ var BOOKS = [
   author:"Trường Cao đẳng Lào Cai", stage:"Giai đoạn 1–4 · nền nghề sửa chữa",
   topics:["Dụng cụ đo kiểm và quy trình kiểm tra an toàn","Cấu tạo và pan bệnh thiết bị điện tử dân dụng","Phương pháp khoanh vùng, tìm linh kiện hỏng","Thực hành sửa chữa theo quy trình nghề"],
   read:"Phần dụng cụ đo kiểm đọc kèm buổi 2; phần pan bệnh thiết bị đọc dần ở giai đoạn 3–4.",
-  lessons:[["lesson2","Buổi 2: dụng cụ đo kiểm, thói quen đo an toàn"]]},
+  lessons:[["lesson2","Buổi 2: dụng cụ đo kiểm, thói quen đo an toàn"],["lesson3","Buổi 3: cầu chì, đo nguội và đo nóng"]]},
  {id:"bomach", title:"Giáo trình Sửa chữa Bo mạch Điện tử",
   author:"ThS. Vũ Văn Thuận", stage:"Giai đoạn 3–4 · sửa bo chuyên sâu",
   topics:["Nhận dạng khối mạch trên bo điện tử","Đo kiểm linh kiện trên bo và ngoài bo","Quy trình chẩn đoán bo nguồn, bo điều khiển","Kinh nghiệm xử lý pan bệnh thực tế"],
@@ -1892,6 +2363,11 @@ var MINDMAPS = {
     {label:"Đồng hồ kim", desc:"DE-960TR: kim phản ứng nhanh, đọc hàng số theo dải đo.", goto:"lesson2", gotoLabel:"Mở buổi 2", key:"l2-p1"},
     {label:"Đồng hồ số", desc:"ANENG M118A: số rõ ràng, chính xác, phản ứng chậm hơn kim.", goto:"lesson1", gotoLabel:"Mở buổi 1", key:"l1-p1"},
     {label:"Biến áp", desc:"Đổi điện áp AC theo tỉ số vòng dây; đo áp ra bằng thang ACV.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Buổi 3 · Dòng · Trở · Cầu chì", desc:"Đo dòng nối tiếp thang mA, thay cầu chì đúng trị, đo điện trở chỉnh 0Ω, cực tính ngược và đo nguội/đo nóng.", goto:"lesson3", gotoLabel:"Mở buổi 3", key:"l3-video",
+   children:[
+    {label:"Đo dòng nối tiếp", desc:"Hở mạch, chen đồng hồ vào; thang 25mA đọc hàng 250 bỏ một số 0.", goto:"lesson3", gotoLabel:"Lab thang mA", key:"l3-p4"},
+    {label:"Cầu chì cháy = chập", desc:"Tìm FET/IGBT chập bằng đo nguội, không chỉ thay cầu chì.", goto:"lesson3", gotoLabel:"Mở buổi 3"},
+    {label:"Cực tính ngược thang Ω", desc:"Que đen là dương: LED sáng khi que đen vào chân dài.", goto:"lesson3", gotoLabel:"Thử cực tính", key:"l3-p3"}]},
   {label:"Linh kiện", desc:"Điện trở, tụ điện, diode, transistor, LED — bấm vào bo mạch mẫu để tra tên, nhiệm vụ và cách đo sống/chết.", goto:"dict", gotoLabel:"Tra cứu linh kiện",
    children:[
     {label:"Tụ điện", desc:"Tích và phóng điện tích; tụ nguồn giữ điện lâu sau khi rút điện.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
@@ -1926,6 +2402,26 @@ var MINDMAPS = {
   {label:"Dòng nối tiếp", desc:"Đo dòng phải ngắt mạch, mắc đồng hồ nối tiếp. Mắc song song thang dòng là chập.", goto:"glossary", gotoLabel:"Tra thuật ngữ", children:[]},
   {label:"Biến áp", desc:"Đổi áp AC theo tỉ số vòng dây; đo áp thứ cấp bằng ACV.", goto:"glossary", gotoLabel:"Tra thuật ngữ", children:[]},
   {label:"Bài về nhà", desc:"Đo từng viên pin, gom bo mạch cũ cho các buổi sau.", goto:"lesson2", gotoLabel:"Làm thực hành", key:"l2-p5", children:[]}
+ ]},
+ l3: {center:"Buổi 3", branches:[
+  {label:"Đo dòng nối tiếp", desc:"Hở mạch tại một điểm, chen đồng hồ thang DC mA vào; que đỏ phía dòng vào, ngược que kim chạy ngược.", goto:"lesson3", gotoLabel:"Ôn buổi 3", key:"l3-video",
+   children:[
+    {label:"Đọc hàng 250", desc:"Thang 25mA kim chỉ 110, bỏ một số 0 là 11mA. Chưa biết dòng thì bắt đầu thang cao nhất.", goto:"lesson3", gotoLabel:"Lab thang mA", key:"l3-p4"},
+    {label:"Ampe kìm", desc:"Dòng AC lớn kẹp một sợi dây, không ngắt mạch.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Cầu chì & an toàn", desc:"Thay đúng dòng/áp ghi trên thân; hạ thang rút que trước; chưa biết áp bật thang 1000V.", goto:"lesson3", gotoLabel:"Ôn buổi 3",
+   children:[
+    {label:"Cầu chì cháy = mạch chập", desc:"Thường do FET/IGBT chập. Đo nguội tìm nguyên nhân, không chỉ thay cầu chì.", goto:"glossary", gotoLabel:"Tra thuật ngữ cầu chì"},
+    {label:"Điện trở cầu chì", desc:"Khoảng 22Ω/2W ở đầu vào bo nguồn; không thay bằng 1kΩ.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Đo điện trở", desc:"Chỉnh 0Ω mỗi lần đổi thang; giá trị = số kim × hệ số; đo trên mạch nhổ một chân.", goto:"lesson3", gotoLabel:"Lab chỉnh 0Ω", key:"l3-p1",
+   children:[
+    {label:"Cực tính ngược", desc:"Thang Ω que đen là dương 3V: LED sáng khi que đen vào chân dài.", goto:"lesson3", gotoLabel:"Thử cực tính", key:"l3-p3"},
+    {label:"Tăng trị số / đứt", desc:"Màu 470Ω đo 700Ω là tăng trị; kim nằm yên ở ∞ là đứt.", goto:"lesson3", gotoLabel:"Bài tập đọc trở", key:"l3-sim"}]},
+  {label:"Đo nguội · Đo nóng", desc:"Nguội: thang Ω khi chưa cấp điện. Nóng: DCV/ACV khi đã cấp điện qua đèn nối tiếp.", goto:"lesson3", gotoLabel:"Ôn buổi 3",
+   children:[
+    {label:"Kim đo rò, đặc tính", desc:"FET/IGBT/transistor/diode: kim vọt, lùi hay nằm yên đều cho thông tin.", goto:"glossary", gotoLabel:"Tra thuật ngữ khung kim"},
+    {label:"Kiểm tra đồng hồ", desc:"Thang ×1 cầm hai que kim không nhúc nhích; chập que không về 0 là pin yếu hoặc hỏng khung kim.", goto:"lesson3", gotoLabel:"Làm thực hành", key:"l3-p0"}]},
+  {label:"Mạch LED 12V", desc:"LED ăn 2V, điện trở gánh 10V, dòng khoảng 10–11mA ở thang 25mA. P = U × I.", goto:"lesson3", gotoLabel:"Lab LED 12V", key:"l3-sim", children:[]},
+  {label:"Định hướng nghề", desc:"Quạt điện tử → nồi cơm → bếp điện → nguồn xung → biến tần. Sắp có hút/hàn chì.", goto:"roadmap", gotoLabel:"Xem lộ trình", children:[]}
  ]}
 };
 var mmBoard = document.getElementById("mm-board");
@@ -3148,6 +3644,15 @@ var QUICKQ = {
  measure:{q:"Câu hỏi nhanh: đo hộp pin 4,5V bằng M118A chọn chế độ nào?",
   opts:["V~ điện áp xoay chiều","V⎓ điện áp một chiều","Thông mạch bíp"], ans:1,
   ex:"Pin là điện một chiều DC: thang V⎓, que đỏ cực (+), que đen cực (−), đo song song."},
+ l3ma:{q:"Câu hỏi nhanh: thang 25mA, kim chỉ 110 trên hàng 250. Dòng điện là bao nhiêu?",
+  opts:["110mA","11mA","1,1mA"], ans:1,
+  ex:"Thang 25mA đọc hàng 250 rồi bỏ một số 0: 110 ÷ 10 = 11mA. Kéo thử lab phía trên: chọn mạch LED 11mA và thang 25mA để kiểm chứng."},
+ l3zero:{q:"Câu hỏi nhanh: vừa đổi thang điện trở từ ×10 sang ×100. Việc phải làm trước khi đo là gì?",
+  opts:["Đo ngay cho nhanh","Chập hai que, chỉnh 0Ω lại cho thang ×100","Đảo que đỏ và que đen"], ans:1,
+  ex:"Mỗi lần đổi thang Ω đều phải chỉnh 0Ω lại. Không chỉnh, số đo sẽ lệch và kết luận sai về linh kiện."},
+ l3led:{q:"Câu hỏi nhanh: mạch LED 12V, tăng điện trở hạn dòng lên gấp đôi thì dòng qua LED thế nào?",
+  opts:["Tăng gấp đôi","Giảm còn khoảng một nửa","Không đổi vì LED giữ 2V"], ans:1,
+  ex:"Áp trên điện trở gần như giữ nguyên 10V (12 − 2), nên I = 10 ÷ R: R gấp đôi thì dòng còn một nửa. Kéo thanh R trong lab để kiểm chứng."},
  divider:{q:"Câu hỏi nhanh: Vin giữ nguyên, tăng R2 lên thì Vout thế nào?",
   opts:["Vout tăng","Vout giảm","Vout không đổi"], ans:0,
   ex:"Vout = Vin × R2 ÷ (R1 + R2): R2 chiếm phần lớn hơn trong tổng, nên phần áp rơi trên R2 (chính là Vout) lớn hơn."}
@@ -3176,6 +3681,9 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
 /* thuật ngữ bấm được ngay trong thân bài */
 (function(){
   var PHRASES = [
+    ["điện trở cầu chì", "dien-tro-cau-chi"], ["chỉnh 0Ω", "chinh-0-ohm"], ["0Ω ADJ", "chinh-0-ohm"],
+    ["đo nguội", "do-nguoi"], ["đo nóng", "do-nong"], ["ampe kìm", "ampe-kim"],
+    ["khung kim", "khung-kim"], ["cầu chì", "cau-chi"],
     ["bóng đèn nối tiếp", "bong-den-noi-tiep"], ["định luật Ohm", "ohm"],
     ["đồng hồ kim VOM", "vom"], ["điện một chiều", "dc-ac"], ["điện xoay chiều", "dc-ac"],
     ["mắc nối tiếp", "noi-tiep"], ["mắc song song", "song-song"], ["nguồn xung", "nguon-xung"],
@@ -3193,6 +3701,7 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
           var tag = el.tagName;
           if(tag === "A" || tag === "BUTTON" || tag === "SVG" || tag === "LABEL" || tag === "SUMMARY"
              || el.classList.contains("term") || el.classList.contains("q")
+             || el.classList.contains("badge-ok") || el.classList.contains("badge-no")
              || el.classList.contains("readalong") || el.classList.contains("formula")) return NodeFilter.FILTER_REJECT;
           el = el.parentElement;
         }
@@ -3223,7 +3732,7 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
       }
     });
   }
-  ["page-lesson1", "page-lesson2"].forEach(function(id){
+  ["page-lesson1", "page-lesson2", "page-lesson3"].forEach(function(id){
     var page = document.getElementById(id);
     if(page) wrapIn(page);
   });
@@ -3258,6 +3767,415 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
   });
 })();
 
+
+/* ================= BUỔI 3: LAB TƯƠNG TÁC ================= */
+function l3Fmt(n, d){ return n.toFixed(d).replace(".", ","); }
+function l3Needle(el, angle){
+  if(el) el.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 340 250)");
+}
+
+/* --- Sơ đồ đo áp song song / đo dòng nối tiếp --- */
+(function(){
+  var box = document.getElementById("l3-connect-svg");
+  var out = document.getElementById("l3-connect-out");
+  var btns = document.getElementById("l3-connect-btns");
+  if(!box || !out || !btns) return;
+  var mode = "current";
+  function circuit(meterTop){
+    var s = '<svg viewBox="0 0 680 320" role="img" aria-label="Sơ đồ mạch pin, điện trở và LED với đồng hồ đo">';
+    s += '<path d="M120 210 V70 H' + (meterTop ? "250" : "300") + '" fill="none" stroke="var(--ink)" stroke-width="5"/>';
+    if(meterTop){
+      s += '<path d="M430 70 H545" fill="none" stroke="var(--ink)" stroke-width="5"/>';
+    } else {
+      s += '<path d="M420 70 H545" fill="none" stroke="var(--ink)" stroke-width="5"/>';
+      s += '<path d="M300 70 l12 -20 l24 40 l24 -40 l24 40 l24 -40 l12 20" fill="none" stroke="#9a6a00" stroke-width="6" stroke-linejoin="round"/>';
+      s += '<text x="360" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">Điện trở hạn dòng</text>';
+    }
+    s += '<path d="M545 112 V210 H120" fill="none" stroke="var(--ink)" stroke-width="5"/>';
+    s += '<rect x="74" y="148" width="92" height="88" rx="10" fill="var(--navy)"/>';
+    s += '<text x="120" y="188" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd873">NGUỒN</text>';
+    s += '<text x="120" y="214" text-anchor="middle" font-size="14" fill="#cfe2f2">pin / adapter</text>';
+    s += '<circle cx="545" cy="72" r="40" fill="#ffd23e" opacity=".45"/>';
+    s += '<path d="M522 50 L568 50 L545 92 Z" fill="#e23b2e"/><rect x="520" y="96" width="50" height="9" fill="#e23b2e"/>';
+    s += '<text x="545" y="150" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">LED</text>';
+    return s;
+  }
+  function render(){
+    btns.querySelectorAll("[data-l3-connect]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-l3-connect") === mode);
+    });
+    if(mode === "voltage"){
+      var s = circuit(false);
+      s += '<rect x="245" y="118" width="190" height="66" rx="14" fill="var(--navy)"/>';
+      s += '<text x="340" y="146" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">ĐỒNG HỒ V</text>';
+      s += '<text x="340" y="170" text-anchor="middle" font-size="15" fill="#cfe2f2">thang DCV · song song</text>';
+      s += '<path d="M400 128 C470 104 505 88 538 74" fill="none" stroke="#e23b2e" stroke-width="5" stroke-dasharray="8 6"/>';
+      s += '<path d="M400 174 C470 196 505 204 538 208" fill="none" stroke="#33414f" stroke-width="5" stroke-dasharray="8 6"/>';
+      s += '<circle cx="545" cy="70" r="8" fill="#e23b2e"/><circle cx="545" cy="210" r="8" fill="#33414f"/>';
+      s += '<text x="340" y="292" text-anchor="middle" font-size="17" font-weight="800" fill="var(--blue)">Mạch giữ nguyên · hai que chạm hai đầu LED</text>';
+      box.innerHTML = s + '</svg>';
+      out.className = "readout good";
+      out.innerHTML = "<b class='big'>Đo điện áp: mắc song song</b>Không ngắt mạch. Que đỏ chạm đầu phía điện thế cao của LED, que đen chạm đầu còn lại. Đồng hồ chỉ \"nghe lén\" hiệu điện thế giữa hai điểm, dòng chính vẫn chạy trong mạch như cũ.";
+    } else {
+      var t = circuit(true);
+      t += '<path d="M232 52 l18 36 M250 52 l-18 36" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>';
+      t += '<text x="241" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="var(--red)">hở mạch tại đây</text>';
+      t += '<rect x="250" y="38" width="180" height="64" rx="14" fill="var(--navy)"/>';
+      t += '<text x="340" y="66" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">ĐỒNG HỒ mA</text>';
+      t += '<text x="340" y="90" text-anchor="middle" font-size="15" fill="#cfe2f2">thang DC mA · nối tiếp</text>';
+      t += '<circle cx="250" cy="70" r="9" fill="#e23b2e"/><circle cx="430" cy="70" r="9" fill="#33414f"/>';
+      t += '<text x="250" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="var(--red)">que đỏ: dòng vào</text>';
+      t += '<text x="430" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">que đen: dòng ra</text>';
+      t += '<path d="M270 210 h70 M322 198 l18 12 -18 12" fill="none" stroke="var(--blue)" stroke-width="5"/>';
+      t += '<text x="305" y="248" text-anchor="middle" font-size="17" font-weight="800" fill="var(--blue)">toàn bộ dòng chạy qua đồng hồ</text>';
+      t += '<text x="340" y="292" text-anchor="middle" font-size="17" font-weight="800" fill="var(--blue)">Ngắt một điểm · chen đồng hồ vào chỗ hở</text>';
+      box.innerHTML = t + '</svg>';
+      out.className = "readout warn";
+      out.innerHTML = "<b class='big'>Đo dòng điện: mắc nối tiếp</b>Ngắt điện, hở mạch tại một điểm, chen đồng hồ vào chỗ hở: que đỏ phía dòng đi vào (điện thế cao), que đen phía dòng đi ra về tải. Cấp điện lại, toàn bộ dòng chạy xuyên qua đồng hồ. Mắc thang dòng song song với nguồn là chập mạch.";
+    }
+  }
+  btns.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l3-connect]");
+    if(b){ mode = b.getAttribute("data-l3-connect"); render(); }
+  });
+  render();
+})();
+
+/* --- Lab chọn thang DC mA --- */
+(function(){
+  var scenBox = document.getElementById("l3-ma-scenarios");
+  var rangeBox = document.getElementById("l3-ma-ranges");
+  var out = document.getElementById("l3-ma-out");
+  if(!scenBox || !rangeBox || !out) return;
+  var SCEN = [
+    {id:"led", label:"Mạch LED 12V · ≈11mA", ma:11, display:"11 mA"},
+    {id:"leak", label:"Dòng rò · 30µA", ma:0.03, display:"30 µA"},
+    {id:"ctrl", label:"Mạch điều khiển · 180mA", ma:180, display:"180 mA"},
+    {id:"load", label:"Tải DC · 1,8A", ma:1800, display:"1,8 A"}
+  ];
+  var RANGES = [
+    {id:"ua", label:"50µA", ma:0.05, conv:"số kim ÷ 5 = µA"},
+    {id:"25ma", label:"25mA", ma:25, conv:"bỏ một số 0 (số kim ÷ 10) = mA"},
+    {id:"250ma", label:"250mA", ma:250, conv:"đọc trực tiếp hàng 250 = mA"},
+    {id:"25a", label:"2,5A", ma:2500, conv:"số kim ÷ 100 = A"}
+  ];
+  var state = {scen:SCEN[0], range:RANGES[2], reverse:false};
+  scenBox.innerHTML = SCEN.map(function(sc){
+    return '<button type="button" class="chipbtn" data-l3-scen="' + sc.id + '">' + sc.label + '</button>';
+  }).join("");
+  rangeBox.innerHTML = RANGES.map(function(r){
+    return '<button type="button" class="chipbtn" data-l3-range="' + r.id + '">' + r.label + '</button>';
+  }).join("");
+  function rowText(row){
+    return row >= 10 ? String(Math.round(row)) : l3Fmt(row, 1);
+  }
+  function render(){
+    scenBox.querySelectorAll("[data-l3-scen]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-l3-scen") === state.scen.id);
+    });
+    rangeBox.querySelectorAll("[data-l3-range]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-l3-range") === state.range.id);
+    });
+    document.getElementById("l3-ma-current-label").textContent = "dòng cần đo: " + state.scen.display;
+    document.getElementById("l3-ma-range-label").textContent = "thang DC " + state.range.label;
+    var revBtn = document.getElementById("l3-ma-reverse");
+    revBtn.setAttribute("aria-pressed", state.reverse ? "true" : "false");
+    revBtn.textContent = state.reverse ? "Đang đảo que — bấm để đổi lại đúng cực" : "Thử đảo hai que đo";
+    var needle = document.getElementById("l3-ma-needle");
+    if(state.reverse){
+      l3Needle(needle, -68);
+      out.className = "readout bad";
+      out.innerHTML = "<b class='big'>Kim chạy ngược, đập chốt bên trái!</b>Que đang ngược cực. Ngắt điện, đổi lại: que đỏ ở phía dòng đi vào (điện thế cao), que đen phía dòng đi ra. Đo dòng DC bằng đồng hồ kim luôn phải đúng cực.";
+      return;
+    }
+    var f = state.scen.ma / state.range.ma;
+    var row = 250 * f;
+    if(f > 1){
+      l3Needle(needle, 68);
+      out.className = "readout bad";
+      out.innerHTML = "<b class='big'>Vượt thang — nguy cơ đứt cầu chì đồng hồ!</b>Dòng " + state.scen.display
+        + " lớn hơn thang " + state.range.label + " đã chọn. Ngoài thật: ngắt điện, rút que, tăng thang cao hơn dòng dự kiến rồi đo lại. Không biết dòng khoảng bao nhiêu thì bắt đầu ở thang 2,5A.";
+    } else if(f < 0.05){
+      l3Needle(needle, -55 + 110 * f);
+      out.className = "readout warn";
+      out.innerHTML = "<b class='big'>Kim chỉ nhích tới số " + rowText(row) + " — quá khó đọc</b>Thang "
+        + state.range.label + " quá lớn so với dòng " + state.scen.display
+        + ". Muốn hạ thang: rút que/ngắt mạch trước, xoay núm xong mới mắc lại. Chọn thang vừa cao hơn dòng dự kiến để kim lên quá nửa thang.";
+    } else {
+      l3Needle(needle, -55 + 110 * f);
+      out.className = "readout good";
+      out.innerHTML = "<b class='big'>Kim chỉ " + rowText(row) + " trên hàng 250 → " + state.scen.display + "</b>Đang ở thang "
+        + state.range.label + ": " + state.range.conv + ". "
+        + (state.range.id === "25ma" ? "Đây là cách đọc trong buổi học: 110 bỏ một số 0 thành 11mA. " : "")
+        + "Thang này hợp lý: cao hơn dòng cần đo mà kim vẫn lên rõ.";
+    }
+  }
+  scenBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l3-scen]");
+    if(b){
+      state.scen = SCEN.filter(function(sc){ return sc.id === b.getAttribute("data-l3-scen"); })[0];
+      render();
+    }
+  });
+  rangeBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l3-range]");
+    if(b){
+      state.range = RANGES.filter(function(r){ return r.id === b.getAttribute("data-l3-range"); })[0];
+      render();
+    }
+  });
+  document.getElementById("l3-ma-reverse").addEventListener("click", function(){
+    state.reverse = !state.reverse;
+    render();
+  });
+  document.getElementById("l3-ma-reset").addEventListener("click", function(){
+    state.range = RANGES[3];
+    state.reverse = false;
+    render();
+  });
+  render();
+})();
+
+/* --- Lab chỉnh 0Ω đổi thang --- */
+(function(){
+  var rangeBox = document.getElementById("l3-zero-ranges");
+  var slider = document.getElementById("l3-zero-adj");
+  var out = document.getElementById("l3-zero-out");
+  if(!rangeBox || !slider || !out) return;
+  var RANGES = [
+    {label:"×1", factor:1, target:34, reading:10, value:"10Ω", battery:"2 viên pin 1,5V"},
+    {label:"×10", factor:10, target:56, reading:45, value:"450Ω", battery:"2 viên pin 1,5V"},
+    {label:"×100", factor:100, target:44, reading:47, value:"4,7kΩ (4700Ω)", battery:"2 viên pin 1,5V"},
+    {label:"×1k", factor:1000, target:66, reading:47, value:"47kΩ", battery:"2 viên pin 1,5V"},
+    {label:"×10k", factor:10000, target:50, reading:47, value:"470kΩ", battery:"pin 9V riêng"}
+  ];
+  var state = {idx:1, mode:"short"};
+  rangeBox.innerHTML = RANGES.map(function(r, i){
+    return '<button type="button" class="chipbtn" data-l3-zero-range="' + i + '">Ω ' + r.label + '</button>';
+  }).join("");
+  function ohmAngle(reading){
+    return -55 + 110 * (12 / (12 + reading));
+  }
+  function render(changedRange){
+    var r = RANGES[state.idx];
+    rangeBox.querySelectorAll("[data-l3-zero-range]").forEach(function(b, i){
+      b.classList.toggle("active", i === state.idx);
+    });
+    document.getElementById("l3-zero-range-label").textContent = "thang Ω " + r.label;
+    var needle = document.getElementById("l3-zero-needle");
+    var measureBtn = document.getElementById("l3-zero-measure");
+    var adjOut = document.getElementById("l3-zero-adj-out");
+    if(state.mode === "measure"){
+      l3Needle(needle, ohmAngle(r.reading));
+      document.getElementById("l3-zero-sample").textContent = "đang đo điện trở mẫu";
+      adjOut.textContent = "đã chỉnh xong";
+      measureBtn.disabled = true;
+      measureBtn.textContent = "Đã đo xong điện trở mẫu";
+      out.className = "readout good";
+      out.innerHTML = "<b class='big'>Kim chỉ " + r.reading + " × " + r.label.replace("×", "") + " = " + r.value + "</b>"
+        + "Giá trị thật = số kim chỉ × hệ số thang. Thang " + r.label + " dùng " + r.battery
+        + ". Đổi sang thang khác ở trên: lab sẽ bắt anh chập que chỉnh 0Ω lại, đúng như ngoài thật.";
+      return;
+    }
+    document.getElementById("l3-zero-sample").textContent = "hai que đang chập nhau";
+    var err = parseFloat(slider.value) - r.target;
+    l3Needle(needle, Math.max(-62, Math.min(68, 55 + err * 0.75)));
+    var ok = Math.abs(err) <= 3;
+    measureBtn.disabled = !ok;
+    measureBtn.textContent = ok ? "Kim về 0 rồi — đo điện trở mẫu" : "Chỉnh kim về đúng 0 trước đã";
+    if(ok){
+      adjOut.textContent = "kim đúng số 0";
+      out.className = "readout good";
+      out.innerHTML = "<b class='big'>Đúng số 0 rồi anh!</b>Thang Ω " + r.label + " đã chỉnh 0Ω xong (nguồn nuôi thang này: "
+        + r.battery + "). Bấm nút đo điện trở mẫu để xem cách nhân hệ số.";
+    } else if(err < 0){
+      adjOut.textContent = "kim chưa tới 0";
+      out.className = "readout warn";
+      out.innerHTML = "<b class='big'>Kim chưa tới số 0</b>"
+        + (changedRange ? "Vừa đổi thang nên phải chỉnh lại từ đầu. " : "")
+        + "Hai que đang chập nhau, kéo núm 0Ω ADJ sang phải chậm tay cho kim tiến về số 0 ở bên phải.";
+    } else {
+      adjOut.textContent = "kim vượt qua 0";
+      out.className = "readout warn";
+      out.innerHTML = "<b class='big'>Kim vượt qua số 0</b>Vặn quá tay rồi anh. Kéo núm 0Ω ADJ ngược lại một chút cho kim dừng đúng số 0. Ngoài thật, vặn hết núm mà kim không tới 0 là pin trong máy yếu hoặc khung kim hỏng.";
+    }
+  }
+  rangeBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l3-zero-range]");
+    if(!b) return;
+    state.idx = +b.getAttribute("data-l3-zero-range");
+    state.mode = "short";
+    slider.value = String(Math.max(0, RANGES[state.idx].target - 28));
+    render(true);
+  });
+  slider.addEventListener("input", function(){
+    state.mode = "short";
+    render(false);
+  });
+  document.getElementById("l3-zero-measure").addEventListener("click", function(){
+    state.mode = "measure";
+    render(false);
+  });
+  document.getElementById("l3-zero-short").addEventListener("click", function(){
+    state.mode = "short";
+    slider.value = String(Math.max(0, RANGES[state.idx].target - 28));
+    render(false);
+  });
+  render(false);
+})();
+
+/* --- Cực tính ngược thang Ω với LED --- */
+(function(){
+  var box = document.getElementById("l3-polarity-svg");
+  var out = document.getElementById("l3-polarity-out");
+  var btns = document.getElementById("l3-polarity-btns");
+  if(!box || !out || !btns) return;
+  var mode = "black-long";
+  function render(){
+    btns.querySelectorAll("[data-l3-polarity]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-l3-polarity") === mode);
+    });
+    var good = mode === "black-long";
+    var longColor = good ? "#33414f" : "#e23b2e";
+    var shortColor = good ? "#e23b2e" : "#33414f";
+    var s = '<svg viewBox="0 0 680 300" role="img" aria-label="Đồng hồ kim thang ôm chạm que vào hai chân LED">';
+    s += '<rect x="36" y="78" width="196" height="132" rx="18" fill="var(--navy)"/>';
+    s += '<text x="134" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">ĐỒNG HỒ KIM</text>';
+    s += '<text x="134" y="146" text-anchor="middle" font-size="18" font-weight="800" fill="#ffd873">thang Ω</text>';
+    s += '<text x="134" y="176" text-anchor="middle" font-size="16" fill="#cfe2f2">que đen = (+) ≈3V</text>';
+    s += '<text x="134" y="198" text-anchor="middle" font-size="16" fill="#cfe2f2">que đỏ = (−)</text>';
+    s += '<path d="M232 118 C340 84 430 92 500 128" fill="none" stroke="' + longColor + '" stroke-width="6"/>';
+    s += '<path d="M232 176 C340 216 440 214 548 140" fill="none" stroke="' + shortColor + '" stroke-width="6"/>';
+    s += '<text x="356" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="' + longColor + '">'
+      + (good ? "que đen (+)" : "que đỏ (−)") + '</text>';
+    s += '<text x="386" y="238" text-anchor="middle" font-size="16" font-weight="800" fill="' + shortColor + '">'
+      + (good ? "que đỏ (−)" : "que đen (+)") + '</text>';
+    if(good) s += '<circle cx="524" cy="112" r="58" fill="#ffd23e" opacity=".55"/>';
+    s += '<circle cx="524" cy="112" r="34" fill="' + (good ? "#e23b2e" : "#8a97a5") + '"/>';
+    s += '<text x="524" y="120" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">LED</text>';
+    s += '<path d="M500 140 V218 M548 140 V196" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>';
+    s += '<text x="458" y="248" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">chân dài (+)</text>';
+    s += '<text x="598" y="248" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">chân ngắn (−)</text>';
+    s += '<text x="524" y="46" text-anchor="middle" font-size="19" font-weight="800" fill="' + (good ? "var(--green)" : "var(--muted)") + '">'
+      + (good ? "LED sáng mờ · kim lên" : "LED không sáng · kim nằm yên") + '</text>';
+    box.innerHTML = s + '</svg>';
+    if(good){
+      out.className = "readout good";
+      out.innerHTML = "<b class='big'>Đúng chiều: LED sáng</b>Ở thang Ω, que đen là cực dương khoảng 3V nên chạm vào chân dài (cực dương của LED), que đỏ chạm chân ngắn. LED sáng mờ và kim lên — LED còn tốt, đúng chiều.";
+    } else {
+      out.className = "readout warn";
+      out.innerHTML = "<b class='big'>Ngược chiều: LED không sáng</b>Que đỏ ở thang Ω là cực âm, chạm vào chân dài thì LED bị cấp điện ngược, không sáng, kim nằm yên bên trái. Đây không phải LED hỏng — đổi hai que cho nhau rồi thử lại. Nhớ: thang Ω, đen là dương.";
+    }
+  }
+  btns.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l3-polarity]");
+    if(b){ mode = b.getAttribute("data-l3-polarity"); render(); }
+  });
+  render();
+})();
+
+/* --- Lab LED nguồn 12V --- */
+(function(){
+  var rIn = document.getElementById("l3-led-r");
+  var out = document.getElementById("l3-led-out");
+  if(!rIn || !out) return;
+  function update(){
+    var r = parseFloat(rIn.value);
+    var vr = 10, ma = vr / r * 1000, amps = ma / 1000;
+    var pr = vr * amps, pled = 2 * amps;
+    document.getElementById("l3-led-r-out").textContent = r + " Ω";
+    document.getElementById("l3-led-rlabel").textContent = "Điện trở " + r + "Ω";
+    document.getElementById("l3-led-vr").textContent = "áp trên điện trở: " + l3Fmt(vr, 1) + "V";
+    document.getElementById("l3-led-ilabel").textContent = "dòng I = " + l3Fmt(ma, 1) + " mA";
+    var glow = document.getElementById("l3-led-glow");
+    glow.setAttribute("opacity", String(Math.max(0.04, Math.min(0.95, ma / 22))));
+    glow.setAttribute("r", String(28 + Math.min(48, ma * 2.4)));
+    var cls, title;
+    if(ma > 20){
+      cls = "readout bad";
+      title = "Quá dòng " + l3Fmt(ma, 1) + " mA — LED nóng, mau cháy!";
+    } else if(ma >= 5){
+      cls = "readout good";
+      title = "LED sáng tốt — dòng " + l3Fmt(ma, 1) + " mA";
+    } else {
+      cls = "readout warn";
+      title = "LED sáng mờ — dòng chỉ " + l3Fmt(ma, 1) + " mA";
+    }
+    out.className = cls;
+    out.innerHTML = "<b class='big'>" + title + "</b>"
+      + "Tính từng bước: LED ăn khoảng 2V, điện trở gánh phần còn lại 12 − 2 = 10V. "
+      + "Dòng I = 10 ÷ " + r + " = " + l3Fmt(amps, 3) + "A = " + l3Fmt(ma, 1) + "mA. "
+      + "Công suất P = U × I: trên điện trở " + l3Fmt(pr, 2) + "W (chọn điện trở chịu ít nhất gấp đôi, khoảng "
+      + l3Fmt(pr * 2, 2) + "W), trên LED " + l3Fmt(pled, 2) + "W. "
+      + "Đo dòng ở thang 25mA, kim chỉ khoảng " + Math.round(ma * 10) + " trên hàng 250, bỏ một số 0 là ra mA.";
+  }
+  rIn.addEventListener("input", update);
+  update();
+})();
+
+/* --- Bài tập đọc điện trở tăng trị số --- */
+(function(){
+  var caseBox = document.getElementById("l3-res-cases");
+  var optsBox = document.getElementById("l3-res-opts");
+  var out = document.getElementById("l3-res-out");
+  if(!caseBox || !optsBox || !out) return;
+  var CASES = [
+    {label:"A · màu 220Ω · ×10", context:"Điện trở màu ghi 220Ω · thang ×10", range:"thang Ω ×10 · đã chỉnh 0Ω",
+     reading:22, opts:["22Ω","220Ω","2,2kΩ"], ans:1,
+     ex:"Kim chỉ 22, nhân hệ số 10 được 220Ω, đúng trị ghi trên thân. Điện trở còn tốt."},
+    {label:"B · chưa biết trị · ×10", context:"Điện trở chưa rõ trị số · thang ×10", range:"thang Ω ×10 · đã chỉnh 0Ω",
+     reading:45, opts:["45Ω","450Ω","4,5kΩ"], ans:1,
+     ex:"Kim chỉ 45 ở thang ×10: 45 × 10 = 450Ω. Đây là ví dụ trong buổi học."},
+    {label:"C · màu 470Ω · ×10", context:"Điện trở màu ghi 470Ω · thang ×10", range:"thang Ω ×10 · đã chỉnh 0Ω",
+     reading:70, opts:["70Ω","470Ω, còn tốt","700Ω — đã tăng trị số"], ans:2,
+     ex:"Kim chỉ 70 × 10 = 700Ω, trong khi màu ghi 470Ω. Điện trở đã tăng trị số, cần thay. Đây là dạng hỏng rất thường gặp."},
+    {label:"D · màu 10Ω · ×1", context:"Điện trở màu ghi 10Ω · thang ×1", range:"thang Ω ×1 · đã chỉnh 0Ω",
+     reading:null, opts:["10Ω, còn tốt","0Ω, thông mạch","∞ — điện trở đã đứt"], ans:2,
+     ex:"Kim nằm yên bên trái ở ∞: không có dòng qua điện trở. Điện trở đã đứt hẳn, cần thay."}
+  ];
+  var idx = 0, answered = false;
+  caseBox.innerHTML = CASES.map(function(c, i){
+    return '<button type="button" class="chipbtn" data-l3-res-case="' + i + '">' + c.label + '</button>';
+  }).join("");
+  function render(){
+    var c = CASES[idx];
+    caseBox.querySelectorAll("[data-l3-res-case]").forEach(function(b, i){
+      b.classList.toggle("active", i === idx);
+    });
+    document.getElementById("l3-res-context").textContent = c.context;
+    document.getElementById("l3-res-range-label").textContent = c.range;
+    var angle = c.reading === null ? -55 : -55 + 110 * (12 / (12 + c.reading));
+    l3Needle(document.getElementById("l3-res-needle"), angle);
+    optsBox.innerHTML = c.opts.map(function(o, i){
+      return '<button type="button" data-l3-res-opt="' + i + '">' + o + '</button>';
+    }).join("");
+    out.className = "readout";
+    out.innerHTML = "<b class='big'>Anh tự đọc kim trước nhé</b>"
+      + (c.reading === null
+        ? "Nhìn vị trí kim trên thang Ω rồi chọn kết luận đúng."
+        : "Kim đang chỉ một số trên hàng Ω. Nhân với hệ số thang rồi chọn đáp án.");
+  }
+  caseBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l3-res-case]");
+    if(b){ idx = +b.getAttribute("data-l3-res-case"); answered = false; render(); }
+  });
+  optsBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l3-res-opt]");
+    if(!b || answered) return;
+    answered = true;
+    var c = CASES[idx], pick = +b.getAttribute("data-l3-res-opt");
+    optsBox.querySelectorAll("[data-l3-res-opt]").forEach(function(x, i){
+      x.disabled = true;
+      if(i === c.ans) x.classList.add("right");
+      else if(i === pick) x.classList.add("wrong");
+    });
+    out.className = "readout " + (pick === c.ans ? "good" : "bad");
+    out.innerHTML = "<b class='big'>" + (pick === c.ans ? "Đúng rồi anh!" : "Chưa đúng anh.") + "</b>" + c.ex
+      + " Chọn trường hợp khác ở trên để luyện tiếp.";
+  });
+  render();
+})();
+
 /* thu gọn phần đọc thêm chuyên sâu cho trang gọn */
 document.querySelectorAll(".card > h3").forEach(function(h3){
   if(h3.textContent.indexOf("Đọc thêm chuyên sâu") === -1) return;
@@ -3287,7 +4205,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
 /* mở đúng trang theo hash khi tải lại */
 (function(){
   var h = (location.hash || "").replace("#","");
-  if(["home","roadmap","lesson1","lesson2","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
+  if(["home","roadmap","lesson1","lesson2","lesson3","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
     gotoPage(h);
   }
 })();
