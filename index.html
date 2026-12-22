@@ -390,6 +390,17 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 .selfq details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0;background:var(--panel2)}
 .selfq summary{font-weight:700;cursor:pointer;padding:10px 0}
 .selfq details p{margin:0 0 14px}
+/* buổi 4: bảng màu điện trở + cảnh báo câu phủ định */
+.sw{display:inline-block;width:20px;height:20px;border-radius:6px;vertical-align:-4px;margin-right:8px;border:2px solid var(--line)}
+.sw.big{width:34px;height:34px;border-radius:9px;vertical-align:middle;margin-right:0;flex:0 0 auto}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:9px;margin:10px 0}
+.color-btn{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;font-weight:800;font-size:16px;
+  padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.color-btn small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.color-btn.active{border-color:var(--amber);background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
+.neg-warn{display:block;background:var(--red-soft);border:2px solid var(--red);color:var(--red);
+  border-radius:10px;padding:10px 13px;margin:0 0 10px;font-size:16px;line-height:1.45}
+@media(min-width:640px){.mm-tabs{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
@@ -400,7 +411,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <h1>Học điện tử cơ bản</h1>
     <p>Ôn tập theo từng video của khóa: xem video, hiểu thuật ngữ bằng ví dụ đời thường, thực hành với đồ nghề của mình, rồi làm trắc nghiệm như luyện Tokutei Gino 2.</p>
     <div class="hero-stats">
-      <div class="stat"><b id="stat-lessons">0/3</b>buổi đã học</div>
+      <div class="stat"><b id="stat-lessons">0/4</b>buổi đã học</div>
       <div class="stat"><b id="stat-practice">0/0</b>bài thực hành</div>
       <div class="stat"><b id="stat-quiz">—</b>điểm trắc nghiệm tốt nhất</div>
     </div>
@@ -414,6 +425,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button data-page="lesson1">Buổi 1</button>
     <button data-page="lesson2">Buổi 2</button>
     <button data-page="lesson3">Buổi 3</button>
+    <button data-page="lesson4">Buổi 4</button>
     <button data-page="dict">Tra cứu</button>
     <button data-page="lab">Phòng lab</button>
     <button data-page="mindmap">Mindmap</button>
@@ -433,7 +445,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <h3>Giai đoạn 1 — Nền tảng <span class="tag amber">đang học</span></h3>
     <div class="pbar"><i id="home-progress"></i></div>
     <p id="home-progress-text" style="margin:4px 0 0;color:var(--muted)"></p>
-    <p style="margin:10px 0 0">Điều kiện qua giai đoạn: trắc nghiệm buổi 1, buổi 2 và buổi 3 đều đạt từ <b>8/10</b>, thực hành đủ các mục đo áp, đo dòng và đo điện trở. Xem toàn bộ lộ trình ở mục <a href="#" data-goto="roadmap">Lộ trình học</a>.</p>
+    <p style="margin:10px 0 0">Điều kiện qua giai đoạn: trắc nghiệm buổi 1, buổi 2, buổi 3 và buổi 4 đều đạt từ <b>8/10</b>, thực hành đủ các mục đo áp, đo dòng, đo điện trở và đọc vòng màu. Xem toàn bộ lộ trình ở mục <a href="#" data-goto="roadmap">Lộ trình học</a>.</p>
   </div>
 
   <div class="pro-cards">
@@ -452,7 +464,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   Trong bài học, chữ có <b>gạch chấm xanh</b> là thuật ngữ bấm được tại chỗ — chạm vào là mở giải thích như từ điển, không cần rời bài đang học.</div>
 
   <h2 class="sec" style="margin-top:26px">Bài học theo buổi</h2>
-  <p class="lead">Học lần lượt buổi 1, buổi 2 rồi buổi 3. Mỗi buổi đi theo 5 bước dưới đây — bước nhìn hình và thử mô phỏng là bước giúp hiểu nhanh nhất, đừng bỏ qua.</p>
+  <p class="lead">Học lần lượt buổi 1, buổi 2, buổi 3 rồi buổi 4. Mỗi buổi đi theo 5 bước dưới đây — bước nhìn hình và thử mô phỏng là bước giúp hiểu nhanh nhất, đừng bỏ qua.</p>
   <div class="steps-strip" aria-label="Năm bước học mỗi buổi"><div class="stepbox"><span class="n">1</span>Xem video</div><div class="stepbox"><span class="n">2</span>Nhìn hình · thử mô phỏng</div><div class="stepbox"><span class="n">3</span>Chạm thuật ngữ chưa hiểu</div><div class="stepbox"><span class="n">4</span>Thực hành với đồ nghề</div><div class="stepbox"><span class="n">5</span>Trắc nghiệm 10 câu</div></div>
 
   <a class="card lesson-card" href="#" data-goto="lesson1">
@@ -488,16 +500,16 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson3">Chưa làm trắc nghiệm</span></div>
   </a>
 
-  <div class="card lesson-card" aria-disabled="true">
+  <a class="card lesson-card" href="#" data-goto="lesson4">
     <div class="head">
-      <div class="lesson-num soon">4</div>
+      <div class="lesson-num">4</div>
       <div>
-        <h3>Buổi học trực tiếp qua Zoom</h3>
-        <p class="meta">Thứ Hai 21/12/2026 · 21:30 giờ Nhật · Học xong sẽ bổ sung bài ôn tập</p>
+        <h3>Điện trở · Vòng màu · Công suất · Chia áp</h3>
+        <p class="meta">Buổi 21/12 · Video 1 giờ 48 phút + bấm đổi màu từng vòng đọc trị số + lab chia áp + trắc nghiệm</p>
       </div>
     </div>
-    <div class="foot"><span class="tag amber">Trực tiếp</span><span class="score-pill">Sắp có</span></div>
-  </div>
+    <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson4">Chưa làm trắc nghiệm</span></div>
+  </a>
 
   <div class="note info"><b>Cách học hiệu quả nhất</b>
   Xem video một lượt không cần hiểu hết. Sau đó thử ngay phần mô phỏng bằng hình (kéo thanh trượt, đổi thang đo, xem kim chạy), chạm vào từng thuật ngữ chưa hiểu, rồi mới thực hành trên breadboard và làm trắc nghiệm — sai câu nào đọc kỹ giải thích câu đó.</div>
@@ -516,14 +528,15 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <p>An toàn điện, các đại lượng điện cơ bản, định luật Ohm, đo kiểm bằng đồng hồ kim VOM và đồng hồ số.</p>
       <div class="kv">
         <div><b>Mục tiêu đạt được</b>Giải thích được điện áp, dòng điện, điện trở bằng lời của mình; tính được V = I × R; đo đúng điện áp DC/AC, đo dòng nối tiếp bằng thang mA, đo điện trở có chỉnh 0Ω và nhớ cực tính ngược; thay cầu chì đúng trị; biết xả tụ và dùng bóng đèn nối tiếp khi thử mạch.</div>
-        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 Zoom trực tiếp 21/12</div>
+        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 (21/12) — điện trở: vòng màu, công suất, SMD, ghép và chia áp</div>
         <div><b>Bài thực hành</b>Đo áp hộp pin 4,5V bằng cả hai đồng hồ; mạch LED + điện trở trên breadboard, đo áp từng linh kiện, đo dòng nối tiếp, chỉnh 0Ω đổi thang, kiểm tra LED bằng cực tính ngược thang Ω.</div>
-        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1, buổi 2 và buổi 3 đều đạt từ 8/10; tick đủ bài thực hành đo áp, đo dòng và đo điện trở.</div>
+        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1, buổi 2, buổi 3 và buổi 4 đều đạt từ 8/10; tick đủ bài thực hành đo áp, đo dòng, đo điện trở và đọc vòng màu.</div>
       </div>
-      <div class="btnrow c3">
+      <div class="btnrow">
         <button class="bigbtn" data-goto="lesson1">Học buổi 1</button>
         <button class="bigbtn ghost" data-goto="lesson2">Học buổi 2</button>
         <button class="bigbtn ghost" data-goto="lesson3">Học buổi 3</button>
+        <button class="bigbtn ghost" data-goto="lesson4">Học buổi 4 · Điện trở</button>
       </div>
     </div>
   </div>
@@ -535,7 +548,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <p>Điện trở, tụ điện, diode, transistor, LED: nhận dạng, đọc trị số, đo kiểm sống/chết bằng đồng hồ.</p>
       <div class="kv">
         <div><b>Mục tiêu đạt được</b>Đọc được vòng màu điện trở và mã tụ; phân biệt tụ hóa, tụ gốm, tụ film; đo diode và mối nối transistor; biết linh kiện nào hay hỏng trên bo mạch thật.</div>
-        <div><b>Buổi học</b>Điện trở đã mở đầu ở buổi 3 (đo trị số, tăng trị, đứt); các buổi sau của khóa bổ sung tụ, diode, transistor khi có video</div>
+        <div><b>Buổi học</b>Điện trở đã học ở buổi 3 (đo trị số, tăng trị, đứt) và buổi 4 (vòng màu, công suất, SMD, chia áp); các buổi sau của khóa bổ sung tụ, diode, transistor khi có video</div>
         <div><b>Bài thực hành</b>Phân loại điện trở theo vòng màu; đo tụ gốm trong bộ 480 con; tháo linh kiện từ bo cũ gom được và đo kiểm.</div>
         <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm mỗi buổi từ 8/10; tự đo và kết luận đúng sống/chết cho 10 linh kiện tháo từ bo cũ.</div>
       </div>
@@ -1499,6 +1512,306 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 </section>
 
 
+<!-- ================= BUỔI 4 ================= -->
+<section class="page" id="page-lesson4">
+  <span class="tag">Giai đoạn 1 · Nền tảng</span><span class="tag amber">Buổi 21/12</span>
+  <h2 class="sec">Buổi 4 — Điện trở: đọc vòng màu, công suất, ghép và chia áp</h2>
+  <p class="lead">Buổi học dài 1 giờ 48 phút, dành trọn cho linh kiện gặp nhiều nhất trên bo mạch: điện trở. Anh sẽ đọc được trị số qua vòng màu, hiểu công suất để thay thế không cháy, đọc mã điện trở dán SMD, ghép nối tiếp/song song, tính mạch chia áp và đoán trị số của con điện trở đã cháy đen mất màu.</p>
+  <div class="btnrow" aria-label="Bắt đầu học buổi 4">
+    <button type="button" class="bigbtn" data-scroll="l4-video-card">▶ Xem video buổi 4</button>
+    <button type="button" class="bigbtn ghost" data-scroll="l4-labs-card">Thử đọc vòng màu ngay</button>
+  </div>
+
+  <div class="card">
+    <h3>Mục tiêu bài học</h3>
+    <ul>
+      <li>Thuộc thứ tự màu <b>đen – nâu – đỏ – cam – vàng – lục – lam – tím – xám – trắng</b> (0 đến 9) và đọc đúng điện trở 4 vòng màu, kể cả con dưới 10Ω có vòng vàng kim/bạc kim.</li>
+      <li>Phân biệt <b>trị số ôm</b> với <b>công suất oát</b>: thay điện trở đúng trị ôm, công suất bằng hoặc lớn hơn con cũ.</li>
+      <li>Đọc được <b>mã 3 số / 4 số của điện trở dán SMD</b> và cách ghi 4R7, 1k0 trên thân linh kiện.</li>
+      <li>Tính được <b>ghép nối tiếp, song song</b> và <b>mạch chia áp</b> Vout = Vin × R2 ÷ (R1 + R2).</li>
+      <li>Nhận ra điện trở <b>cháy đen, tăng trị số</b> và biết đoán trị số theo vị trí trên mạch khi màu đã mất.</li>
+    </ul>
+  </div>
+
+  <div class="readalong">
+    <b>Đọc kèm sách — buổi 4</b>
+    <ul>
+      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần điện trở — vòng màu, công suất, ghép điện trở; đọc trước khi xem video.</li>
+      <li><b>Giáo trình Sửa chữa Điện tử Dân dụng:</b> phần linh kiện thụ động và cách thay thế điện trở trên bo mạch.</li>
+      <li><b>Getting Started in Electronics:</b> các thí nghiệm chia áp và hạn dòng LED — làm lại trong lab cuối bài.</li>
+    </ul>
+    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  </div>
+
+  <div class="card" id="l4-video-card">
+    <h3>1 · Xem video buổi 4</h3>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/xpoWXwamCzU" title="Video buổi 4 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/xpoWXwamCzU" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
+    <p>Video dài, anh xem theo 4 đoạn: <b>điện trở là gì, ví dụ LED → đọc vòng màu 4 vòng và 5 vòng → công suất, điện trở dán SMD → ghép điện trở, chia áp, hư hỏng và ứng dụng</b>. Đầu buổi có ôn nhanh đo dòng: đồng hồ kim chỉ đo dòng một chiều, dòng xoay chiều dùng ampe kìm; đo dòng mắc nối tiếp và đo nhanh vì dòng lớn nguy hiểm. Đoạn nào chưa rõ, kéo xuống lab tương ứng trong bài này thử ngay bằng tay.</p>
+    <label class="check" data-check="l4-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 4</b><span>Chú ý ba chỗ dễ sai nhất: chiều đọc vòng màu (vòng vàng kim đứng cuối), vòng 3 là hệ số nhân chứ không phải số thứ ba, và thay điện trở phải đủ cả trị ôm lẫn công suất.</span></span></label>
+  </div>
+
+  <div class="card" id="l4-labs-card">
+    <h3>2 · Nhìn hình trước: bấm đổi màu từng vòng, đọc trị số</h3>
+    <p>Đây là kỹ năng chính của buổi 4. Chọn <b>vòng cần đổi</b>, rồi bấm một <b>màu</b> ở bảng dưới — hình điện trở và cách đọc trị số đổi theo ngay. Thử bắt đầu bằng chính hai con điện trở của anh: <b>330Ω</b> và <b>10kΩ</b>.</p>
+    <div class="chiprow" id="l4-presets" role="group" aria-label="Điện trở mẫu"></div>
+    <div class="fig">
+      <svg viewBox="0 0 680 310" role="img" aria-label="Điện trở 4 vòng màu vẽ lớn, đọc từ trái sang phải, vòng sai số đứng cuối bên phải">
+        <path d="M20 118 H150 M530 118 H660" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+        <rect x="150" y="58" width="380" height="120" rx="60" fill="#d9c7a7" stroke="#9a6a00" stroke-width="3"/>
+        <rect id="l4-band-0" x="205" y="58" width="34" height="120" fill="#f07d18"/>
+        <rect id="l4-band-1" x="268" y="58" width="34" height="120" fill="#f07d18"/>
+        <rect id="l4-band-2" x="331" y="58" width="34" height="120" fill="#7b4a21"/>
+        <rect id="l4-band-3" x="452" y="58" width="34" height="120" fill="#c9a227"/>
+        <g font-size="17" font-weight="800" fill="var(--ink)" text-anchor="middle">
+          <text x="222" y="212">Vòng 1</text><text x="285" y="212">Vòng 2</text>
+          <text x="348" y="212">Vòng 3</text><text x="469" y="212">Vòng 4</text>
+        </g>
+        <g font-size="15" fill="var(--muted)" text-anchor="middle">
+          <text x="222" y="236">số thứ nhất</text><text x="285" y="236">số thứ hai</text>
+          <text x="348" y="236">hệ số nhân</text><text x="469" y="236">sai số</text>
+        </g>
+        <path d="M205 272 H486" stroke="var(--blue)" stroke-width="4"/>
+        <path d="M486 272 l-16 -8 v16 z" fill="var(--blue)"/>
+        <text x="345" y="300" text-anchor="middle" font-size="16" font-weight="800" fill="var(--blue)">chiều đọc: vòng vàng kim (sai số) đứng cuối, cách xa hơn</text>
+      </svg>
+      <p class="figcap">Lắp vào mạch thì điện trở <b>không phân biệt chiều</b> — quay đầu nào cũng chạy. Nhưng <b>đọc màu thì có chiều</b>: vòng sai số (thường vàng kim) đứng cuối và cách xa ba vòng kia.</p>
+    </div>
+    <p class="chip-label">Bước A · Chọn vòng muốn đổi màu:</p>
+    <div class="chiprow" id="l4-band-btns" role="group" aria-label="Chọn vòng màu"></div>
+    <p class="chip-label">Bước B · Bấm một màu cho vòng đang chọn:</p>
+    <div class="color-grid" id="l4-palette" role="group" aria-label="Bảng màu điện trở"></div>
+    <div class="readout" id="l4-color-out" role="status"></div>
+    <div class="note warn"><b>Mẹo chống đọc ngược</b>
+    Vòng 3 (hệ số nhân) <b>rất ít khi là tím, xám hay trắng</b> trong các con thường gặp — ba màu đó nghĩa là trị số hàng chục triệu ôm trở lên. Thấy vòng 3 mang một trong ba màu đó, hãy <b>kiểm tra lại chiều đọc</b> (vòng vàng kim sai số phải đứng cuối) trước khi kết luận, vì đọc ngược là lỗi hay gặp nhất. Thêm một mẹo nữa: dãy trị số chuẩn là 3,9 – 4,7 – 5,6 – 6,8 – 8,2… <b>không có 4,6</b>; đọc ra 4,6 nghĩa là đọc sai màu.</div>
+    <div class="quickq" data-quick="l4color"></div>
+  </div>
+
+  <div class="card">
+    <h3>3 · Điện trở là gì — cản dòng, sụt áp, đơn vị ôm</h3>
+    <p>Điện trở là <b>linh kiện thụ động</b> (không cần cấp điện nuôi như IC), loại anh đang học là <b>điện trở than</b>. Nhiệm vụ của nó là <b>cản trở dòng điện</b>; khi dòng chạy qua, một phần điện áp <b>rơi trên điện trở</b> — nói "cản trở điện áp" là không chính xác. Hình dung ống nước bị hẹp lại: nước qua ít đi, và áp lực phía sau chỗ hẹp giảm xuống.</p>
+    <div class="formula">I = U ÷ R &nbsp;·&nbsp; R = U ÷ I &nbsp;·&nbsp; P = U × I<small>U là điện áp rơi trên điện trở (V) · I là dòng qua nó (A) · R là trị số (Ω) · P là công suất tỏa nhiệt (W)</small></div>
+    <h4>Đơn vị và ký hiệu trên mạch</h4>
+    <div class="kv">
+      <div><b>Ω — ôm</b>Đơn vị gốc. 990Ω thì giữ nguyên 990Ω, chưa đổi sang k.</div>
+      <div><b>kΩ — kilo-ôm</b>Qua hàng nghìn thì đổi: 1kΩ = 1.000Ω. Ví dụ 10.000Ω viết gọn 10kΩ.</div>
+      <div><b>MΩ — mega-ôm</b>Qua hàng triệu: 1MΩ = 1.000.000Ω = 1.000kΩ.</div>
+      <div><b>R1, R2, R101</b>Ký hiệu <b>vị trí</b> trên mạch in, không phải trị số. R101 nghĩa là con điện trở số 101 trên bo, trị số phải đọc vòng màu hoặc sơ đồ.</div>
+    </div>
+    <h4>Ví dụ mẫu của buổi: chọn điện trở hạn dòng cho LED</h4>
+    <p>Nguồn <b>5V</b>, LED cần <b>2V</b>, muốn dòng qua LED là <b>20mA</b>. Cấp thẳng 5V vào LED không qua điện trở thì LED chết ngay. Tính từng bước, chú ý đổi mA sang A:</p>
+    <div class="step"><span class="n">1</span><span class="t"><b>Đổi dòng từ mA sang A</b>20mA = 20 ÷ 1.000 = <b>0,02A</b>. Công thức Ohm dùng ampe, nên bước đổi này không được bỏ qua.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Áp rơi trên điện trở</b>LED ăn 2V, phần còn lại điện trở phải gánh: 5V − 2V = <b>3V</b>.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Tính trị số</b>R = U ÷ I = 3 ÷ 0,02 = <b>150Ω</b>. Chọn con 150Ω (nâu – lục – nâu – vàng kim).</span></div>
+    <div class="step"><span class="n">4</span><span class="t"><b>Kiểm tra ngược</b>I = U ÷ R = 3 ÷ 150 = 0,02A. Đổi lại sang mA: 0,02 × 1.000 = <b>20mA</b> — đúng dòng mong muốn.</span></div>
+    <div class="note info"><b>Quy tắc đổi đơn vị dòng</b>
+    mA → A: <b>chia 1.000</b> (20mA = 0,02A). A → mA: <b>nhân 1.000</b> (0,02A = 20mA). Mọi phép tính trong bài này đều hiện rõ bước đổi này.</div>
+  </div>
+
+  <div class="card">
+    <h3>4 · Bảng màu phải thuộc — 4 vòng và 5 vòng</h3>
+    <p>Thứ tự màu theo số, đọc như một câu thần chú: <b>đen – nâu – đỏ – cam – vàng – lục – lam – tím – xám – trắng</b> ứng với <b>0 – 1 – 2 – 3 – 4 – 5 – 6 – 7 – 8 – 9</b>. Dặn dò của buổi học: viết lại bảng này khoảng 10 lần, dán ở chỗ dễ thấy, rồi lấy điện trở thật trong bộ linh kiện ra đọc thử.</p>
+    <table class="tbl">
+      <thead><tr><th>Màu</th><th>Số</th><th>Ở vòng 3 (hệ số nhân)</th><th>Ghi nhớ nhanh</th></tr></thead>
+      <tbody>
+        <tr><td data-h="Màu"><span class="sw" style="background:#222"></span>Đen</td><td data-h="Số">0</td><td data-h="Hệ số nhân">×1</td><td data-h="Ghi nhớ">Không thêm số 0 nào</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#7b4a21"></span>Nâu</td><td data-h="Số">1</td><td data-h="Hệ số nhân">×10</td><td data-h="Ghi nhớ">330Ω = cam cam nâu</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#d33"></span>Đỏ</td><td data-h="Số">2</td><td data-h="Hệ số nhân">×100</td><td data-h="Ghi nhớ">1kΩ = nâu đen đỏ</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#f07d18"></span>Cam</td><td data-h="Số">3</td><td data-h="Hệ số nhân">×1.000</td><td data-h="Ghi nhớ">10kΩ = nâu đen cam</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#f2c200"></span>Vàng</td><td data-h="Số">4</td><td data-h="Hệ số nhân">×10.000</td><td data-h="Ghi nhớ">100kΩ = nâu đen vàng</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#2e9e4f"></span>Lục</td><td data-h="Số">5</td><td data-h="Hệ số nhân">×100.000</td><td data-h="Ghi nhớ">1MΩ = nâu đen lục</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#2563eb"></span>Lam</td><td data-h="Số">6</td><td data-h="Hệ số nhân">×1.000.000</td><td data-h="Ghi nhớ">Lục lam vàng = 560kΩ</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#7c3aed"></span>Tím</td><td data-h="Số">7</td><td data-h="Hệ số nhân">×10.000.000</td><td data-h="Ghi nhớ">Vàng tím = 47</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#8a97a5"></span>Xám</td><td data-h="Số">8</td><td data-h="Hệ số nhân">×100.000.000</td><td data-h="Ghi nhớ">Xám đỏ đen = 82Ω</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#fff"></span>Trắng</td><td data-h="Số">9</td><td data-h="Hệ số nhân">×1.000.000.000</td><td data-h="Ghi nhớ">Số lớn nhất</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#c9a227"></span>Vàng kim</td><td data-h="Số">—</td><td data-h="Hệ số nhân">×0,1</td><td data-h="Ghi nhớ">Ở vòng 4: sai số ±5%</td></tr>
+        <tr><td data-h="Màu"><span class="sw" style="background:#c0c6cc"></span>Bạc kim</td><td data-h="Số">—</td><td data-h="Hệ số nhân">×0,01</td><td data-h="Ghi nhớ">Con dưới 1Ω: lục nâu bạc kim = 0,51Ω</td></tr>
+      </tbody>
+    </table>
+    <h4>Cách đọc 4 vòng — ba bước</h4>
+    <div class="step"><span class="n">1</span><span class="t"><b>Vòng 1 và vòng 2: hai số đầu</b>Đọc thành một số có hai chữ số. Cam – cam là 33, lục – lam là 56.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Vòng 3: hệ số nhân</b>Số của màu này là <b>số số 0 thêm vào</b> sau hai số đầu. Nâu (1) thêm một số 0, cam (3) thêm ba số 0. Vàng kim là ×0,1, bạc kim là ×0,01 cho các con nhỏ dưới 10Ω.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Vòng 4: sai số</b>Vàng kim là <b>±5%</b>: con 330Ω thật tế đo được khoảng 313,5–346,5Ω vẫn là con tốt. Không có vòng 4 thì sai số ±20%.</span></div>
+    <div class="kv">
+      <div><b>Lục – lam – vàng – vàng kim</b>56 × 10.000 = 560.000Ω = <b>560kΩ ±5%</b></div>
+      <div><b>Cam – cam – cam – vàng kim</b>33 × 1.000 = <b>33kΩ ±5%</b></div>
+      <div><b>Xám – đỏ – đen – vàng kim</b>82 × 1 = <b>82Ω ±5%</b></div>
+      <div><b>Vàng – tím – vàng kim – vàng kim</b>47 × 0,1 = <b>4,7Ω ±5%</b></div>
+      <div><b>Lục – nâu – bạc kim – vàng kim</b>51 × 0,01 = <b>0,51Ω ±5%</b></div>
+      <div><b>Cam – cam – nâu – vàng kim</b>33 × 10 = <b>330Ω ±5%</b> — con anh đang dùng cho LED</div>
+    </div>
+    <h4>Điện trở 5 vòng màu — chính xác hơn</h4>
+    <p>Con 5 vòng có <b>ba vòng số đầu</b>, vòng 4 là hệ số nhân, vòng 5 là sai số — thường là <b>nâu ±1%</b>, thân hay có màu xanh da trời. Ví dụ: <b>nâu – xám – lục – vàng kim – nâu</b> = 185 × 0,1 = <b>18,5Ω ±1%</b> (con nằm trong đồng hồ kim); <b>đỏ – đỏ – đen – đen – nâu</b> = 220 × 1 = <b>220Ω ±1%</b>; <b>vàng – tím – đen – đỏ – nâu</b> = 470 × 100 = <b>47kΩ ±1%</b>. Thấy 5 vòng thì đừng đọc theo kiểu 4 vòng, sẽ sai hẳn trị số.</p>
+  </div>
+
+  <div class="card">
+    <h3>5 · Công suất, cách ghi trên thân và điện trở dán SMD</h3>
+    <h4>Công suất: khả năng chịu nhiệt, nhận biết bằng kích thước</h4>
+    <p>Dòng chạy qua điện trở sinh nhiệt. <b>Công suất (W)</b> cho biết con điện trở chịu được bao nhiêu nhiệt mà không cháy. Trị ôm không quyết định kích thước — <b>kích thước quyết định công suất</b>: con nhỏ 1/4W thân khoảng 6,5 × 2,5mm; từ 2–3W trở lên gọi là điện trở công suất, thường là loại sứ/xi măng chịu nhiệt.</p>
+    <div class="panels c2">
+      <div class="panel"><span class="badge-ok">ĐÚNG · thay bằng hoặc lớn hơn</span>
+        <svg viewBox="0 0 340 170" role="img" aria-label="Điện trở 1 kilo-ôm 2 oát thay bằng 1 kilo-ôm 2 oát hoặc 3 oát">
+          <path d="M20 84 H92 M248 84 H320" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="92" y="52" width="156" height="64" rx="30" fill="#d9c7a7" stroke="#9a6a00" stroke-width="3"/>
+          <path d="M126 52 v64 M152 52 v64 M196 52 v64" stroke="#7b4a21" stroke-width="9"/>
+          <text x="170" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">1kΩ · 2W → 1kΩ · 2W (hoặc 3W)</text>
+          <text x="170" y="148" text-anchor="middle" font-size="16" fill="var(--muted)">đúng trị ôm, công suất đủ chịu nhiệt</text>
+        </svg>
+        <p>Quy tắc thay thế: <b>đúng trị ôm, công suất bằng hoặc lớn hơn</b> con cũ.</p></div>
+      <div class="panel"><span class="badge-no">SAI · công suất nhỏ hơn</span>
+        <svg viewBox="0 0 340 170" role="img" aria-label="Điện trở 1 kilo-ôm 2 oát thay bằng 1 kilo-ôm 1 oát sẽ nóng cháy">
+          <path d="M20 84 H92 M248 84 H320" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="122" y="62" width="96" height="44" rx="22" fill="#e8eef4" stroke="#8a97a5" stroke-width="3"/>
+          <path d="M146 62 v44 M166 62 v44 M196 62 v44" stroke="#7b4a21" stroke-width="7"/>
+          <path d="M160 18 q8 12 0 22 q-8 -10 0 -22 M186 14 q8 12 0 22 q-8 -10 0 -22" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+          <text x="170" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="var(--red)">1kΩ · 1W thay cho 2W: chạy lâu nóng cháy</text>
+        </svg>
+        <p>Trị ôm đúng mà công suất nhỏ hơn: lúc đầu mạch vẫn chạy, chạy lâu điện trở nóng dần rồi cháy, tăng trị hoặc đứt.</p></div>
+    </div>
+    <p>Ba cách viết công suất, dùng cái nào cũng được: <b>P = U × I = I² × R = U² ÷ R</b>. Nhớ thêm <b>điện trở cầu chì</b> đã học ở buổi 3: thường khoảng 22Ω, 2W, vừa cản dòng vừa đứt bảo vệ — con 22Ω đã đứt thì không thay bằng 1,5kΩ.</p>
+    <h4>Cách ghi trị số trên thân và trên mạch</h4>
+    <div class="kv">
+      <div><b>220R 5W</b>= 220Ω, công suất 5W. Chữ R ở đây thay cho đơn vị ôm.</div>
+      <div><b>4R7</b>= 4,7Ω. Chữ R đóng vai <b>dấu phẩy thập phân</b>.</div>
+      <div><b>1k0</b>= 1,0kΩ = 1kΩ. Chữ k cũng là dấu phẩy kèm đơn vị nghìn.</div>
+    </div>
+    <h4>Điện trở dán SMD — đọc mã số trên thân đen nhỏ</h4>
+    <p>Trên bo mạch hiện đại, điện trở dán là miếng đen nhỏ xíu, ký hiệu R trên mạch; linh kiện vàng trông tương tự thường là tụ. Mã in trên thân đọc như vòng màu viết bằng số:</p>
+    <table class="tbl">
+      <thead><tr><th>Mã trên thân</th><th>Cách đọc</th><th>Trị số</th></tr></thead>
+      <tbody>
+        <tr><td data-h="Mã">103</td><td data-h="Cách đọc">Giữ 10, số 3 là ba số 0 thêm vào</td><td data-h="Trị số">10.000Ω = 10kΩ</td></tr>
+        <tr><td data-h="Mã">151</td><td data-h="Cách đọc">Giữ 15, thêm một số 0</td><td data-h="Trị số">150Ω</td></tr>
+        <tr><td data-h="Mã">100</td><td data-h="Cách đọc">Giữ 10, thêm không số 0 nào</td><td data-h="Trị số">10Ω</td></tr>
+        <tr><td data-h="Mã">5R6</td><td data-h="Cách đọc">R là dấu phẩy</td><td data-h="Trị số">5,6Ω</td></tr>
+        <tr><td data-h="Mã">Mã 4 số</td><td data-h="Cách đọc">Ba số đầu giữ nguyên, số thứ tư là số số 0</td><td data-h="Trị số">Giống điện trở 5 vòng màu, chính xác hơn</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>6 · Ghép điện trở và mạch chia áp</h3>
+    <h4>Nối tiếp cộng lại — song song giảm xuống</h4>
+    <div class="kv">
+      <div><b>Nối tiếp</b>Trị số <b>cộng lại</b>: 1kΩ + 1kΩ = 2kΩ. Khi tính phải thống nhất đơn vị (đổi hết sang Ω hoặc hết sang kΩ), và nên dùng các con cùng công suất.</div>
+      <div><b>Song song</b>Trị số <b>giảm</b>: 1/Rtđ = 1/R1 + 1/R2 + … Các con bằng nhau thì lấy một con chia cho số con: hai con 330Ω song song = 330 ÷ 2 = 165Ω — đúng con số anh đã đo ở buổi 3.</div>
+    </div>
+    <h4>Lab chia áp: kéo R1 / R2, xem áp ra chạy theo tỉ lệ</h4>
+    <p>Hai điện trở nối tiếp chia áp nguồn thành áp ra nhỏ hơn: <b>Vout = Vin × R2 ÷ (R1 + R2)</b>. Kéo thử ba thanh dưới đây. Chú ý: <b>R2 càng lớn, Vout càng lớn</b> — vì R2 chiếm phần lớn hơn trong tổng, áp rơi trên nó nhiều hơn.</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 250" role="img" aria-label="Mạch chia áp: Vin qua R1 rồi R2 xuống mass, Vout lấy tại điểm giữa">
+        <path d="M120 60 H300 M380 60 H560 M560 60 V190 M120 190 H560" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="300" y="38" width="80" height="44" rx="10" fill="#d9c7a7" stroke="#9a6a00" stroke-width="3"/>
+        <text x="340" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">R1 (trên)</text>
+        <rect x="538" y="96" width="44" height="70" rx="10" fill="#d9c7a7" stroke="#9a6a00" stroke-width="3"/>
+        <text x="512" y="136" text-anchor="end" font-size="18" font-weight="800" fill="var(--ink)">R2 (dưới)</text>
+        <circle cx="560" cy="60" r="8" fill="var(--blue)"/>
+        <text x="120" y="46" font-size="19" font-weight="800" fill="var(--ink)">Vin</text>
+        <text x="584" y="52" font-size="19" font-weight="800" fill="var(--blue)">Vout</text>
+        <text x="120" y="222" font-size="17" fill="var(--muted)">mass (0V)</text>
+        <text x="340" y="140" text-anchor="middle" font-size="16" fill="var(--muted)">dòng chạy qua R1 rồi R2,</text>
+        <text x="340" y="164" text-anchor="middle" font-size="16" fill="var(--muted)">áp rơi chia theo tỉ lệ trị số</text>
+      </svg>
+      <div class="voltbar" aria-label="Thanh chia áp"><div id="l4-div-bar1" style="flex:1;background:var(--amber-soft)">R1 giữ 6V</div><div id="l4-div-bar2" style="flex:1;background:var(--green-soft)">R2 = Vout 6V</div></div>
+    </div>
+    <div class="slider-row"><label for="l4-div-v">Áp vào Vin <output id="l4-div-v-out">12 V</output></label>
+      <input type="range" id="l4-div-v" min="3" max="24" step="1" value="12"></div>
+    <div class="slider-row"><label for="l4-div-r1">Điện trở R1 (trên) <output id="l4-div-r1-out">10 kΩ</output></label>
+      <input type="range" id="l4-div-r1" min="1" max="100" step="1" value="10"></div>
+    <div class="slider-row"><label for="l4-div-r2">Điện trở R2 (dưới) <output id="l4-div-r2-out">10 kΩ</output></label>
+      <input type="range" id="l4-div-r2" min="1" max="100" step="1" value="10"></div>
+    <div class="readout" id="l4-div-out" role="status"></div>
+    <div class="note warn"><b>Chia áp chỉ dùng điện áp thấp</b>
+    Mạch chia áp dùng cho tín hiệu, đo lường, đưa áp về chân ADC của vi điều khiển — điện áp vài chục vôn trở xuống. <b>Không cấp 220V vào mạch chia áp</b> để lấy áp thấp: không cách ly, nguy hiểm và điện trở cháy ngay.</div>
+    <div class="quickq" data-quick="l4divider"></div>
+  </div>
+
+  <div class="card">
+    <h3>7 · Hư hỏng, đoán trị số và ứng dụng trên mạch</h3>
+    <h4>Điện trở hỏng theo hai kiểu</h4>
+    <ul>
+      <li><b>Cháy đen, đứt hẳn:</b> đo thang Ω kim nằm yên ở ∞ (đồng hồ số hiện OL).</li>
+      <li><b>Tăng trị số:</b> màu ghi một đằng, đo ra lớn hơn hẳn — dạng hỏng rất thường gặp. <b>Rất ít khi giảm trị số.</b></li>
+    </ul>
+    <p>Cháy đen mất màu thì không đo được giá trị gốc nữa, phải <b>đoán theo vị trí trên mạch</b>:</p>
+    <div class="kv">
+      <div><b>Chân G của MOSFET</b>Thường 10–100Ω</div>
+      <div><b>Dưới chân S của FET / chân E transistor</b>Thường dưới 10Ω</div>
+      <div><b>Mạch hồi tiếp nguồn</b>Vài kΩ đến vài trăm kΩ</div>
+      <div><b>Nối tiếp LED</b>Vài trăm Ω đến vài kΩ</div>
+    </div>
+    <p>Hai đầu một nâu một đỏ, khó biết chiều đọc: <b>nhấc một chân lên đo đồng hồ</b> để kiểm chứng. Đo thang kΩ thì <b>không chạm tay vào hai đầu linh kiện</b> — điện trở cơ thể người mắc song song làm số đo sai lệch.</p>
+    <h4>Điện trở làm những việc gì trên bo mạch</h4>
+    <ul>
+      <li><b>Hạn dòng LED</b> — việc anh vừa tính ở mục 3.</li>
+      <li><b>Chia áp</b> — tạo áp tham chiếu, áp hồi tiếp, đưa tín hiệu về chân ADC.</li>
+      <li><b>Kéo lên (pull-up) / kéo xuống (pull-down)</b> — giữ một chân tín hiệu ở mức cao hoặc mức thấp khi không có tín hiệu, để mạch không "lơ lửng" nhận nhiễu.</li>
+      <li><b>Tải giả</b> — điện trở công suất khoảng 10W, 1kΩ hoặc 5kΩ mắc thay bóng đèn để xả tải, kiểm tra nguồn có giữ được áp khi có tải hay không.</li>
+      <li><b>Phối hợp cảm biến</b> — đi cùng cảm biến nhiệt, quang trở để biến thay đổi vật lý thành thay đổi điện áp.</li>
+      <li><b>Điện trở 0Ω (R0)</b> — trị số bằng không, vai trò như một <b>cầu nối jumper</b> trên mạch in; đo thông mạch phải gần 0Ω mới tốt.</li>
+    </ul>
+    <label class="check" data-check="l4-sim"><input type="checkbox"><span class="t"><b>Đã thử đủ các lab buổi 4</b><span>Đổi màu cả 4 vòng (kể cả vòng vàng kim/bạc kim ở vị trí hệ số nhân), đọc các con mẫu 330Ω, 10kΩ, 560kΩ, 4,7Ω, 0,51Ω, và kéo lab chia áp với R2 lớn hơn, nhỏ hơn R1.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>8 · Thuật ngữ buổi 4 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <div data-terms="l4"></div>
+  </div>
+
+  <div class="card">
+    <h3>9 · Ví dụ mẫu — chọn và kiểm tra điện trở cho LED 5V</h3>
+    <p><b>Tình huống:</b> Anh lắp LED đỏ vào nguồn 5V, muốn dòng 20mA, trong hộp chỉ có điện trở 1/4W. Chọn con nào, và kiểm tra ra sao?</p>
+    <div class="step"><span class="n">1</span><span class="t"><b>Tính trị số</b>Đổi dòng: 20mA = 20 ÷ 1.000 = 0,02A. Áp trên điện trở: 5 − 2 = 3V. R = 3 ÷ 0,02 = <b>150Ω</b>.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Đọc màu con cần tìm</b>150Ω = 15 × 10: vòng 1 nâu (1), vòng 2 lục (5), vòng 3 nâu (×10), vòng 4 vàng kim (±5%). Lục được khoảng 142,5–157,5Ω khi đo thật.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Kiểm tra công suất</b>P = U × I = 3 × 0,02 = 0,06W. Con 1/4W chịu được 0,25W, lớn hơn 0,06W nhiều lần — dùng yên tâm, không nóng.</span></div>
+    <div class="step"><span class="n">4</span><span class="t"><b>Đo kiểm chứng sau khi lắp</b>Đo áp trên điện trở khoảng 3V, trên LED khoảng 2V, cộng lại bằng 5V nguồn. Dòng tính ngược: I = 3 ÷ 150 = 0,02A = 0,02 × 1.000 = <b>20mA</b>. Khớp.</span></div>
+    <div class="note info"><b>Bài học rút ra</b>Chọn điện trở luôn gồm hai câu hỏi: <b>bao nhiêu ôm</b> (theo Ohm) và <b>bao nhiêu oát</b> (theo P = U × I). Thiếu một trong hai là chọn chưa xong.</div>
+  </div>
+
+  <div class="card">
+    <h3>10 · Đọc thêm chuyên sâu</h3>
+    <p style="color:var(--muted);font-size:15.5px">Nội dung hệ thống hóa từ kiến thức linh kiện trong <i>Điện Tử Căn Bản</i> và <i>Giáo trình Sửa chữa Điện tử Dân dụng</i>, viết lại bằng lời của app.</p>
+    <h4>Vì sao dãy trị số là 3,9 – 4,7 – 5,6 – 6,8 – 8,2 mà không có 4,6?</h4>
+    <p>Nhà sản xuất không làm mọi trị số, chỉ làm một dãy chuẩn (E12, E24) sao cho với sai số ±5% hay ±10%, các trị kề nhau vừa phủ kín mọi khoảng cần dùng mà không chồng chéo lãng phí. Dãy này tăng theo cấp số nhân: mỗi bước nhân khoảng 1,21 lần (E12) nên các số trông "lẻ" như 4,7 hay 6,8. Hệ quả thực tế cho người thợ: đọc vòng màu ra cặp số không nằm trong dãy chuẩn, ví dụ 4,6, gần như chắc chắn đã đọc sai một màu — kiểm tra lại trước khi kết luận.</p>
+    <h4>Vì sao điện trở hỏng thường tăng trị, ít khi giảm?</h4>
+    <p>Lớp than dẫn điện trên thân điện trở bị nhiệt và ẩm phá dần theo thời gian: đường dẫn mỏng đi, nứt vi mô, điện trở tăng lên, cuối cùng đứt hẳn. Muốn trị số giảm thì phải có đường dẫn mới ngắn hơn hình thành — điều gần như không xảy ra với điện trở than. Vì vậy đo thấy trị số nhỏ hơn hẳn màu ghi, trước hết hãy nghi ngờ cách đo: linh kiện song song trên mạch, tay chạm hai đầu que, hoặc chưa nhấc một chân.</p>
+    <h4>Chia áp và cái bẫy tải kéo áp xuống</h4>
+    <p>Công thức Vout = Vin × R2 ÷ (R1 + R2) đúng khi điểm Vout gần như không lấy dòng. Nếu mạch phía sau lấy dòng đáng kể qua điểm giữa, dòng đó cộng thêm vào dòng qua R1, áp rơi trên R1 tăng và Vout tụt xuống thấp hơn tính toán. Đó là lý do mạch chia áp cho chân ADC thường dùng trị số vừa phải (vài kΩ đến vài chục kΩ) và chân ADC lấy dòng rất nhỏ. Đo Vout thấp hơn lý thuyết, hãy nghĩ tới tải đang kéo áp trước khi nghi ngờ điện trở hỏng.</p>
+    <h4>Công suất và nhiệt: vì sao con 2W thay bằng 1W vẫn chạy lúc đầu</h4>
+    <p>Điện trở không cháy ngay khi vượt công suất một chút: nhiệt tích lũy dần, lớp than lão hóa nhanh, trị số trôi tăng, cuối cùng cháy đen hoặc đứt sau nhiều giờ chạy. Mạch "vừa sửa xong chạy tốt" rồi vài hôm sau chết lại thường do thay linh kiện thiếu công suất. Chọn công suất gấp đôi mức tính được (P tính 0,06W thì dùng 1/4W) là thói quen của người thợ để mạch bền.</p>
+  </div>
+
+  <div class="card">
+    <h3>11 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <p>Dùng đúng đồ nghề anh đang có: đồng hồ kim DE-960TR, đồng hồ số ANENG M118A, breadboard, LED, hộp pin 4,5V và các điện trở trong bộ linh kiện. Mọi bài dưới đây chỉ dùng điện pin 4,5V cho an toàn.</p>
+    <label class="check" data-check="l4-p0"><input type="checkbox"><span class="t"><b>Thuộc bảng màu</b><span>Viết lại thứ tự đen – nâu – đỏ – cam – vàng – lục – lam – tím – xám – trắng (0–9) khoảng 10 lần, dán ở chỗ dễ thấy gần bàn học. Đọc xuôi, đọc ngược đều trôi mới tick.</span></span></label>
+    <label class="check" data-check="l4-p1"><input type="checkbox"><span class="t"><b>Đọc màu hai con của mình, rồi đo kiểm chứng</b><span>Con 330Ω phải là cam – cam – nâu – vàng kim; con 10kΩ là nâu – đen – cam – vàng kim. Đọc xong mới đo bằng M118A: 330Ω đo khoảng 313,5–346,5Ω, 10kΩ đo khoảng 9,5–10,5kΩ là đạt sai số ±5%. Không chạm tay hai đầu linh kiện khi đo thang kΩ.</span></span></label>
+    <label class="check" data-check="l4-p2"><input type="checkbox"><span class="t"><b>Đọc thử 10 con trong bộ linh kiện</b><span>Lấy 10 con bất kỳ, đọc vòng màu ghi ra giấy trước, sau đó đo kiểm chứng từng con. Con nào đọc ra cặp số lạ như 4,6 thì đọc lại chiều và màu. Ghi lại số con đọc đúng ngay lần đầu.</span></span></label>
+    <label class="check" data-check="l4-p3"><input type="checkbox"><span class="t"><b>Ghép nối tiếp và song song, đo thật</b><span>Hai con 330Ω nối tiếp trên breadboard: đo cả cụm khoảng 660Ω. Mắc lại song song: khoảng 165Ω. Đối chiếu với công thức cộng nối tiếp và một con chia số con khi song song bằng nhau.</span></span></label>
+    <label class="check" data-check="l4-p4"><input type="checkbox"><span class="t"><b>Chia áp trên breadboard</b><span>Hộp pin 4,5V qua R1 = 10kΩ rồi R2 = 10kΩ xuống cực âm. Tính trước: Vout = 4,5 × 10 ÷ (10 + 10) = 2,25V. Đo áp tại điểm giữa bằng M118A (DCV, song song) kiểm chứng. Đổi R2 thành 330Ω, tính lại rồi đo: Vout tụt xuống rất thấp — tự thấy R2 nhỏ thì Vout nhỏ.</span></span></label>
+    <label class="check" data-check="l4-p5"><input type="checkbox"><span class="t"><b>Tính lại mạch LED của mình từng bước</b><span>Pin 4,5V, LED đỏ 2V, điện trở 330Ω: áp trên điện trở 4,5 − 2 = 2,5V; I = 2,5 ÷ 330 ≈ 0,0076A; đổi sang mA: 0,0076 × 1.000 ≈ 7,6mA. Công suất trên điện trở P = 2,5 × 0,0076 ≈ 0,019W, nhỏ hơn 1/4W rất nhiều. Viết cả ba bước ra giấy.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>12 · Trắc nghiệm buổi 4 (10 câu)</h3>
+    <p><b>Luyện tập:</b> chạm đáp án, biết đúng/sai và đọc giải thích ngay. <b>Thi thử:</b> làm hết 10 câu rồi mới chấm điểm, giống thi thật. Câu nào có khung cảnh báo đỏ là <b>câu hỏi phủ định</b> — đọc kỹ yêu cầu trước khi chọn.</p>
+    <div data-quiz="l4"></div>
+  </div>
+
+  <div class="card selfq">
+    <h3>13 · Tự kiểm tra cuối buổi</h3>
+    <p>Tự trả lời thành tiếng trước, rồi chạm để đối chiếu.</p>
+    <details><summary>1. Đọc thứ tự màu ứng với số 0 đến 9.</summary><p>Đen 0, nâu 1, đỏ 2, cam 3, vàng 4, lục 5, lam 6, tím 7, xám 8, trắng 9.</p></details>
+    <details><summary>2. Điện trở cam – cam – cam – vàng kim trị số bao nhiêu?</summary><p>33 × 1.000 = 33.000Ω = 33kΩ, sai số ±5%.</p></details>
+    <details><summary>3. Vì sao vòng 3 là tím, xám hoặc trắng thì phải kiểm tra lại chiều đọc?</summary><p>Vòng 3 là hệ số nhân; tím/xám/trắng ở vị trí này nghĩa là trị số hàng chục triệu ôm trở lên, rất ít gặp trong mạch thường. Hãy đối chiếu vòng vàng kim sai số có đứng cuối không — đọc ngược chiều là lỗi hay gặp nhất.</p></details>
+    <details><summary>4. Nguồn 5V, LED 2V, dòng 20mA. Điện trở hạn dòng bao nhiêu ôm? Trình bày bước đổi đơn vị.</summary><p>20mA = 20 ÷ 1.000 = 0,02A. Áp trên điện trở 5 − 2 = 3V. R = 3 ÷ 0,02 = 150Ω.</p></details>
+    <details><summary>5. Thay điện trở 1kΩ 2W bằng 1kΩ 1W được không? Vì sao?</summary><p>Không. Trị ôm đúng nhưng công suất nhỏ hơn con cũ: chạy lâu sẽ nóng, tăng trị rồi cháy. Thay đúng trị ôm, công suất bằng hoặc lớn hơn.</p></details>
+    <details><summary>6. Mã SMD ghi 103 và 5R6 nghĩa là gì?</summary><p>103: giữ 10, thêm ba số 0 → 10.000Ω = 10kΩ. 5R6: R là dấu phẩy → 5,6Ω.</p></details>
+    <details><summary>7. Vin 12V, R1 = R2 = 10kΩ. Vout bao nhiêu? Tăng R2 thì Vout thế nào?</summary><p>Vout = 12 × 10 ÷ (10 + 10) = 6V. Tăng R2 thì Vout tăng, vì R2 chiếm phần lớn hơn trong tổng.</p></details>
+    <details><summary>8. Điện trở cháy đen mất màu ở chân G MOSFET, đoán trị số khoảng nào?</summary><p>Khoảng 10–100Ω. Cháy mất màu thì đoán theo vị trí mạch, không đo được giá trị gốc.</p></details>
+  </div>
+</section>
+
 <!-- ================= TRA CỨU LINH KIỆN & MÁY ĐO ================= -->
 <section class="page" id="page-dict">
   <h2 class="sec">Tra cứu linh kiện &amp; máy đo</h2>
@@ -1673,6 +1986,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button type="button" data-mm="l1" aria-pressed="false">Buổi 1</button>
     <button type="button" data-mm="l2" aria-pressed="false">Buổi 2</button>
     <button type="button" data-mm="l3" aria-pressed="false">Buổi 3</button>
+    <button type="button" data-mm="l4" aria-pressed="false">Buổi 4</button>
   </div>
   <div class="legendrow"><span><i style="background:var(--amber)"></i>Chủ đề trung tâm</span><span><i style="background:var(--navy)"></i>Nhánh lớn — chạm để mở</span><span><i style="background:var(--green-soft);border-color:var(--green)"></i>Đã học / đã thực hành</span><span><i style="background:var(--panel);border-color:var(--blue)"></i>Ý con — chạm để đọc</span></div>
   <div class="mm-board" id="mm-board"></div>
@@ -1684,7 +1998,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <section class="page" id="page-glossary">
   <h2 class="sec">Tra thuật ngữ toàn khóa</h2>
   <p class="lead">Gõ để tìm, chạm vào thuật ngữ để xem giải thích bằng ví dụ đời thường. Danh sách sẽ dài thêm theo từng buổi học.</p>
-  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button></div>
+  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button><button type="button" class="chipbtn" data-filter="l4">Buổi 4 · Điện trở</button></div>
   <input class="search" id="glossary-search" type="search" placeholder="Tìm thuật ngữ… ví dụ: tụ điện, Ohm, biến áp" aria-label="Tìm thuật ngữ">
   <div id="glossary-list"></div>
   <p id="glossary-empty" style="display:none;color:var(--muted)">Không tìm thấy thuật ngữ này. Thử gõ ngắn hơn, ví dụ "tụ" hoặc "dòng".</p>
@@ -1847,7 +2161,34 @@ var TERMS = [
   like:"Như trái tim của đồng hồ: kim chỉ thị chỉ là cánh tay, khung kim mới là bộ phận cảm nhận dòng điện."},
  {id:"chinh-0-ohm", lesson:"l3", name:"Chỉnh 0Ω (0Ω ADJ)", en:"Zero-ohm adjustment",
   def:"Trước khi đo điện trở: chập hai đầu que đo, vặn nút 0Ω ADJ cho kim về đúng số 0 ở bên phải thang Ω. Mỗi lần đổi thang ×1/×10/×100/×1k/×10k phải chỉnh lại. Không về được 0 thường do pin trong máy yếu.",
-  like:"Như cân lại số 0 của cân trước khi cân hàng: không chỉnh, mọi số đo đều lệch."}
+  like:"Như cân lại số 0 của cân trước khi cân hàng: không chỉnh, mọi số đo đều lệch."},
+ {id:"vong-mau", lesson:"l4", name:"Vòng màu điện trở", en:"Resistor color code · đen 0 → trắng 9",
+  def:"Các vòng màu sơn trên thân điện trở cho biết trị số: hai vòng đầu là hai số đầu, vòng ba là hệ số nhân (số số 0 thêm vào), vòng cuối là sai số. Thứ tự màu: đen, nâu, đỏ, cam, vàng, lục, lam, tím, xám, trắng ứng với 0 đến 9.",
+  like:"Như biển số xe sơn màu: đọc đúng thứ tự màu là ra con số, đọc ngược chiều là ra số khác hẳn."},
+ {id:"he-so-nhan", lesson:"l4", name:"Hệ số nhân", en:"Multiplier · vòng 3 của điện trở 4 vòng",
+  def:"Vòng màu thứ ba cho biết nhân hai số đầu với bao nhiêu: nâu ×10, đỏ ×100, cam ×1.000, vàng kim ×0,1, bạc kim ×0,01. Nói cách khác, số của màu này là số số 0 thêm vào sau hai số đầu.",
+  like:"Như thêm số 0 vào tiền: 33 thêm ba số 0 thành 33.000. Hệ số nhân quyết định con điện trở ở hàng chục, hàng nghìn hay hàng triệu ôm."},
+ {id:"sai-so", lesson:"l4", name:"Sai số", en:"Tolerance · vàng kim ±5%, không màu ±20%",
+  def:"Mức chênh lệch cho phép giữa trị số ghi trên thân và trị số thật. Con 330Ω sai số ±5% đo thật từ 313,5Ω đến 346,5Ω vẫn là con tốt. Điện trở 5 vòng thường sai số ±1% (vòng nâu), chính xác hơn.",
+  like:"Như cân hàng cho phép lệch vài chục gam: trong khoảng cho phép thì vẫn đạt, ngoài khoảng mới là hỏng."},
+ {id:"cong-suat-dien-tro", lesson:"l4", name:"Công suất điện trở", en:"Power rating · đơn vị oát (W) · P = U × I",
+  def:"Khả năng chịu nhiệt của điện trở khi có dòng chạy qua, nhận biết bằng kích thước thân: con nhỏ 1/4W, từ 2–3W trở lên là điện trở công suất sứ/xi măng. Thay thế phải đúng trị ôm và công suất bằng hoặc lớn hơn con cũ.",
+  like:"Như ống nước chịu áp: trị ôm là độ hẹp của ống, công suất là độ dày thành ống. Ống hẹp đúng mà thành mỏng thì dùng lâu vẫn vỡ."},
+ {id:"dien-tro-dan-smd", lesson:"l4", name:"Điện trở dán SMD", en:"SMD resistor · mã 103 = 10kΩ, 5R6 = 5,6Ω",
+  def:"Điện trở dạng miếng đen nhỏ dán trên bề mặt bo mạch, ký hiệu R. Mã 3 số: hai số đầu giữ nguyên, số thứ ba là số số 0 thêm vào (103 = 10kΩ, 151 = 150Ω, 100 = 10Ω). Chữ R trong mã là dấu phẩy: 5R6 = 5,6Ω. Mã 4 số chính xác hơn, giống điện trở 5 vòng màu.",
+  like:"Vòng màu viết lại bằng số cho gọn: vẫn hai số đầu cộng số số 0, chỉ khác là in chữ số thay vì sơn màu."},
+ {id:"chia-ap", lesson:"l4", name:"Mạch chia áp", en:"Voltage divider · Vout = Vin × R2 ÷ (R1 + R2)",
+  def:"Hai điện trở mắc nối tiếp chia điện áp nguồn thành áp ra nhỏ hơn tại điểm giữa. R2 càng lớn thì Vout càng lớn. Dùng cho tín hiệu, đo lường, đưa áp về chân ADC — chỉ điện áp thấp vài chục vôn, không cấp 220V vào chia áp.",
+  like:"Như hai đoạn ống hẹp nối tiếp nhau: áp lực tại điểm giữa phụ thuộc đoạn nào hẹp hơn. Đoạn dưới càng hẹp (R2 càng lớn), áp tại điểm giữa càng cao."},
+ {id:"keo-len-xuong", lesson:"l4", name:"Kéo lên / kéo xuống (pull-up / pull-down)", en:"Pull-up / pull-down resistor",
+  def:"Điện trở nối một chân tín hiệu lên nguồn (kéo lên) hoặc xuống mass (kéo xuống) để chân đó luôn có mức điện áp xác định khi không có tín hiệu, tránh lơ lửng nhận nhiễu làm mạch chạy sai.",
+  like:"Như lò xo giữ cửa ở trạng thái đóng sẵn: không ai đẩy thì cửa đứng yên một chỗ, không đung đưa theo gió."},
+ {id:"tai-gia", lesson:"l4", name:"Tải giả", en:"Dummy load · điện trở công suất khoảng 10W",
+  def:"Điện trở công suất (khoảng 10W, 1kΩ hoặc 5kΩ) mắc thay tải thật để xả tải, kiểm tra nguồn có giữ được điện áp khi có dòng chạy hay không, trước khi nối vào mạch thật.",
+  like:"Như cho máy chạy thử với bao cát thay vì hàng thật: kiểm tra sức máy mà không rủi ro hỏng hàng."},
+ {id:"dien-tro-0-ohm", lesson:"l4", name:"Điện trở 0Ω (R0)", en:"Zero-ohm resistor · cầu nối jumper",
+  def:"Linh kiện hình điện trở nhưng trị số bằng không, dùng làm cầu nối (jumper) trên mạch in để bắc qua đường mạch khác hoặc để chọn cấu hình mạch. Đo kiểm bằng thang thông mạch: gần 0Ω là tốt, đứt là hỏng.",
+  like:"Như một đoạn dây nối mặc áo điện trở: không cản gì cả, chỉ nối hai điểm lại với nhau."}
 
 ];
 
@@ -1947,6 +2288,38 @@ var QUIZZES = {
   {q:"Điện trở màu ghi 470Ω, đo riêng được 700Ω. Kết luận đúng là gì?",
    opts:["Điện trở còn tốt, sai số bình thường","Điện trở đã tăng trị số, cần thay","Đồng hồ đang ở sai thang nên không kết luận được","Điện trở đã chập"], ans:1,
    ex:"700Ω lớn hơn hẳn 470Ω ghi trên thân: điện trở đã tăng trị số, dạng hỏng rất thường gặp. Đo trên mạch phải nhổ một chân để tránh linh kiện song song làm sai số."}
+ ] ,
+ l4: [
+  {q:"Thứ tự màu ứng với số 0 đến 9 trên điện trở là:",
+   opts:["Nâu – đỏ – cam – vàng – lục – lam – tím – xám – trắng – đen","Đen – nâu – đỏ – cam – vàng – lục – lam – tím – xám – trắng","Đen – đỏ – nâu – cam – vàng – lam – lục – tím – trắng – xám","Trắng – xám – tím – lam – lục – vàng – cam – đỏ – nâu – đen"], ans:1,
+   ex:"Đen 0, nâu 1, đỏ 2, cam 3, vàng 4, lục 5, lam 6, tím 7, xám 8, trắng 9. Đây là bảng phải thuộc của buổi 4."},
+  {q:"Điện trở cam – cam – nâu – vàng kim có trị số bao nhiêu?",
+   opts:["33Ω ±5%","330Ω ±5%","3,3kΩ ±5%","331Ω ±5%"], ans:1,
+   ex:"Hai số đầu 33, vòng 3 nâu là hệ số nhân ×10: 33 × 10 = 330Ω. Vòng 4 vàng kim là sai số ±5%."},
+  {q:"Điện trở lục – lam – vàng – vàng kim có trị số bao nhiêu?",
+   opts:["56kΩ ±5%","560Ω ±5%","560kΩ ±5%","5,6MΩ ±5%"], ans:2,
+   ex:"56 × 10.000 (vàng = thêm bốn số 0) = 560.000Ω = 560kΩ, sai số ±5%."},
+  {q:"Nguồn 5V, LED 2V, muốn dòng qua LED là 20mA. Điện trở hạn dòng cần bao nhiêu?",
+   opts:["15Ω","150Ω","250Ω","1.500Ω"], ans:1,
+   ex:"Đổi dòng: 20mA = 20 ÷ 1.000 = 0,02A. Áp trên điện trở: 5 − 2 = 3V. R = 3 ÷ 0,02 = 150Ω."},
+  {q:"Điều nào sau đây là SAI khi thay điện trở trên bo mạch?", neg:true,
+   opts:["Thay đúng trị ôm, công suất bằng con cũ","Thay đúng trị ôm, công suất lớn hơn con cũ","Thay đúng trị ôm, công suất nhỏ hơn con cũ cho gọn","Đo kiểm chứng trị số con mới trước khi lắp"], ans:2,
+   ex:"Đây là câu phủ định — đáp án cần chọn là điều SAI. Công suất nhỏ hơn con cũ thì chạy lâu điện trở nóng, tăng trị rồi cháy. Đúng trị ôm, công suất bằng hoặc lớn hơn mới được."},
+  {q:"Điện trở dán SMD in mã 103. Trị số của nó là:",
+   opts:["103Ω","1,03kΩ","10kΩ","100kΩ"], ans:2,
+   ex:"Mã 3 số: giữ hai số đầu 10, số thứ ba là số số 0 thêm vào: 10 thêm ba số 0 = 10.000Ω = 10kΩ."},
+  {q:"Hai điện trở 330Ω mắc song song. Điện trở tương đương là bao nhiêu?",
+   opts:["660Ω","330Ω","165Ω","110Ω"], ans:2,
+   ex:"Song song các con bằng nhau: lấy một con chia số con: 330 ÷ 2 = 165Ω. Nối tiếp mới cộng lại thành 660Ω."},
+  {q:"Mạch chia áp Vin = 12V, R1 = 10kΩ, R2 = 10kΩ. Vout bằng bao nhiêu, và tăng R2 thì Vout thế nào?",
+   opts:["6V; tăng R2 thì Vout tăng","6V; tăng R2 thì Vout giảm","12V; tăng R2 thì Vout không đổi","0V; tăng R2 thì Vout tăng"], ans:0,
+   ex:"Vout = Vin × R2 ÷ (R1 + R2) = 12 × 10 ÷ 20 = 6V. R2 càng lớn chiếm phần càng nhiều trong tổng nên Vout càng lớn."},
+  {q:"Nhận định nào sau đây về điện trở hỏng là KHÔNG đúng?", neg:true,
+   opts:["Cháy đen, đứt hẳn là một kiểu hỏng thường gặp","Tăng trị số so với màu ghi là kiểu hỏng thường gặp","Giảm trị số là kiểu hỏng thường gặp nhất","Cháy mất màu thì đoán trị số theo vị trí trên mạch"], ans:2,
+   ex:"Đây là câu phủ định — đáp án cần chọn là nhận định KHÔNG đúng. Điện trở hỏng thường cháy đứt hoặc tăng trị số, rất ít khi giảm. Đo thấy nhỏ hơn hẳn màu ghi, hãy nghi ngờ cách đo trước."},
+  {q:"Điện trở cháy đen mất màu nằm ở chân G của MOSFET. Trị số gốc thường khoảng nào?",
+   opts:["10–100Ω","Vài trăm kΩ","Đúng 0Ω","1MΩ trở lên"], ans:0,
+   ex:"Cháy mất màu không đo được giá trị gốc, đoán theo vị trí: chân G MOSFET thường 10–100Ω; dưới chân S/E thường dưới 10Ω; hồi tiếp nguồn vài kΩ đến vài trăm kΩ."}
  ]
 
 };
@@ -2004,7 +2377,7 @@ function bindTerms(container){
     b.querySelector(".chev").textContent = open ? "▴" : "▾";
   });
 }
-["l1","l2","l3"].forEach(function(lesson){
+["l1","l2","l3","l4"].forEach(function(lesson){
   var box = document.querySelector('[data-terms="'+lesson+'"]');
   box.innerHTML = TERMS.filter(function(t){return t.lesson===lesson;}).map(termHTML).join("");
   bindTerms(box);
@@ -2091,7 +2464,8 @@ function buildQuiz(lesson){
         var ok = answers[qi] === item.ans;
         ex = '<div class="explain show '+(ok?"ok":"no")+'"><b>'+(ok?"Đúng rồi.":"Chưa đúng — đáp án đúng là "+LETTERS[item.ans]+".")+'</b> '+item.ex+'</div>';
       }
-      return '<div class="q"><p class="qhead"><span class="qn">Câu '+(qi+1)+'.</span> '+item.q+'</p><div class="opts">'+opts+'</div>'+ex+'</div>';
+      var neg = item.neg ? '<span class="neg-warn">⚠️ <b>CÂU HỎI PHỦ ĐỊNH</b> — câu này hỏi điều <b>SAI / KHÔNG đúng</b>. Hãy chọn đáp án <b>SAI</b>, đừng chọn đáp án đúng như các câu thường.</span>' : "";
+      return '<div class="q">'+neg+'<p class="qhead"><span class="qn">Câu '+(qi+1)+'.</span> '+item.q+'</p><div class="opts">'+opts+'</div>'+ex+'</div>';
     }).join("");
     submitBtn.style.display = (mode === "exam" && !submitted) ? "" : "none";
   }
@@ -2163,6 +2537,7 @@ function buildQuiz(lesson){
 buildQuiz("l1");
 buildQuiz("l2");
 buildQuiz("l3");
+buildQuiz("l4");
 
 /* ================= TIẾN ĐỘ TRANG CHỦ ================= */
 function refreshProgress(){
@@ -2176,26 +2551,26 @@ function refreshProgress(){
     if(k.indexOf("-p") !== -1){ practiceTotal++; if(store.checks[k]) practiceDone++; }
   });
   var lessonsDone = 0;
-  ["l1","l2","l3"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
+  ["l1","l2","l3","l4"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
   var best = null;
-  ["l1","l2","l3"].forEach(function(l){
+  ["l1","l2","l3","l4"].forEach(function(l){
     if(typeof store.scores[l] === "number" && (best === null || store.scores[l] > best)) best = store.scores[l];
   });
-  document.getElementById("stat-lessons").textContent = lessonsDone + "/3";
+  document.getElementById("stat-lessons").textContent = lessonsDone + "/4";
   document.getElementById("stat-practice").textContent = practiceDone + "/" + practiceTotal;
   document.getElementById("stat-quiz").textContent = best === null ? "—" : best + "/10";
 
   var quizPoints = 0;
-  ["l1","l2","l3"].forEach(function(l){
+  ["l1","l2","l3","l4"].forEach(function(l){
     if(typeof store.scores[l] === "number") quizPoints += Math.min(store.scores[l], 8) / 8;
   });
-  var pct = Math.round(((doneChecks / totalChecks) * 0.6 + (quizPoints / 3) * 0.4) * 100);
+  var pct = Math.round(((doneChecks / totalChecks) * 0.6 + (quizPoints / 4) * 0.4) * 100);
   document.getElementById("home-progress").style.width = pct + "%";
   document.getElementById("home-progress-text").textContent =
     "Đã hoàn thành " + pct + "% giai đoạn 1 · " + doneChecks + "/" + totalChecks + " mục học và thực hành đã tick"
     + (best === null ? " · chưa làm trắc nghiệm" : " · điểm cao nhất " + best + "/10");
 
-  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"]].forEach(function(pair){
+  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"],["l4","pill-lesson4"]].forEach(function(pair){
     var pill = document.getElementById(pair[1]);
     var s = store.scores[pair[0]];
     if(typeof s === "number"){
@@ -2368,6 +2743,11 @@ var MINDMAPS = {
     {label:"Đo dòng nối tiếp", desc:"Hở mạch, chen đồng hồ vào; thang 25mA đọc hàng 250 bỏ một số 0.", goto:"lesson3", gotoLabel:"Lab thang mA", key:"l3-p4"},
     {label:"Cầu chì cháy = chập", desc:"Tìm FET/IGBT chập bằng đo nguội, không chỉ thay cầu chì.", goto:"lesson3", gotoLabel:"Mở buổi 3"},
     {label:"Cực tính ngược thang Ω", desc:"Que đen là dương: LED sáng khi que đen vào chân dài.", goto:"lesson3", gotoLabel:"Thử cực tính", key:"l3-p3"}]},
+  {label:"Buổi 4 · Điện trở", desc:"Đọc vòng màu 4 vòng và 5 vòng, công suất thay thế, mã SMD, ghép nối tiếp/song song, chia áp và đoán trị con cháy đen.", goto:"lesson4", gotoLabel:"Mở buổi 4", key:"l4-video",
+   children:[
+    {label:"Vòng màu", desc:"Đen 0 đến trắng 9; vòng 3 hệ số nhân, vòng 4 sai số vàng kim ±5%.", goto:"lesson4", gotoLabel:"Thử đọc màu", key:"l4-p1"},
+    {label:"Chia áp", desc:"Vout = Vin × R2 ÷ (R1 + R2); R2 càng lớn Vout càng lớn. Chỉ điện áp thấp.", goto:"lesson4", gotoLabel:"Kéo lab chia áp", key:"l4-p4"},
+    {label:"Thay đúng công suất", desc:"Đúng trị ôm, công suất bằng hoặc lớn hơn; nhỏ hơn chạy lâu nóng cháy.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
   {label:"Linh kiện", desc:"Điện trở, tụ điện, diode, transistor, LED — bấm vào bo mạch mẫu để tra tên, nhiệm vụ và cách đo sống/chết.", goto:"dict", gotoLabel:"Tra cứu linh kiện",
    children:[
     {label:"Tụ điện", desc:"Tích và phóng điện tích; tụ nguồn giữ điện lâu sau khi rút điện.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
@@ -2422,6 +2802,29 @@ var MINDMAPS = {
     {label:"Kiểm tra đồng hồ", desc:"Thang ×1 cầm hai que kim không nhúc nhích; chập que không về 0 là pin yếu hoặc hỏng khung kim.", goto:"lesson3", gotoLabel:"Làm thực hành", key:"l3-p0"}]},
   {label:"Mạch LED 12V", desc:"LED ăn 2V, điện trở gánh 10V, dòng khoảng 10–11mA ở thang 25mA. P = U × I.", goto:"lesson3", gotoLabel:"Lab LED 12V", key:"l3-sim", children:[]},
   {label:"Định hướng nghề", desc:"Quạt điện tử → nồi cơm → bếp điện → nguồn xung → biến tần. Sắp có hút/hàn chì.", goto:"roadmap", gotoLabel:"Xem lộ trình", children:[]}
+ ]},
+ l4: {center:"Buổi 4 · Điện trở", branches:[
+  {label:"Điện trở cản dòng", desc:"Linh kiện thụ động cản trở dòng điện, áp rơi trên điện trở. I = U ÷ R, R = U ÷ I, P = U × I. LED 5V/2V/20mA cần 150Ω.", goto:"lesson4", gotoLabel:"Ôn buổi 4", key:"l4-video",
+   children:[
+    {label:"Đổi mA ↔ A", desc:"mA sang A chia 1.000 (20mA = 0,02A); A sang mA nhân 1.000.", goto:"lesson4", gotoLabel:"Xem ví dụ LED", key:"l4-p5"},
+    {label:"Đơn vị Ω · kΩ · MΩ", desc:"990Ω giữ nguyên; 1kΩ = 1.000Ω; R1/R101 là vị trí trên mạch, không phải trị số.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Đọc vòng màu", desc:"Đen–nâu–đỏ–cam–vàng–lục–lam–tím–xám–trắng là 0–9. Vòng 1–2 số đầu, vòng 3 hệ số nhân, vòng 4 sai số.", goto:"lesson4", gotoLabel:"Thử đọc màu", key:"l4-p1",
+   children:[
+    {label:"Chiều đọc", desc:"Vòng vàng kim đứng cuối, cách xa hơn. Vòng 3 là tím/xám/trắng thì kiểm tra lại chiều đọc trước khi kết luận.", goto:"lesson4", gotoLabel:"Xem mẹo chống ngược"},
+    {label:"5 vòng màu", desc:"Ba số đầu, hệ số nhân, sai số nâu ±1%, thân thường xanh da trời. 18,5Ω trong đồng hồ kim.", goto:"lesson4", gotoLabel:"Ôn buổi 4"},
+    {label:"Dãy chuẩn", desc:"3,9–4,7–5,6–6,8–8,2, không có 4,6: đọc ra 4,6 là đọc sai màu.", goto:"lesson4", gotoLabel:"Đọc chuyên sâu"}]},
+  {label:"Công suất & thay thế", desc:"Kích thước quyết định công suất: 1/4W thân nhỏ, 2–3W trở lên là điện trở công suất sứ/xi măng.", goto:"lesson4", gotoLabel:"Ôn buổi 4",
+   children:[
+    {label:"Quy tắc thay", desc:"Đúng trị ôm, công suất bằng hoặc lớn hơn. 1kΩ 2W thay bằng 1kΩ 1W chạy lâu nóng cháy.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
+    {label:"Ghi trên thân", desc:"220R 5W = 220Ω 5W; 4R7 = 4,7Ω; 1k0 = 1kΩ. R và k là dấu phẩy.", goto:"lesson4", gotoLabel:"Ôn buổi 4"}]},
+  {label:"Điện trở dán SMD", desc:"Miếng đen nhỏ ký hiệu R; linh kiện vàng tương tự thường là tụ. Mã 103 = 10kΩ, 151 = 150Ω, 5R6 = 5,6Ω.", goto:"lesson4", gotoLabel:"Ôn buổi 4", children:[]},
+  {label:"Ghép & chia áp", desc:"Nối tiếp cộng lại, song song giảm (hai con bằng nhau lấy một con chia số con). Chia áp Vout = Vin × R2 ÷ (R1 + R2).", goto:"lesson4", gotoLabel:"Kéo lab chia áp", key:"l4-p4",
+   children:[
+    {label:"R2 càng lớn", desc:"Vout càng lớn. Chỉ dùng điện áp thấp vài chục vôn, không cấp 220V vào chia áp.", goto:"glossary", gotoLabel:"Tra thuật ngữ chia áp"},
+    {label:"Ứng dụng", desc:"Hạn dòng LED, kéo lên/kéo xuống, tải giả 10W, phối hợp cảm biến, điện trở 0Ω làm cầu nối.", goto:"lesson4", gotoLabel:"Ôn buổi 4"}]},
+  {label:"Hư hỏng & đoán trị", desc:"Cháy đen đứt hẳn hoặc tăng trị số, rất ít khi giảm. Mất màu thì đoán theo vị trí: chân G MOSFET 10–100Ω.", goto:"lesson4", gotoLabel:"Ôn buổi 4", key:"l4-sim",
+   children:[
+    {label:"Đo kiểm", desc:"Khó phân biệt chiều thì nhấc một chân đo; thang kΩ không chạm tay hai đầu linh kiện.", goto:"lesson4", gotoLabel:"Làm thực hành", key:"l4-p2"}]}
  ]}
 };
 var mmBoard = document.getElementById("mm-board");
@@ -3653,6 +4056,12 @@ var QUICKQ = {
  l3led:{q:"Câu hỏi nhanh: mạch LED 12V, tăng điện trở hạn dòng lên gấp đôi thì dòng qua LED thế nào?",
   opts:["Tăng gấp đôi","Giảm còn khoảng một nửa","Không đổi vì LED giữ 2V"], ans:1,
   ex:"Áp trên điện trở gần như giữ nguyên 10V (12 − 2), nên I = 10 ÷ R: R gấp đôi thì dòng còn một nửa. Kéo thanh R trong lab để kiểm chứng."},
+ l4color:{q:"Câu hỏi nhanh: điện trở nâu – đen – cam – vàng kim trị số bao nhiêu?",
+  opts:["1kΩ ±5%","10kΩ ±5%","100kΩ ±5%"], ans:1,
+  ex:"Hai số đầu 10, vòng 3 cam là hệ số nhân ×1.000: 10 × 1.000 = 10.000Ω = 10kΩ, sai số ±5%. Đây là con 10kΩ của anh — bấm nút mẫu phía trên để kiểm chứng."},
+ l4divider:{q:"Câu hỏi nhanh: Vin = 12V, R1 = 10kΩ, R2 = 30kΩ. Vout bằng bao nhiêu?",
+  opts:["3V","6V","9V"], ans:2,
+  ex:"Vout = 12 × 30 ÷ (10 + 30) = 12 × 30 ÷ 40 = 9V. R2 chiếm 3/4 tổng nên Vout bằng 3/4 của Vin. Kéo thanh R2 lên 30 trong lab để kiểm chứng."},
  divider:{q:"Câu hỏi nhanh: Vin giữ nguyên, tăng R2 lên thì Vout thế nào?",
   opts:["Vout tăng","Vout giảm","Vout không đổi"], ans:0,
   ex:"Vout = Vin × R2 ÷ (R1 + R2): R2 chiếm phần lớn hơn trong tổng, nên phần áp rơi trên R2 (chính là Vout) lớn hơn."}
@@ -3681,7 +4090,11 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
 /* thuật ngữ bấm được ngay trong thân bài */
 (function(){
   var PHRASES = [
-    ["điện trở cầu chì", "dien-tro-cau-chi"], ["chỉnh 0Ω", "chinh-0-ohm"], ["0Ω ADJ", "chinh-0-ohm"],
+    ["điện trở cầu chì", "dien-tro-cau-chi"], ["điện trở dán", "dien-tro-dan-smd"],
+    ["hệ số nhân", "he-so-nhan"], ["vòng màu", "vong-mau"], ["sai số", "sai-so"],
+    ["công suất điện trở", "cong-suat-dien-tro"], ["chia áp", "chia-ap"],
+    ["kéo lên", "keo-len-xuong"], ["kéo xuống", "keo-len-xuong"], ["tải giả", "tai-gia"],
+    ["điện trở 0Ω", "dien-tro-0-ohm"], ["chỉnh 0Ω", "chinh-0-ohm"], ["0Ω ADJ", "chinh-0-ohm"],
     ["đo nguội", "do-nguoi"], ["đo nóng", "do-nong"], ["ampe kìm", "ampe-kim"],
     ["khung kim", "khung-kim"], ["cầu chì", "cau-chi"],
     ["bóng đèn nối tiếp", "bong-den-noi-tiep"], ["định luật Ohm", "ohm"],
@@ -3732,7 +4145,7 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
       }
     });
   }
-  ["page-lesson1", "page-lesson2", "page-lesson3"].forEach(function(id){
+  ["page-lesson1", "page-lesson2", "page-lesson3", "page-lesson4"].forEach(function(id){
     var page = document.getElementById(id);
     if(page) wrapIn(page);
   });
@@ -4202,10 +4615,167 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
 });
 
 
+/* ================= BUỔI 4: LAB VÒNG MÀU + CHIA ÁP ================= */
+(function(){
+  var COLORS = [
+    {id:"den", name:"Đen", digit:0, mult:1, hex:"#222222"},
+    {id:"nau", name:"Nâu", digit:1, mult:10, hex:"#7b4a21"},
+    {id:"do", name:"Đỏ", digit:2, mult:100, hex:"#d33333"},
+    {id:"cam", name:"Cam", digit:3, mult:1000, hex:"#f07d18"},
+    {id:"vang", name:"Vàng", digit:4, mult:10000, hex:"#f2c200"},
+    {id:"luc", name:"Lục", digit:5, mult:100000, hex:"#2e9e4f"},
+    {id:"lam", name:"Lam", digit:6, mult:1000000, hex:"#2563eb"},
+    {id:"tim", name:"Tím", digit:7, mult:10000000, hex:"#7c3aed"},
+    {id:"xam", name:"Xám", digit:8, mult:100000000, hex:"#8a97a5"},
+    {id:"trang", name:"Trắng", digit:9, mult:1000000000, hex:"#ffffff"},
+    {id:"vangkim", name:"Vàng kim", digit:null, mult:0.1, tol:5, hex:"#c9a227"},
+    {id:"backim", name:"Bạc kim", digit:null, mult:0.01, hex:"#c0c6cc"},
+    {id:"khongmau", name:"Không màu", digit:null, mult:null, tol:20, hex:"transparent"}
+  ];
+  function byId(id){ return COLORS.filter(function(c){ return c.id === id; })[0]; }
+  var bands = ["cam","cam","nau","vangkim"];
+  var activeBand = 0;
+  var bandBtns = document.getElementById("l4-band-btns");
+  var palette = document.getElementById("l4-palette");
+  var out = document.getElementById("l4-color-out");
+  if(!bandBtns || !palette || !out) return;
+  var BAND_NAMES = ["Vòng 1 · số thứ nhất","Vòng 2 · số thứ hai","Vòng 3 · hệ số nhân","Vòng 4 · sai số"];
+  function allowed(band){
+    if(band === 0) return COLORS.filter(function(c){ return c.digit !== null && c.digit > 0; });
+    if(band === 1) return COLORS.filter(function(c){ return c.digit !== null; });
+    if(band === 2) return COLORS.filter(function(c){ return c.mult !== null; });
+    return [byId("vangkim"), byId("khongmau")];
+  }
+  function vn(n){
+    var s = String(Math.round(n * 100) / 100);
+    return s.replace(".", ",");
+  }
+  function fmtOhm(v){
+    if(v >= 1000000) return vn(v / 1000000) + "MΩ";
+    if(v >= 1000) return vn(v / 1000) + "kΩ";
+    return vn(v) + "Ω";
+  }
+  function fmtMult(m){
+    if(m === 0.1) return "×0,1";
+    if(m === 0.01) return "×0,01";
+    return "×" + m.toLocaleString("vi-VN");
+  }
+  var E24 = [10,11,12,13,15,16,18,20,22,24,27,30,33,36,39,43,47,51,56,62,68,75,82,91];
+  function render(){
+    bandBtns.innerHTML = BAND_NAMES.map(function(name, i){
+      return '<button type="button" class="chipbtn' + (i === activeBand ? " active" : "")
+        + '" data-l4-band="' + i + '" aria-pressed="' + (i === activeBand) + '">' + name + ": " + byId(bands[i]).name + "</button>";
+    }).join("");
+    palette.innerHTML = allowed(activeBand).map(function(c){
+      var sub = "";
+      if(activeBand < 2) sub = "số " + c.digit;
+      else if(activeBand === 2) sub = fmtMult(c.mult);
+      else sub = "±" + c.tol + "%";
+      var sw = c.id === "khongmau"
+        ? 'style="background:repeating-linear-gradient(45deg,var(--panel) 0 6px,var(--line) 6px 8px)"'
+        : 'style="background:' + c.hex + '"';
+      return '<button type="button" class="color-btn' + (bands[activeBand] === c.id ? " active" : "")
+        + '" data-l4-color="' + c.id + '" aria-pressed="' + (bands[activeBand] === c.id) + '">'
+        + '<span class="sw big" ' + sw + '></span><span>' + c.name + "<small>" + sub + "</small></span></button>";
+    }).join("");
+    bands.forEach(function(id, i){
+      var rect = document.getElementById("l4-band-" + i);
+      if(!rect) return;
+      if(id === "khongmau"){ rect.setAttribute("fill", "none"); }
+      else rect.setAttribute("fill", byId(id).hex);
+    });
+    var c1 = byId(bands[0]), c2 = byId(bands[1]), c3 = byId(bands[2]), c4 = byId(bands[3]);
+    var two = c1.digit * 10 + c2.digit;
+    var value = two * c3.mult;
+    var tol = c4.tol;
+    var lo = value * (1 - tol / 100), hi = value * (1 + tol / 100);
+    var html = '<b class="big">' + fmtOhm(value) + " ±" + tol + "%</b>"
+      + "Vòng 1 " + c1.name.toLowerCase() + " = " + c1.digit + ", vòng 2 " + c2.name.toLowerCase() + " = " + c2.digit
+      + " → số <b>" + two + "</b>. Vòng 3 " + c3.name.toLowerCase() + " = hệ số nhân <b>" + fmtMult(c3.mult) + "</b>"
+      + " → " + two + " " + fmtMult(c3.mult) + " = <b>" + value.toLocaleString("vi-VN") + "Ω"
+      + (value >= 1000 ? " = " + fmtOhm(value) : "") + "</b>. "
+      + "Vòng 4 " + c4.name.toLowerCase() + " = sai số ±" + tol + "% → đo thật khoảng <b>"
+      + fmtOhm(lo) + " đến " + fmtOhm(hi) + "</b> là con tốt.";
+    if(E24.indexOf(two) === -1){
+      html += '<br><b>Lưu ý:</b> cặp số ' + two + " ít gặp trong dãy trị số chuẩn (3,9 – 4,7 – 5,6 – 6,8 – 8,2…). "
+        + "Ngoài thật, đọc ra cặp số lạ như vậy hãy kiểm tra lại màu và chiều đọc.";
+    }
+    out.innerHTML = html;
+    out.className = "readout good";
+  }
+  bandBtns.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l4-band]");
+    if(!b) return;
+    activeBand = +b.getAttribute("data-l4-band");
+    render();
+  });
+  palette.addEventListener("click", function(e){
+    var b = e.target.closest("[data-l4-color]");
+    if(!b) return;
+    bands[activeBand] = b.getAttribute("data-l4-color");
+    if(activeBand < 3) activeBand++;
+    render();
+  });
+  var PRESETS = [
+    {label:"330Ω của anh", bands:["cam","cam","nau","vangkim"]},
+    {label:"10kΩ của anh", bands:["nau","den","cam","vangkim"]},
+    {label:"560kΩ", bands:["luc","lam","vang","vangkim"]},
+    {label:"33kΩ", bands:["cam","cam","cam","vangkim"]},
+    {label:"82Ω", bands:["xam","do","den","vangkim"]},
+    {label:"4,7Ω", bands:["vang","tim","vangkim","vangkim"]},
+    {label:"0,51Ω", bands:["luc","nau","backim","vangkim"]}
+  ];
+  var presetBox = document.getElementById("l4-presets");
+  if(presetBox){
+    presetBox.innerHTML = PRESETS.map(function(p, i){
+      return '<button type="button" class="chipbtn" data-l4-preset="' + i + '">' + p.label + "</button>";
+    }).join("");
+    presetBox.addEventListener("click", function(e){
+      var b = e.target.closest("[data-l4-preset]");
+      if(!b) return;
+      bands = PRESETS[+b.getAttribute("data-l4-preset")].bands.slice();
+      activeBand = 0;
+      render();
+    });
+  }
+  render();
+})();
+
+/* --- Lab chia áp buổi 4 --- */
+(function(){
+  var vIn = document.getElementById("l4-div-v"), r1In = document.getElementById("l4-div-r1"), r2In = document.getElementById("l4-div-r2");
+  var out = document.getElementById("l4-div-out");
+  if(!vIn || !r1In || !r2In || !out) return;
+  function vn(n, d){ return n.toFixed(d).replace(".", ","); }
+  function update(){
+    var vin = parseFloat(vIn.value), r1 = parseFloat(r1In.value), r2 = parseFloat(r2In.value);
+    var vout = vin * r2 / (r1 + r2);
+    var vr1 = vin - vout;
+    var ma = vin / (r1 + r2);
+    document.getElementById("l4-div-v-out").textContent = vn(vin, 0) + " V";
+    document.getElementById("l4-div-r1-out").textContent = vn(r1, 0) + " kΩ";
+    document.getElementById("l4-div-r2-out").textContent = vn(r2, 0) + " kΩ";
+    var bar1 = document.getElementById("l4-div-bar1"), bar2 = document.getElementById("l4-div-bar2");
+    bar1.style.flex = String(Math.max(r1, 2));
+    bar2.style.flex = String(Math.max(r2, 2));
+    bar1.textContent = "R1 giữ " + vn(vr1, 1) + "V";
+    bar2.textContent = "R2 = Vout " + vn(vout, 1) + "V";
+    out.className = "readout good";
+    out.innerHTML = '<b class="big">Vout = ' + vn(vout, 2) + " V</b>"
+      + "Vout = Vin × R2 ÷ (R1 + R2) = " + vn(vin, 0) + " × " + vn(r2, 0) + " ÷ (" + vn(r1, 0) + " + " + vn(r2, 0) + ") = "
+      + vn(vin, 0) + " × " + vn(r2, 0) + " ÷ " + vn(r1 + r2, 0) + " = <b>" + vn(vout, 2) + "V</b>. "
+      + "Áp rơi trên R1 là " + vn(vr1, 2) + "V; cộng hai phần: " + vn(vr1, 2) + " + " + vn(vout, 2) + " = " + vn(vin, 0) + "V. "
+      + "Dòng qua hai điện trở: I = Vin ÷ (R1 + R2) = " + vn(vin, 0) + " ÷ " + ((r1 + r2) * 1000).toLocaleString("vi-VN") + "Ω ≈ "
+      + vn(ma / 1000, 5) + "A = " + vn(ma / 1000, 5) + " × 1.000 = <b>" + vn(ma, 2) + "mA</b>.";
+  }
+  [vIn, r1In, r2In].forEach(function(el){ el.addEventListener("input", update); });
+  update();
+})();
+
 /* mở đúng trang theo hash khi tải lại */
 (function(){
   var h = (location.hash || "").replace("#","");
-  if(["home","roadmap","lesson1","lesson2","lesson3","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
+  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
     gotoPage(h);
   }
 })();
