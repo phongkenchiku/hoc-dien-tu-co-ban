@@ -11,7 +11,7 @@
   --bg:#eef2f6; --panel:#ffffff; --panel2:#f4f7fa; --ink:#14202e; --muted:#5b6b7c;
   --line:#d7e0ea; --navy:#0d2b45; --blue:#1463a5; --cyan:#0e8fa8; --amber:#e8a00c;
   --amber-soft:#fdf3dc; --green:#178a4c; --green-soft:#e2f4e9; --red:#c0392b; --red-soft:#fdecea;
-  --chip:#e6eef6; --shadow:0 2px 14px rgba(13,43,69,.10); --radius:16px; --nav-offset:138px;
+  --chip:#e6eef6; --shadow:0 2px 14px rgba(13,43,69,.10); --radius:16px; --nav-offset:190px;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -54,8 +54,8 @@ header.hero::after{content:"";position:absolute;inset:auto -40px -70px auto;widt
 /* ---------- nav ---------- */
 nav.tabs{position:sticky;top:0;z-index:50;background:var(--bg);
   border-bottom:1px solid var(--line);padding:10px 0 8px}
-nav.tabs .row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 12px;max-width:880px;margin:0 auto}
-@media(min-width:760px){:root{--nav-offset:80px} nav.tabs .row{grid-template-columns:repeat(11,1fr)}}
+nav.tabs .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 12px;max-width:880px;margin:0 auto}
+@media(min-width:760px){:root{--nav-offset:130px} nav.tabs .row{grid-template-columns:repeat(7,1fr)}}
 nav.tabs button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
   font:inherit;font-size:12.5px;font-weight:700;line-height:1.25;padding:8px 2px;border-radius:12px;cursor:pointer}
 @media(min-width:760px){nav.tabs button{font-size:14.5px;padding:8px 4px}}
@@ -134,6 +134,7 @@ p.lead{color:var(--muted);margin:0 0 18px}
 /* video */
 .video{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin:12px 0}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video video{background:#000}
 .vidlink{font-size:15.5px}
 
 /* terms */
@@ -400,7 +401,31 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 .color-btn.active{border-color:var(--amber);background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
 .neg-warn{display:block;background:var(--red-soft);border:2px solid var(--red);color:var(--red);
   border-radius:10px;padding:10px 13px;margin:0 0 10px;font-size:16px;line-height:1.45}
-@media(min-width:640px){.mm-tabs{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:640px){.mm-tabs{grid-template-columns:repeat(6,1fr)}}
+/* nghe liên tục: nút lớn cho điện thoại */
+.pl-now{text-align:center}
+.pl-now .pl-kicker{color:var(--muted);font-weight:700;font-size:15px;margin:0}
+.pl-now h3{font-size:23px;margin:4px 0 2px}
+.pl-status{color:var(--muted);margin:0 0 6px;min-height:28px}
+.pl-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 6px}
+.pl-btn{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--panel2);color:var(--ink);
+  border-radius:50%;width:64px;height:64px;font-size:24px;cursor:pointer;flex:0 0 auto}
+.pl-btn.main{width:88px;height:88px;font-size:34px;background:var(--blue);border-color:var(--blue);color:#fff}
+.pl-btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.pl-btn:active{transform:none}}
+.pl-times{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums;margin-top:-6px}
+.pl-options{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.pl-list{display:grid;gap:10px;margin:12px 0}
+.pl-track{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;cursor:pointer;
+  background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink)}
+.pl-track .pl-num{flex:0 0 46px;height:46px;border-radius:12px;background:var(--navy);color:#ffd873;
+  font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pl-track .pl-t{flex:1;min-width:0}
+.pl-track .pl-t b{display:block;line-height:1.35}
+.pl-track .pl-t span{color:var(--muted);font-size:15px}
+.pl-track .pl-state{flex:0 0 auto;font-weight:800;color:var(--blue);font-size:20px}
+.pl-track.active{border-color:var(--amber);background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
+.pl-track.active .pl-num{background:var(--amber);color:#2a1d00}
 </style>
 </head>
 <body>
@@ -411,7 +436,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <h1>Học điện tử cơ bản</h1>
     <p>Ôn tập theo từng video của khóa: xem video, hiểu thuật ngữ bằng ví dụ đời thường, thực hành với đồ nghề của mình, rồi làm trắc nghiệm như luyện Tokutei Gino 2.</p>
     <div class="hero-stats">
-      <div class="stat"><b id="stat-lessons">0/4</b>buổi đã học</div>
+      <div class="stat"><b id="stat-lessons">0/5</b>buổi đã học</div>
       <div class="stat"><b id="stat-practice">0/0</b>bài thực hành</div>
       <div class="stat"><b id="stat-quiz">—</b>điểm trắc nghiệm tốt nhất</div>
     </div>
@@ -426,6 +451,8 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button data-page="lesson2">Buổi 2</button>
     <button data-page="lesson3">Buổi 3</button>
     <button data-page="lesson4">Buổi 4</button>
+    <button data-page="lesson5">Buổi 5</button>
+    <button data-page="listen">Nghe liên tục</button>
     <button data-page="dict">Tra cứu</button>
     <button data-page="lab">Phòng lab</button>
     <button data-page="mindmap">Mindmap</button>
@@ -445,7 +472,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <h3>Giai đoạn 1 — Nền tảng <span class="tag amber">đang học</span></h3>
     <div class="pbar"><i id="home-progress"></i></div>
     <p id="home-progress-text" style="margin:4px 0 0;color:var(--muted)"></p>
-    <p style="margin:10px 0 0">Điều kiện qua giai đoạn: trắc nghiệm buổi 1, buổi 2, buổi 3 và buổi 4 đều đạt từ <b>8/10</b>, thực hành đủ các mục đo áp, đo dòng, đo điện trở và đọc vòng màu. Xem toàn bộ lộ trình ở mục <a href="#" data-goto="roadmap">Lộ trình học</a>.</p>
+    <p style="margin:10px 0 0">Điều kiện qua giai đoạn: trắc nghiệm buổi 1, buổi 2, buổi 3, buổi 4 và buổi 5 đều đạt từ <b>8/10</b>, thực hành đủ các mục đo áp, đo dòng, đo điện trở, đọc vòng màu và đo kiểm điện trở thực tế. Xem toàn bộ lộ trình ở mục <a href="#" data-goto="roadmap">Lộ trình học</a>.</p>
   </div>
 
   <div class="pro-cards">
@@ -460,11 +487,16 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <span class="go">Vào phòng lab →</span>
     </a>
   </div>
+  <a class="pro-card" href="#" data-goto="listen" style="margin-bottom:16px">
+    <h3>Nghe liên tục buổi 1–5</h3>
+    <p>Chọn nghe một bài, nghe nối tiếp hết bài này sang bài kia, hoặc lặp lại một bài — bấm phát rồi khóa màn hình để nghe khi làm việc.</p>
+    <span class="go">Mở danh sách nghe →</span>
+  </a>
   <div class="note info"><b>Mẹo học nhanh trên trang này</b>
   Trong bài học, chữ có <b>gạch chấm xanh</b> là thuật ngữ bấm được tại chỗ — chạm vào là mở giải thích như từ điển, không cần rời bài đang học.</div>
 
   <h2 class="sec" style="margin-top:26px">Bài học theo buổi</h2>
-  <p class="lead">Học lần lượt buổi 1, buổi 2, buổi 3 rồi buổi 4. Mỗi buổi đi theo 5 bước dưới đây — bước nhìn hình và thử mô phỏng là bước giúp hiểu nhanh nhất, đừng bỏ qua.</p>
+  <p class="lead">Học lần lượt buổi 1, buổi 2, buổi 3, buổi 4 rồi buổi 5. Mỗi buổi đi theo 5 bước dưới đây — bước nhìn hình và thử mô phỏng là bước giúp hiểu nhanh nhất, đừng bỏ qua.</p>
   <div class="steps-strip" aria-label="Năm bước học mỗi buổi"><div class="stepbox"><span class="n">1</span>Xem video</div><div class="stepbox"><span class="n">2</span>Nhìn hình · thử mô phỏng</div><div class="stepbox"><span class="n">3</span>Chạm thuật ngữ chưa hiểu</div><div class="stepbox"><span class="n">4</span>Thực hành với đồ nghề</div><div class="stepbox"><span class="n">5</span>Trắc nghiệm 10 câu</div></div>
 
   <a class="card lesson-card" href="#" data-goto="lesson1">
@@ -511,6 +543,17 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson4">Chưa làm trắc nghiệm</span></div>
   </a>
 
+  <a class="card lesson-card" href="#" data-goto="lesson5">
+    <div class="head">
+      <div class="lesson-num">5</div>
+      <div>
+        <h3>Điện trở thực hành · Sụt áp · Biến trở · NTC · PTC · Varistor</h3>
+        <p class="meta">Buổi 23/12 · Video bài giảng khoảng 49 phút + kéo biến trở xem chia áp + đo kiểm trên bo mạch + trắc nghiệm</p>
+      </div>
+    </div>
+    <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson5">Chưa làm trắc nghiệm</span></div>
+  </a>
+
   <div class="note info"><b>Cách học hiệu quả nhất</b>
   Xem video một lượt không cần hiểu hết. Sau đó thử ngay phần mô phỏng bằng hình (kéo thanh trượt, đổi thang đo, xem kim chạy), chạm vào từng thuật ngữ chưa hiểu, rồi mới thực hành trên breadboard và làm trắc nghiệm — sai câu nào đọc kỹ giải thích câu đó.</div>
 </section>
@@ -528,15 +571,17 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <p>An toàn điện, các đại lượng điện cơ bản, định luật Ohm, đo kiểm bằng đồng hồ kim VOM và đồng hồ số.</p>
       <div class="kv">
         <div><b>Mục tiêu đạt được</b>Giải thích được điện áp, dòng điện, điện trở bằng lời của mình; tính được V = I × R; đo đúng điện áp DC/AC, đo dòng nối tiếp bằng thang mA, đo điện trở có chỉnh 0Ω và nhớ cực tính ngược; thay cầu chì đúng trị; biết xả tụ và dùng bóng đèn nối tiếp khi thử mạch.</div>
-        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 (21/12) — điện trở: vòng màu, công suất, SMD, ghép và chia áp</div>
-        <div><b>Bài thực hành</b>Đo áp hộp pin 4,5V bằng cả hai đồng hồ; mạch LED + điện trở trên breadboard, đo áp từng linh kiện, đo dòng nối tiếp, chỉnh 0Ω đổi thang, kiểm tra LED bằng cực tính ngược thang Ω.</div>
-        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1, buổi 2, buổi 3 và buổi 4 đều đạt từ 8/10; tick đủ bài thực hành đo áp, đo dòng, đo điện trở và đọc vòng màu.</div>
+        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 (21/12) — điện trở: vòng màu, công suất, SMD, ghép và chia áp · Buổi 5 (23/12) — điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor</div>
+        <div><b>Bài thực hành</b>Đo áp hộp pin 4,5V bằng cả hai đồng hồ; mạch LED + điện trở trên breadboard, đo áp từng linh kiện, đo dòng nối tiếp, chỉnh 0Ω đổi thang, kiểm tra LED bằng cực tính ngược thang Ω; đọc và đo kiểm 5 con điện trở vòng màu, tính điện trở hạn dòng cho LED, đo biến trở.</div>
+        <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1, buổi 2, buổi 3, buổi 4 và buổi 5 đều đạt từ 8/10; tick đủ bài thực hành đo áp, đo dòng, đo điện trở, đọc vòng màu và đo kiểm điện trở thực tế.</div>
       </div>
       <div class="btnrow">
         <button class="bigbtn" data-goto="lesson1">Học buổi 1</button>
         <button class="bigbtn ghost" data-goto="lesson2">Học buổi 2</button>
         <button class="bigbtn ghost" data-goto="lesson3">Học buổi 3</button>
         <button class="bigbtn ghost" data-goto="lesson4">Học buổi 4 · Điện trở</button>
+        <button class="bigbtn ghost" data-goto="lesson5">Học buổi 5 · Điện trở thực hành</button>
+        <button class="bigbtn amber" data-goto="listen">Nghe liên tục buổi 1–5</button>
       </div>
     </div>
   </div>
@@ -548,7 +593,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <p>Điện trở, tụ điện, diode, transistor, LED: nhận dạng, đọc trị số, đo kiểm sống/chết bằng đồng hồ.</p>
       <div class="kv">
         <div><b>Mục tiêu đạt được</b>Đọc được vòng màu điện trở và mã tụ; phân biệt tụ hóa, tụ gốm, tụ film; đo diode và mối nối transistor; biết linh kiện nào hay hỏng trên bo mạch thật.</div>
-        <div><b>Buổi học</b>Điện trở đã học ở buổi 3 (đo trị số, tăng trị, đứt) và buổi 4 (vòng màu, công suất, SMD, chia áp); các buổi sau của khóa bổ sung tụ, diode, transistor khi có video</div>
+        <div><b>Buổi học</b>Điện trở đã học ở buổi 3 (đo trị số, tăng trị, đứt), buổi 4 (vòng màu, công suất, SMD, chia áp) và buổi 5 (sụt áp, đo kiểm trên bo, biến trở, quang trở, NTC, PTC, varistor); các buổi sau của khóa bổ sung tụ, diode, transistor khi có video</div>
         <div><b>Bài thực hành</b>Phân loại điện trở theo vòng màu; đo tụ gốm trong bộ 480 con; tháo linh kiện từ bo cũ gom được và đo kiểm.</div>
         <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm mỗi buổi từ 8/10; tự đo và kết luận đúng sống/chết cho 10 linh kiện tháo từ bo cũ.</div>
       </div>
@@ -618,9 +663,9 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="card" id="l1-video-card">
-    <h3>1 · Xem video bài giảng buổi 1 (bản lọc, 46 phút 15 giây)</h3>
-    <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi1-an-toan-ohm.mp4"></video></div>
-    <p class="vidlink">Đây là bản bài giảng đã lọc bỏ điểm danh, quy định lớp và nói chuyện phiếm, giải thích tỉ mỉ từng bước dễ hiểu, giữ trọn nội dung cốt lõi theo đúng thứ tự buổi học. Muốn xem lại bản ghi hình gốc đầy đủ? <a href="https://youtu.be/he45lZaIHTE" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <h3>1 · Xem video buổi 1</h3>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/he45lZaIHTE" title="Video buổi 1 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/he45lZaIHTE" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
     <label class="check" data-check="l1-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 1</b><span>Xem một lượt liền mạch trước, chưa cần hiểu hết mọi thuật ngữ.</span></span></label>
   </div>
 
@@ -843,9 +888,9 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="card" id="l2-video-card">
-    <h3>1 · Xem video bài giảng buổi 2 (bản lọc, 45 phút 36 giây)</h3>
-    <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi2-dong-ho-vom.mp4"></video></div>
-    <p class="vidlink">Đây là bản bài giảng đã lọc bỏ điểm danh, quy định lớp và nói chuyện phiếm, giải thích tỉ mỉ từng bước dễ hiểu, giữ trọn nội dung cốt lõi theo đúng thứ tự buổi học. Muốn xem lại bản ghi hình gốc đầy đủ? <a href="https://youtu.be/MljLpOk692A" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <h3>1 · Xem video buổi 2</h3>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/MljLpOk692A" title="Video buổi 2 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/MljLpOk692A" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
     <label class="check" data-check="l2-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 2</b><span>Chú ý đoạn cô/thầy đọc thang đo — phần dễ nhầm nhất của buổi này.</span></span></label>
   </div>
 
@@ -1134,9 +1179,9 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="card" id="l3-video-card">
-    <h3>1 · Xem video bài giảng buổi 3 (bản lọc, 44 phút 57 giây)</h3>
-    <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi3-do-dong-dien-tro.mp4"></video></div>
-    <p class="vidlink">Đây là bản bài giảng đã lọc bỏ điểm danh, quy định lớp và nói chuyện phiếm, giải thích tỉ mỉ từng bước dễ hiểu, giữ trọn nội dung cốt lõi theo đúng thứ tự buổi học. Muốn xem lại bản ghi hình gốc đầy đủ? <a href="https://youtu.be/3luAT9IJFUM" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <h3>1 · Xem video buổi 3</h3>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3luAT9IJFUM" title="Video buổi 3 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/3luAT9IJFUM" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
     <p>Video dài, anh xem theo 4 đoạn: <b>đo dòng điện → cầu chì và an toàn → đo điện trở, chỉnh 0Ω → thực hành đo nguội/đo nóng với thầy Điệp</b>. Đoạn nào chưa rõ, kéo xuống lab tương ứng trong bài này thử ngay bằng tay.</p>
     <label class="check" data-check="l3-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 3</b><span>Chú ý ba chỗ dễ sai nhất: đọc thang 25mA trên hàng 250, cực tính ngược ở thang Ω, và lý do phải nhổ một chân điện trở khi đo trên mạch.</span></span></label>
   </div>
@@ -1544,9 +1589,9 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 
   <div class="card" id="l4-video-card">
-    <h3>1 · Xem video bài giảng buổi 4 (bản lọc, 46 phút 31 giây)</h3>
-    <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi4-dien-tro.mp4"></video></div>
-    <p class="vidlink">Đây là bản bài giảng đã lọc bỏ điểm danh, quy định lớp và nói chuyện phiếm, giữ trọn nội dung cốt lõi theo đúng thứ tự buổi học. Muốn xem lại bản ghi hình gốc đầy đủ? <a href="https://youtu.be/xpoWXwamCzU" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <h3>1 · Xem video buổi 4</h3>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/xpoWXwamCzU" title="Video buổi 4 — Học điện tử cơ bản" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink">Không xem được trong trang? <a href="https://youtu.be/xpoWXwamCzU" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
     <p>Video dài, anh xem theo 4 đoạn: <b>điện trở là gì, ví dụ LED → đọc vòng màu 4 vòng và 5 vòng → công suất, điện trở dán SMD → ghép điện trở, chia áp, hư hỏng và ứng dụng</b>. Đầu buổi có ôn nhanh đo dòng: đồng hồ kim chỉ đo dòng một chiều, dòng xoay chiều dùng ampe kìm; đo dòng mắc nối tiếp và đo nhanh vì dòng lớn nguy hiểm. Đoạn nào chưa rõ, kéo xuống lab tương ứng trong bài này thử ngay bằng tay.</p>
     <label class="check" data-check="l4-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 4</b><span>Chú ý ba chỗ dễ sai nhất: chiều đọc vòng màu (vòng vàng kim đứng cuối), vòng 3 là hệ số nhân chứ không phải số thứ ba, và thay điện trở phải đủ cả trị ôm lẫn công suất.</span></span></label>
   </div>
@@ -1812,6 +1857,278 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 </section>
 
+<!-- ================= BUỔI 5 ================= -->
+<section class="page" id="page-lesson5">
+  <span class="tag">Giai đoạn 1 · Nền tảng</span><span class="tag amber">Buổi 23/12</span>
+  <h2 class="sec">Buổi 5 — Điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor</h2>
+  <p class="lead">Buổi 4 anh đã học đọc trị số điện trở. Buổi 5 đưa điện trở ra đời thật: điện áp rơi trên điện trở gọi là sụt áp, cách nhận diện và đo kiểm điện trở ngay trên bo mạch, rồi tới họ hàng đặc biệt của nó — biến trở vặn được, quang trở theo ánh sáng, nhiệt trở NTC/PTC theo nhiệt độ và varistor chống quá áp. Video bài giảng dài khoảng 49 phút.</p>
+  <div class="btnrow" aria-label="Bắt đầu học buổi 5">
+    <button type="button" class="bigbtn" data-scroll="l5-video-card">▶ Xem video buổi 5</button>
+    <button type="button" class="bigbtn ghost" data-scroll="l5-labs-card">Kéo biến trở xem chia áp</button>
+  </div>
+
+  <div class="card">
+    <h3>Mục tiêu bài học</h3>
+    <ul>
+      <li>Hiểu <b>sụt áp</b>: điện trở cản <b>dòng</b> điện, phần điện áp rơi trên điện trở gọi là sụt áp; tự tính được điện trở hạn dòng cho LED và chọn trị chuẩn gần nhất.</li>
+      <li>Đọc được <b>điện trở sứ</b> in sẵn trị số, nhận diện điện trở trên bo mạch và đo kiểm bằng đồng hồ kim đúng thang, đúng cách gọi tên hàng Ω.</li>
+      <li>Hiểu <b>biến trở / chiết áp</b> 3 chân như hai điện trở nối tiếp có điểm giữa trượt được; đọc mã 104, 101, 501 và đo kiểm sống/chết.</li>
+      <li>Phân biệt <b>quang trở, NTC, PTC, varistor</b>: mỗi con thay đổi theo cái gì, nằm ở đâu trên bo, đo kiểm ra sao và thay thế thế nào cho an toàn.</li>
+    </ul>
+  </div>
+
+  <div class="readalong">
+    <b>Đọc kèm sách — buổi 5</b>
+    <ul>
+      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần điện trở đặc biệt — biến trở, quang trở, nhiệt trở; đọc sau khi xem video để hệ thống lại.</li>
+      <li><b>Giáo trình Sửa chữa Điện tử Dân dụng:</b> phần đo kiểm linh kiện trên bo mạch và đầu vào nguồn (cầu chì, NTC, varistor).</li>
+    </ul>
+    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  </div>
+
+  <div class="card" id="l5-video-card">
+    <h3>1 · Xem video bài giảng buổi 5 (khoảng 49 phút)</h3>
+    <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi5-dien-tro.mp4"></video></div>
+    <p>Đây là bản bài giảng đã lọc: giữ trọn phần giảng chính theo đúng trình tự buổi học, giải thích tỉ mỉ từng bước như dạy người mới, bỏ phần trò chuyện ngoài bài. Anh xem theo mạch: <b>sụt áp và tính điện trở cho LED → điện trở sứ, vòng màu thực tế, nhận diện trên bo → đo bằng đồng hồ kim → biến trở, quang trở → NTC, PTC, varistor</b>. Muốn nghe khi làm việc, mở mục <a href="#" data-goto="listen">Nghe liên tục</a> và chọn buổi 5.</p>
+    <p class="vidlink">Ghi hình gốc của buổi học: <a href="https://youtu.be/4zBz9a4FnPg" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <label class="check" data-check="l5-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 5</b><span>Chú ý ba chỗ dễ sai nhất: điện trở cản dòng chứ không cản áp; NTC nóng lên trị số giảm còn PTC nóng lên trị số tăng; varistor hỏng thì thay cả varistor lẫn cầu chì.</span></span></label>
+  </div>
+
+  <div class="card" id="l5-labs-card">
+    <h3>2 · Nhìn hình trước: kéo biến trở, xem điểm giữa chia áp</h3>
+    <p>Biến trở 100kΩ dưới đây có 3 chân: chân 1 nối nguồn VCC 5V, chân 3 nối mát GND, chân 2 ở giữa lấy áp ra. Kéo thanh trượt như vặn núm biến trở: điểm giữa trượt tới đâu, áp ra thay đổi tới đó.</p>
+    <div class="fig">
+      <svg viewBox="0 0 680 260" role="img" aria-label="Biến trở ba chân: chân 1 nguồn VCC, chân 2 giữa lấy áp ra, chân 3 mát GND">
+        <path d="M120 60 H560 M120 200 H560" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="240" y="86" width="200" height="88" rx="16" fill="#d9c7a7" stroke="#9a6a00" stroke-width="3"/>
+        <path d="M262 130 h156" stroke="#7b4a21" stroke-width="10" stroke-linecap="round"/>
+        <path id="l5-pot-wiper" d="M340 130 L340 84" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/>
+        <circle id="l5-pot-dot" cx="340" cy="130" r="11" fill="var(--blue)"/>
+        <path d="M270 86 V60 M410 86 V60 M340 84 V40 H560" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M270 174 V200 M410 174 V200" stroke="var(--ink)" stroke-width="5"/>
+        <text x="120" y="48" font-size="19" font-weight="800" fill="var(--ink)">VCC 5V</text>
+        <text x="560" y="32" text-anchor="end" font-size="19" font-weight="800" fill="var(--blue)">chân 2 · áp ra (out)</text>
+        <text x="270" y="238" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">chân 1 · VCC</text>
+        <text x="410" y="238" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">chân 3 · GND</text>
+        <text x="340" y="158" text-anchor="middle" font-size="15" fill="var(--muted)">đường than 100kΩ</text>
+      </svg>
+      <div class="voltbar" aria-label="Thanh chia áp của biến trở"><div id="l5-pot-bar1" style="flex:1;background:var(--amber-soft)">đoạn trên giữ 2,5V</div><div id="l5-pot-bar2" style="flex:1;background:var(--green-soft)">áp ra 2,5V</div></div>
+    </div>
+    <div class="slider-row"><label for="l5-pot">Vị trí chân giữa (vặn biến trở) <output id="l5-pot-out">50%</output></label>
+      <input type="range" id="l5-pot" min="0" max="100" step="1" value="50"></div>
+    <div class="readout" id="l5-pot-readout" role="status"></div>
+    <div class="note info"><b>Nhìn cho rõ một điều</b>
+    Tổng hai đoạn luôn bằng 100kΩ ghi trên thân: ở giữa là 50kΩ + 50kΩ, vặn hết về một phía là 0Ω + 100kΩ. Biến trở chính là <b>mạch chia áp buổi 4 nhưng vặn được bằng tay</b>.</div>
+  </div>
+
+  <div class="card">
+    <h3>3 · Sụt áp qua điện trở — điện trở cản dòng, áp rơi trên nó</h3>
+    <p>Nói cho đúng: điện trở <b>cản trở dòng điện</b>, không phải cản điện áp. Khi dòng chạy qua điện trở, một phần điện áp <b>rơi trên điện trở</b> — phần rơi đó gọi là <b>sụt áp</b>. Hình dung ống nước bị hẹp: chỗ hẹp cản lượng nước chảy qua, và áp lực nước phía sau chỗ hẹp thấp hơn phía trước. Phần áp lực mất đi ở chỗ hẹp chính là sụt áp.</p>
+    <div class="formula">Sụt áp trên điện trở: U = I × R<small>U là sụt áp (V) · I là dòng qua điện trở (A) · R là trị số (Ω)</small></div>
+    <h4>Ví dụ của buổi: chọn điện trở cho LED với nguồn 12V</h4>
+    <p>Nguồn <b>12V</b>, LED cần <b>3V</b>, muốn dòng qua LED là <b>20mA</b>. Điện trở phải gánh phần áp thừa. Tính từng bước, đổi đơn vị rõ ràng:</p>
+    <div class="step"><span class="n">1</span><span class="t"><b>Đổi dòng từ mA sang A</b>20mA = 20 ÷ 1.000 = <b>0,02A</b>. Công thức Ohm dùng ampe nên bước này không được bỏ.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Sụt áp điện trở phải gánh</b>LED ăn 3V, phần còn lại rơi trên điện trở: 12V − 3V = <b>9V</b>.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Tính trị số</b>R = U ÷ I = 9 ÷ 0,02 = <b>450Ω</b>.</span></div>
+    <div class="step"><span class="n">4</span><span class="t"><b>Chọn trị chuẩn gần nhất</b>Dãy trị số chuẩn không có 450Ω. Chọn <b>430Ω</b> (LED sáng hơn một chút) hoặc <b>470Ω</b> (LED mờ hơn một chút, bền hơn). Người thợ thường chọn 470Ω cho an toàn.</span></div>
+    <div class="voltbar" aria-label="Chia áp nguồn 12 vôn"><div style="flex:9;background:var(--amber-soft)">Điện trở gánh 9V (sụt áp)</div><div style="flex:3;background:var(--green-soft)">LED ăn 3V</div></div>
+    <div class="note warn"><b>Đọc nhầm 220Ω thành 220kΩ thì sao?</b>
+    220kΩ = 220.000Ω, lớn gấp 1.000 lần 220Ω. Dòng qua nó: I = 9 ÷ 220.000 ≈ 0,00004A = 0,04mA — gần như không có dòng, LED không sáng. Chỉ nhầm một chữ k là mạch chết im. Đọc trị số xong luôn tự hỏi: con này ở hàng chục, hàng trăm hay hàng nghìn ôm?</div>
+  </div>
+
+  <div class="card">
+    <h3>4 · Điện trở sứ, vòng màu thực tế và nhận diện trên bo mạch</h3>
+    <h4>Điện trở sứ (xi măng): trị số in sẵn trên thân</h4>
+    <p>Điện trở công suất lớn thường là loại <b>sứ / xi măng</b> hình hộp chữ nhật, trị số <b>in sẵn bằng chữ</b> chứ không sơn vòng màu. Ví dụ con ghi <b>5W 22Ω J</b>:</p>
+    <div class="kv">
+      <div><b>22Ω</b>Trị số điện trở: 22 ôm.</div>
+      <div><b>5W</b>Công suất: khả năng chịu nhiệt tối đa 5 oát. Công suất tỏa ra tính bằng <b>P = U × I</b>.</div>
+      <div><b>J</b>Sai số <b>±5%</b> — giống vòng vàng kim ở điện trở vòng màu.</div>
+    </div>
+    <p>Thay điện trở sứ vẫn theo quy tắc cũ: <b>đúng trị ôm, công suất bằng hoặc lớn hơn</b>. Con 5W 22Ω thay bằng 10W 22Ω được, thay bằng 2W 22Ω thì chạy lâu nóng cháy.</p>
+    <h4>Đọc vòng màu ngoài thực tế</h4>
+    <div class="kv">
+      <div><b>10Ω</b>Nâu – đen – đen – vàng kim: 10 × 1 = 10Ω.</div>
+      <div><b>220Ω</b>Đỏ – đỏ – nâu – vàng kim: 22 × 10 = 220Ω.</div>
+      <div><b>0,1Ω</b>Nâu – đen – bạc kim – vàng kim: 10 × 0,01 = 0,1Ω. Bạc kim ở vòng hệ số nhân nghĩa là ×0,01, dùng cho các con rất nhỏ.</div>
+      <div><b>Điện trở cầu chì 22Ω</b>Trong bếp từ thường gặp con khoảng 22Ω ở đầu vào; loại này thường <b>≤100Ω</b>. Thấy con ở vị trí cầu chì mà đọc ra hàng kΩ là đọc sai.</div>
+    </div>
+    <div class="note info"><b>Màu đen không bao giờ đứng vòng đầu tiên</b>
+    Vòng đầu là số đầu tiên, số 0 đứng đầu thì vô nghĩa nên nhà sản xuất không sơn đen ở vòng 1. Thấy đầu bên này là đen, gần như chắc chắn anh đang cầm ngược chiều: quay con điện trở lại, vòng vàng kim sai số phải đứng cuối.</div>
+    <h4>Nhận diện trên bo mạch</h4>
+    <ul>
+      <li><b>R260 là số vị trí, không phải trị số.</b> Chữ R kèm số in trên mạch cho biết con điện trở số 260 trên bo; trị số phải đọc vòng màu, mã trên thân hoặc sơ đồ.</li>
+      <li><b>Điện trở dán SMD màu đen</b>, miếng nhỏ hình chữ nhật, thường in mã số (103, 151…). Linh kiện <b>màu vàng</b> trông tương tự thường là <b>tụ gốm</b>, không phải điện trở.</li>
+      <li><b>Dây nối J / điện trở 0Ω</b> làm cầu nối trên mạch: đo thông mạch gần 0Ω là tốt.</li>
+      <li>Chữ in quá nhỏ thì <b>chụp ảnh rồi phóng to</b> trên điện thoại để đọc — cách thợ vẫn làm hằng ngày, đừng đoán mò.</li>
+    </ul>
+    <h4>Sửa chữa: dò mạch trước, tháo linh kiện sau</h4>
+    <p>Đừng tháo hết điện trở ra đo từng con — mất thời gian và dễ làm hỏng bo. Cách làm của người thợ: <b>dò theo đường mạch</b>, đo điện áp từng điểm. Điện tới một đầu điện trở mà không qua được đầu kia (đầu kia mất áp hẳn) mới nghi ngờ con đó đứt hoặc tăng trị. Điện qua bình thường thì con điện trở không phải thủ phạm, đi tiếp theo đường mạch.</p>
+  </div>
+
+  <div class="card">
+    <h3>5 · Đo điện trở bằng đồng hồ kim cho đúng</h3>
+    <p>Đồng hồ kim DE-960TR của anh đo điện trở ở các thang Ω. Trình tự chuẩn:</p>
+    <div class="step"><span class="n">1</span><span class="t"><b>Gọi tên hàng Ω trước</b>Nhìn mặt đồng hồ, tìm đúng <b>hàng số Ω</b> (hàng trên cùng, 0 ở bên phải, ∞ ở bên trái) và đọc thành tiếng trước khi đo. Nhầm hàng số là sai toàn bộ kết quả.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Chọn thang ×1 hoặc ×10 cho con nhỏ</b>Con vài chục ôm chọn ×1, con vài trăm ôm chọn ×10 để kim lên vùng dễ đọc. Con hàng kΩ mới lên thang ×1k, ×10k.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Chập que chỉnh 0Ω</b>Chập hai đầu que đo, vặn nút 0Ω ADJ cho kim về đúng số 0 bên phải. Mỗi lần đổi thang chỉnh lại một lần.</span></div>
+    <div class="step"><span class="n">4</span><span class="t"><b>Đọc và nhân hệ số thang</b>Giá trị thật = <b>số kim chỉ × hệ số thang</b>. Kim chỉ 22 ở thang ×1 là 22Ω; kim chỉ 47 ở thang ×10k là 470.000Ω = 470kΩ.</span></div>
+    <div class="kv">
+      <div><b>Thông mạch kêu bíp</b>Ở thang thông mạch, điện trở <b>dưới khoảng 100Ω</b> đồng hồ có thể kêu. Kêu không có nghĩa là 0Ω — con 22Ω cũng kêu. Muốn biết trị số phải đo thang Ω.</div>
+      <div><b>Đứt</b>Kim không nhúc nhích, nằm yên ở ∞: điện trở đã đứt (hoặc thang đang quá nhỏ, kiểm tra lại thang trước khi kết luận).</div>
+      <div><b>Tăng trị số</b>Con ghi 470kΩ, đo thang ×10k kim chỉ 70: 70 × 10k = <b>700kΩ</b> — lớn hơn hẳn trị ghi, con này đã tăng trị, cần thay.</div>
+    </div>
+    <label class="check" data-check="l5-sim"><input type="checkbox"><span class="t"><b>Đã kéo thử biến trở và tự tính sụt áp</b><span>Kéo chân giữa biến trở về 0%, 50%, 100% và đọc áp ra; tự tính lại ví dụ LED 12V: sụt áp 9V, dòng 0,02A, R = 450Ω, chọn 470Ω.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>6 · Biến trở / chiết áp — điện trở vặn được</h3>
+    <p><b>Biến trở</b> (còn gọi chiết áp khi dùng chỉnh tín hiệu) là điện trở thay đổi trị số bằng cách vặn. Bên trong là một đường than có tổng trị số cố định và một <b>chân giữa trượt</b> trên đường than đó — đúng như lab ở mục 2: hai đoạn hai bên chân giữa cộng lại luôn bằng trị số ghi trên thân. Con <b>100kΩ</b> ở vị trí giữa là 50kΩ + 50kΩ.</p>
+    <div class="kv">
+      <div><b>Chân 1</b>Nối nguồn VCC</div>
+      <div><b>Chân 2 (giữa)</b>Lấy áp ra (out) — chân trượt, áp thay đổi theo vị trí vặn</div>
+      <div><b>Chân 3</b>Nối mát GND</div>
+    </div>
+    <h4>Đọc mã trên thân</h4>
+    <table class="tbl">
+      <thead><tr><th>Mã in trên thân</th><th>Cách đọc</th><th>Trị số tổng</th></tr></thead>
+      <tbody>
+        <tr><td data-h="Mã">104</td><td data-h="Cách đọc">Giữ 10, thêm bốn số 0</td><td data-h="Trị số">100.000Ω = 100kΩ</td></tr>
+        <tr><td data-h="Mã">101</td><td data-h="Cách đọc">Giữ 10, thêm một số 0</td><td data-h="Trị số">100Ω</td></tr>
+        <tr><td data-h="Mã">501</td><td data-h="Cách đọc">Giữ 50, thêm một số 0</td><td data-h="Trị số">500Ω</td></tr>
+      </tbody>
+    </table>
+    <h4>Các dạng thường gặp</h4>
+    <ul>
+      <li><b>Dạng nút áo nhỏ</b> trên bo mạch, chỉnh bằng tua vít — dùng cân chỉnh một lần rồi để yên (chỉnh áp, chỉnh dòng).</li>
+      <li><b>Loại to vặn tay</b> có trục và núm — volume, chỉnh tốc độ, chỉnh nhiệt độ cho người dùng vặn hằng ngày.</li>
+      <li><b>Biến trở đôi 6 chân</b>: hai biến trở chung một trục, chỉnh volume hai kênh trái/phải cùng lúc.</li>
+    </ul>
+    <h4>Đo kiểm biến trở</h4>
+    <div class="step"><span class="n">1</span><span class="t"><b>Đo hai chân bìa (1–3)</b>Phải ra <b>giá trị lớn nhất</b>, đúng trị ghi trên thân, và không đổi khi vặn.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Đo chân bìa – chân giữa, vặn từ từ</b>Trị số phải <b>thay đổi mượt từ 0Ω đến giá trị lớn nhất</b>, không nhảy, không mất đoạn.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Dấu hiệu hỏng</b>Đường than bị <b>mòn</b> (vặn nghe sột soạt, trị số nhảy loạn), <b>tăng trị số</b> tổng, hoặc vặn hết cỡ mà <b>không về được 0Ω</b>. Gặp các dấu này là thay con mới đúng trị tổng.</span></div>
+  </div>
+
+  <div class="card">
+    <h3>7 · Quang trở, NTC, PTC và varistor — điện trở biết cảm nhận</h3>
+    <p>Bốn linh kiện dưới đây đều là điện trở nhưng trị số tự thay đổi theo môi trường. Nhớ một câu cho mỗi con:</p>
+    <h4>Quang trở — theo ánh sáng</h4>
+    <p><b>Quang trở</b> thay đổi trị số theo ánh sáng chiếu vào: sáng thì trị số nhỏ, tối thì trị số lớn (loại thường gặp). Mạch đèn tự động dùng nó để <b>bật đèn khi trời tối</b>: đèn đường, đèn ngủ, đèn cầu thang. Đo kiểm: đo thang Ω rồi <b>che tay cho tối / mở ra cho sáng</b>, trị số phải thay đổi rõ rệt theo ánh sáng. Che mở mà trị số đứng yên là hỏng.</p>
+    <h4>Nhiệt trở NTC — nóng lên, trị số giảm</h4>
+    <p><b>NTC</b> là nhiệt trở hệ số âm: <b>càng nóng, điện trở càng giảm</b>. Trên bo nguồn nó nằm ở đầu vào, <b>sau cầu chì, trước cầu diode và tụ lọc</b>, nhiệm vụ <b>hạn chế dòng nạp khởi động</b> cho tụ lọc nguồn: lúc mới cắm điện tụ đang trống, dòng nạp vọt rất lớn; NTC nguội có trị số vài đến vài chục ôm cản bớt dòng này, sau đó tự nóng lên, trị số giảm xuống để mạch chạy bình thường.</p>
+    <div class="kv">
+      <div><b>Đo ở nhiệt độ phòng</b>Vài ôm đến vài chục ôm. Ví dụ con ghi <b>5D15 = 15Ω</b> ở nhiệt độ phòng.</div>
+      <div><b>Hơ nóng nhẹ</b>Trị số phải <b>giảm xuống</b>. Giảm đúng chiều là còn tốt.</div>
+      <div><b>Đứt hoặc chập</b>Kim nằm yên ở ∞ (đứt) hoặc về gần 0Ω ngay cả khi nguội (chập) đều là hỏng.</div>
+    </div>
+    <div class="note warn"><b>An toàn đầu vào nguồn — đọc kỹ</b>
+    NTC, varistor và cầu chì nằm ở đầu vào điện lưới <b>220V</b>. Trước khi đo kiểm phải <b>rút điện và xả tụ lọc nguồn</b>. Tuyệt đối <b>không thay NTC bằng dây nối tắt</b>: mất phần hạn dòng khởi động, tụ lọc và cầu diode sẽ chịu dòng vọt mỗi lần cắm điện và chết dần.</div>
+    <h4>Nhiệt trở PTC — nóng lên, trị số tăng</h4>
+    <p><b>PTC</b> là nhiệt trở hệ số dương, ngược hẳn NTC: <b>càng nóng, điện trở càng tăng</b>. Ứng dụng quen thuộc: <b>khử từ cho tivi CRT</b> đời cũ, và <b>mồi nguồn cho relay</b> trong máy hàn, sạc xe điện (lúc nguội dẫn điện cho mạch khởi động, nóng lên thì tăng trị để nhường việc cho relay). Phân biệt NTC với PTC bằng <b>chữ in trên thân</b>, hoặc đo rồi <b>gia nhiệt nhẹ</b>: trị số giảm là NTC, tăng là PTC.</p>
+    <h4>Varistor / MOV — tụ chống sét, chặn quá áp</h4>
+    <p><b>Varistor</b> (MOV, thợ hay gọi tụ chống sét) là điện trở <b>phi tuyến theo điện áp</b>: ở điện áp bình thường nó gần như không dẫn, coi như không có mặt. Khi điện áp vọt quá ngưỡng (sét lan truyền, cắm nhầm điện), nó <b>nối tắt ngay lập tức</b>, làm <b>nổ cầu chì</b> để ngắt nguồn, bảo vệ toàn bộ mạch phía sau. Nó hy sinh cùng cầu chì để cứu bo.</p>
+    <div class="kv">
+      <div><b>Mã 10D471</b>Đĩa đường kính 10mm, ngưỡng <b>470V</b> — dùng cho máy chạy điện <b>220V</b>.</div>
+      <div><b>Mã …221</b>Ngưỡng <b>220V</b> — dùng cho máy nội địa <b>100V</b>; cắm nhầm vào 220V là varistor nối tắt, nổ cầu chì ngay.</div>
+      <div><b>Đo kiểm</b>Con tốt đo thang Ω <b>kim không lên</b> (không dẫn ở áp đo nhỏ). Kim lên, trị số thấp là đã <b>chập</b>, hỏng.</div>
+      <div><b>Thay thế</b>Thay <b>cả varistor lẫn cầu chì</b>, đúng mã ngưỡng áp. Chỉ thay cầu chì mà để varistor đã chập là cắm điện nổ tiếp.</div>
+    </div>
+    <div class="note info"><b>Công cụ hỗ trợ đọc và đo</b>
+    Điện thoại có <b>app đọc mã màu điện trở</b>: chọn màu từng vòng là ra trị số, dùng đối chiếu khi chưa thuộc bảng màu. <b>Máy test linh kiện</b> cầm tay cắm linh kiện vào là đọc luôn điện trở, tụ điện, transistor và hệ số khuếch đại hFE — rất tiện khi tháo linh kiện từ bo cũ ra phân loại.</div>
+  </div>
+
+  <div class="card">
+    <h3>8 · Thuật ngữ buổi 5 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <div data-terms="l5"></div>
+  </div>
+
+  <div class="card">
+    <h3>9 · Ví dụ mẫu — máy nội địa 100V cắm nhầm 220V</h3>
+    <p><b>Tình huống:</b> Một máy nội địa chạy điện 100V bị cắm nhầm vào ổ 220V, máy im re. Mở ra thấy cầu chì đứt, varistor mã …221 nứt đen. Xử lý thế nào?</p>
+    <div class="step"><span class="n">1</span><span class="t"><b>Rút điện, xả tụ lọc nguồn</b>Đầu vào là điện lưới: ngắt điện hẳn và xả tụ trước khi chạm tay hay đo kiểm.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Đo varistor</b>Thang Ω kim lên, trị số thấp: varistor đã chập. Đúng như thiết kế — nó nối tắt khi áp 220V vượt ngưỡng 220V của nó, kéo cầu chì đứt theo để bảo vệ mạch.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Đo nguội phần còn lại</b>Kiểm tra cầu diode, tụ lọc, NTC có chập không. Phần sau còn tốt mới thay linh kiện bảo vệ.</span></div>
+    <div class="step"><span class="n">4</span><span class="t"><b>Thay cả varistor lẫn cầu chì</b>Varistor đúng mã ngưỡng cho máy 100V, cầu chì đúng trị dòng/áp ghi trên thân. Cấp điện thử qua bóng đèn nối tiếp trước.</span></div>
+    <div class="note info"><b>Bài học rút ra</b>Cầu chì đứt kèm varistor chập thường là dấu hiệu <b>quá áp đầu vào</b>, không phải lỗi mạch phía sau. Thay một trong hai mà bỏ con kia là sửa chưa xong.</div>
+  </div>
+
+  <div class="card">
+    <h3>10 · Đọc thêm chuyên sâu</h3>
+    <p style="color:var(--muted);font-size:15.5px">Nội dung hệ thống hóa từ kiến thức linh kiện trong <i>Điện Tử Căn Bản</i> và <i>Giáo trình Sửa chữa Điện tử Dân dụng</i>, viết lại bằng lời của app.</p>
+    <h4>Vì sao NTC phải nằm trước tụ lọc, không nằm sau?</h4>
+    <p>Dòng vọt lúc cắm điện sinh ra vì tụ lọc đang trống điện, gần như một điểm chập trong tích tắc đầu. Muốn hạn chế dòng đó, điện trở hạn dòng phải đứng <b>trên đường đi của dòng nạp</b>, tức là trước cầu diode và tụ lọc. NTC nguội cản dòng nạp; khi mạch đã chạy, dòng qua NTC làm nó nóng lên, trị số tụt xuống còn rất nhỏ nên nó gần như không cản nữa và không tốn điện. Đặt sai vị trí hoặc nối tắt NTC đều làm mất lớp bảo vệ này.</p>
+    <h4>Điện trở thường và điện trở phi tuyến khác nhau ở đâu?</h4>
+    <p>Điện trở thường giữ trị số gần như cố định: áp tăng gấp đôi, dòng tăng gấp đôi theo Ohm. Varistor thì không: dưới ngưỡng nó gần như cách điện, vượt ngưỡng trị số sụp xuống gần 0. Quang trở và nhiệt trở cũng phi tuyến theo ánh sáng và nhiệt độ. Hiểu điểm này sẽ không ngạc nhiên khi đo varistor tốt mà kim không lên — nó chỉ "thức dậy" khi điện áp đủ lớn.</p>
+    <h4>Vì sao biến trở mòn lại gây tiếng sột soạt ở volume?</h4>
+    <p>Chân giữa trượt trên đường than hàng nghìn lần làm đường than mòn không đều. Khi vặn, tiếp xúc lúc tốt lúc mất trong tích tắc, áp ra nhảy lên xuống đột ngột — loa phát thành tiếng sột soạt. Đo bìa–giữa và vặn từ từ sẽ thấy kim nhảy loạn đúng đoạn mòn. Vệ sinh chỉ đỡ tạm, mòn nặng thì thay đúng trị tổng.</p>
+  </div>
+
+  <div class="card">
+    <h3>11 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <p>Dùng đồ nghề anh đang có: đồng hồ kim DE-960TR, đồng hồ số ANENG M118A và các điện trở trong bộ linh kiện. Các bài dưới đây chỉ đo linh kiện rời, không chạm vào đầu vào điện lưới.</p>
+    <label class="check" data-check="l5-p1"><input type="checkbox"><span class="t"><b>Đọc và đo 5 con điện trở vòng màu</b><span>Lấy 5 con bất kỳ: đọc vòng màu ghi trị số ra giấy trước (nhớ đen không đứng vòng đầu), rồi đo kiểm chứng bằng đồng hồ kim — gọi tên hàng Ω, chọn thang ×1/×10, chập que chỉnh 0Ω, lấy số kim chỉ nhân hệ số thang. Ghi lại con nào đọc đúng ngay lần đầu.</span></span></label>
+    <label class="check" data-check="l5-p2"><input type="checkbox"><span class="t"><b>Tính điện trở cho LED 3V, dòng 10mA, với nguồn 5V và 12V</b><span>Đổi dòng trước: 10mA = 10 ÷ 1.000 = 0,01A. Nguồn 5V: sụt áp trên điện trở 5 − 3 = 2V, R = 2 ÷ 0,01 = 200Ω, chọn trị chuẩn 220Ω. Nguồn 12V: sụt áp 12 − 3 = 9V, R = 9 ÷ 0,01 = 900Ω, chọn 910Ω hoặc 1kΩ. Viết đủ các bước ra giấy rồi mới tick.</span></span></label>
+    <label class="check" data-check="l5-p3"><input type="checkbox"><span class="t"><b>Đo biến trở nếu có</b><span>Đo hai chân bìa ra giá trị lớn nhất, đối chiếu mã in trên thân (104 = 100kΩ, 101 = 100Ω, 501 = 500Ω). Đo bìa–giữa và vặn từ từ: trị số phải thay đổi mượt từ 0Ω đến giá trị lớn nhất. Chưa có biến trở thì để lại, tick khi đo được thật.</span></span></label>
+    <label class="check" data-check="l5-p4"><input type="checkbox"><span class="t"><b>Nhận diện điện trở trên một bo cũ</b><span>Chụp ảnh bo rồi phóng to: tìm ký hiệu R kèm số vị trí (ví dụ R260), phân biệt điện trở dán SMD đen với tụ gốm vàng, tìm dây nối J/0Ω và con điện trở sứ in sẵn trị số nếu có. Ghi lại 5 linh kiện nhận diện được.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>12 · Trắc nghiệm buổi 5 (10 câu)</h3>
+    <p><b>Luyện tập:</b> chạm đáp án, biết đúng/sai và đọc giải thích ngay. <b>Thi thử:</b> làm hết 10 câu rồi mới chấm điểm, giống thi thật. Câu nào có khung cảnh báo đỏ là <b>câu hỏi phủ định</b> — đọc kỹ yêu cầu trước khi chọn.</p>
+    <div data-quiz="l5"></div>
+  </div>
+
+  <div class="card selfq">
+    <h3>13 · Tự kiểm tra cuối buổi</h3>
+    <p>Tự trả lời thành tiếng trước, rồi chạm để đối chiếu.</p>
+    <details><summary>1. Sụt áp là gì? Điện trở cản cái gì?</summary><p>Điện trở cản dòng điện. Phần điện áp rơi trên điện trở khi có dòng chạy qua gọi là sụt áp: U = I × R.</p></details>
+    <details><summary>2. Nguồn 12V, LED 3V, dòng 20mA. Điện trở hạn dòng bao nhiêu, chọn con nào?</summary><p>20mA = 20 ÷ 1.000 = 0,02A. Sụt áp trên điện trở 12 − 3 = 9V. R = 9 ÷ 0,02 = 450Ω, dãy chuẩn không có nên chọn 430Ω hoặc 470Ω.</p></details>
+    <details><summary>3. Điện trở sứ ghi 5W 22Ω J nghĩa là gì?</summary><p>Trị số 22Ω, công suất chịu nhiệt 5W, chữ J là sai số ±5%. Thay đúng trị ôm, công suất bằng hoặc lớn hơn.</p></details>
+    <details><summary>4. Trên bo ghi R260, con điện trở đó trị số bao nhiêu?</summary><p>Chưa biết. R260 là số vị trí trên mạch, không phải trị số. Phải đọc vòng màu, mã trên thân hoặc sơ đồ; chữ nhỏ thì chụp ảnh phóng to.</p></details>
+    <details><summary>5. Con ghi 470kΩ đo thang ×10k kim chỉ 70. Kết luận gì?</summary><p>70 × 10k = 700kΩ, lớn hơn hẳn trị ghi: điện trở đã tăng trị số, cần thay.</p></details>
+    <details><summary>6. Biến trở ghi 104 trị số bao nhiêu? Đo kiểm thế nào?</summary><p>104 = 10 thêm bốn số 0 = 100kΩ. Đo hai chân bìa ra 100kΩ; đo bìa–giữa vặn phải thay đổi mượt 0 đến 100kΩ.</p></details>
+    <details><summary>7. NTC và PTC khác nhau thế nào? NTC nằm ở đâu, làm gì?</summary><p>NTC nóng lên trị số giảm; PTC nóng lên trị số tăng. NTC nằm sau cầu chì, trước cầu diode/tụ lọc, hạn chế dòng nạp khởi động cho tụ lọc nguồn. Không bao giờ thay NTC bằng dây nối tắt.</p></details>
+    <details><summary>8. Varistor 10D471 dùng cho máy nào? Hỏng thì thay thế ra sao?</summary><p>Đĩa 10mm, ngưỡng 470V, cho máy điện 220V. Hỏng (đo kim lên, đã chập) thì thay cả varistor lẫn cầu chì, đúng mã ngưỡng áp.</p></details>
+  </div>
+</section>
+
+<!-- ================= NGHE LIÊN TỤC ================= -->
+<section class="page" id="page-listen">
+  <h2 class="sec">Nghe liên tục</h2>
+  <p class="lead">Danh sách 5 video bài giảng buổi 1–5 ở chế độ chỉ nghe. Bấm một bài để nghe bài đó, để yên thì hết bài tự chuyển bài tiếp theo, hoặc bật lặp lại một bài.</p>
+  <div class="note info"><b>Nghe khi làm việc</b>
+  Bấm phát rồi khóa màn hình để nghe khi làm việc. Nếu iPhone dừng phát, mở lại trang và bấm phát tiếp.</div>
+
+  <div class="card pl-now">
+    <p class="pl-kicker">Đang chọn</p>
+    <h3 id="pl-title">Buổi 1 — An toàn điện · Đại lượng điện · Định luật Ohm</h3>
+    <p class="pl-status" id="pl-status" role="status">Bấm nút phát lớn ở dưới, hoặc chọn một bài trong danh sách.</p>
+    <audio id="pl-audio" preload="metadata"></audio>
+    <div class="slider-row">
+      <label for="pl-seek" style="font-weight:800">Tiến trình bài nghe</label>
+      <input type="range" id="pl-seek" min="0" max="1000" step="1" value="0" aria-label="Tua bài đang nghe">
+      <div class="pl-times"><span id="pl-cur">0:00</span><span id="pl-dur">--:--</span></div>
+    </div>
+    <div class="pl-controls">
+      <button type="button" class="pl-btn" id="pl-prev" aria-label="Bài trước">⏮</button>
+      <button type="button" class="pl-btn main" id="pl-play" aria-label="Phát">▶</button>
+      <button type="button" class="pl-btn" id="pl-next" aria-label="Bài sau">⏭</button>
+    </div>
+    <div class="pl-options" role="group" aria-label="Chế độ phát và tốc độ">
+      <button type="button" class="chipbtn" id="pl-repeat" aria-pressed="false">Lặp 1 bài: tắt</button>
+      <button type="button" class="chipbtn pl-rate active" data-rate="1">1×</button>
+      <button type="button" class="chipbtn pl-rate" data-rate="1.25">1,25×</button>
+      <button type="button" class="chipbtn pl-rate" data-rate="1.5">1,5×</button>
+      <button type="button" class="chipbtn pl-rate" data-rate="2">2×</button>
+    </div>
+    <p style="color:var(--muted);font-size:15.5px;margin:8px 0 0">Vị trí nghe dở của từng bài được lưu trên máy này — mở lại trang là nghe tiếp chỗ cũ. Trên màn hình khóa có nút phát/dừng, bài trước/bài sau và tua 15 giây.</p>
+  </div>
+
+  <h2 class="sec" style="margin-top:26px">Danh sách bài giảng</h2>
+  <div class="pl-list" id="pl-list" role="group" aria-label="Danh sách 5 bài giảng"></div>
+</section>
+
 <!-- ================= TRA CỨU LINH KIỆN & MÁY ĐO ================= -->
 <section class="page" id="page-dict">
   <h2 class="sec">Tra cứu linh kiện &amp; máy đo</h2>
@@ -1987,6 +2304,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button type="button" data-mm="l2" aria-pressed="false">Buổi 2</button>
     <button type="button" data-mm="l3" aria-pressed="false">Buổi 3</button>
     <button type="button" data-mm="l4" aria-pressed="false">Buổi 4</button>
+    <button type="button" data-mm="l5" aria-pressed="false">Buổi 5</button>
   </div>
   <div class="legendrow"><span><i style="background:var(--amber)"></i>Chủ đề trung tâm</span><span><i style="background:var(--navy)"></i>Nhánh lớn — chạm để mở</span><span><i style="background:var(--green-soft);border-color:var(--green)"></i>Đã học / đã thực hành</span><span><i style="background:var(--panel);border-color:var(--blue)"></i>Ý con — chạm để đọc</span></div>
   <div class="mm-board" id="mm-board"></div>
@@ -1998,7 +2316,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <section class="page" id="page-glossary">
   <h2 class="sec">Tra thuật ngữ toàn khóa</h2>
   <p class="lead">Gõ để tìm, chạm vào thuật ngữ để xem giải thích bằng ví dụ đời thường. Danh sách sẽ dài thêm theo từng buổi học.</p>
-  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button><button type="button" class="chipbtn" data-filter="l4">Buổi 4 · Điện trở</button></div>
+  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button><button type="button" class="chipbtn" data-filter="l4">Buổi 4 · Điện trở</button><button type="button" class="chipbtn" data-filter="l5">Buổi 5 · Điện trở thực hành</button></div>
   <input class="search" id="glossary-search" type="search" placeholder="Tìm thuật ngữ… ví dụ: tụ điện, Ohm, biến áp" aria-label="Tìm thuật ngữ">
   <div id="glossary-list"></div>
   <p id="glossary-empty" style="display:none;color:var(--muted)">Không tìm thấy thuật ngữ này. Thử gõ ngắn hơn, ví dụ "tụ" hoặc "dòng".</p>
@@ -2188,7 +2506,31 @@ var TERMS = [
   like:"Như cho máy chạy thử với bao cát thay vì hàng thật: kiểm tra sức máy mà không rủi ro hỏng hàng."},
  {id:"dien-tro-0-ohm", lesson:"l4", name:"Điện trở 0Ω (R0)", en:"Zero-ohm resistor · cầu nối jumper",
   def:"Linh kiện hình điện trở nhưng trị số bằng không, dùng làm cầu nối (jumper) trên mạch in để bắc qua đường mạch khác hoặc để chọn cấu hình mạch. Đo kiểm bằng thang thông mạch: gần 0Ω là tốt, đứt là hỏng.",
-  like:"Như một đoạn dây nối mặc áo điện trở: không cản gì cả, chỉ nối hai điểm lại với nhau."}
+  like:"Như một đoạn dây nối mặc áo điện trở: không cản gì cả, chỉ nối hai điểm lại với nhau."},
+ {id:"sut-ap", lesson:"l5", name:"Sụt áp", en:"Voltage drop · U = I × R",
+  def:"Phần điện áp rơi trên một linh kiện khi có dòng chạy qua. Điện trở cản dòng điện, và sụt áp trên nó bằng dòng nhân trị số. LED 3V dùng nguồn 12V thì điện trở hạn dòng phải gánh sụt áp 9V.",
+  like:"Như áp lực nước mất đi khi qua chỗ ống hẹp: phía trước áp cao, phía sau áp thấp, phần chênh lệch là sụt áp."},
+ {id:"dien-tro-su", lesson:"l5", name:"Điện trở sứ (xi măng)", en:"Cement resistor · ví dụ 5W 22Ω J",
+  def:"Điện trở công suất lớn dạng hộp sứ/xi măng, trị số in sẵn bằng chữ trên thân: 5W là công suất chịu nhiệt, 22Ω là trị số, J là sai số ±5%. Thay đúng trị ôm, công suất bằng hoặc lớn hơn.",
+  like:"Như ống chịu áp thành dày: ghi sẵn chịu được bao nhiêu, thay ống mỏng hơn là dùng lâu sẽ vỡ."},
+ {id:"bien-tro", lesson:"l5", name:"Biến trở / chiết áp", en:"Potentiometer · mã 104 = 100kΩ",
+  def:"Điện trở thay đổi trị số bằng cách vặn: đường than có tổng trị số cố định, chân giữa trượt trên đường than chia thành hai đoạn cộng lại bằng trị ghi trên thân. Chân 1 nối VCC, chân 2 giữa lấy áp ra, chân 3 nối GND. Đo hai chân bìa ra giá trị lớn nhất; bìa–giữa vặn phải thay đổi mượt 0 đến max.",
+  like:"Như vòi nước chia hai ngả có van trượt: tổng lượng nước không đổi, vặn van là đổi tỉ lệ chia."},
+ {id:"quang-tro", lesson:"l5", name:"Quang trở", en:"Photoresistor / LDR",
+  def:"Điện trở thay đổi trị số theo ánh sáng: sáng trị số nhỏ, tối trị số lớn. Dùng trong mạch đèn tự động bật khi tối (đèn đường, đèn ngủ). Đo kiểm bằng cách che tối rồi mở sáng, trị số phải thay đổi rõ rệt.",
+  like:"Như con mắt của mạch điện: trời tối nó báo cho mạch bật đèn, trời sáng báo tắt."},
+ {id:"ntc", lesson:"l5", name:"Nhiệt trở NTC", en:"NTC thermistor · ví dụ 5D15 = 15Ω",
+  def:"Nhiệt trở hệ số âm: càng nóng điện trở càng giảm. Nằm sau cầu chì, trước cầu diode/tụ lọc ở đầu vào nguồn, hạn chế dòng nạp khởi động cho tụ lọc. Đo nhiệt độ phòng vài đến vài chục ôm, hơ nóng trị số giảm. Đứt hoặc chập là hỏng; tuyệt đối không thay bằng dây nối tắt.",
+  like:"Như người gác cổng lúc đầu đứng chắn bớt dòng người ùa vào, khi mọi việc ổn định thì tự lùi ra cho qua."},
+ {id:"ptc", lesson:"l5", name:"Nhiệt trở PTC", en:"PTC thermistor · ngược NTC",
+  def:"Nhiệt trở hệ số dương: càng nóng điện trở càng tăng, ngược hẳn NTC. Dùng khử từ tivi CRT, mồi nguồn cho relay máy hàn và sạc xe điện. Phân biệt với NTC bằng chữ in trên thân hoặc đo gia nhiệt nhẹ.",
+  like:"Như cầu chì tự hồi phục chậm: nóng lên thì tự đóng cửa bớt dòng, nguội đi lại mở ra."},
+ {id:"varistor", lesson:"l5", name:"Varistor / MOV (tụ chống sét)", en:"Varistor · 10D471 = ngưỡng 470V",
+  def:"Điện trở phi tuyến theo điện áp ở đầu vào nguồn: bình thường gần như không dẫn, điện áp vọt quá ngưỡng thì nối tắt làm nổ cầu chì để bảo vệ mạch. 10D471 là đĩa 10mm ngưỡng 470V cho máy 220V; mã 221 ngưỡng 220V cho máy nội địa 100V. Con tốt đo kim không lên, kim lên là đã chập; thay cả varistor lẫn cầu chì.",
+  like:"Như van xả áp khẩn cấp: áp bình thường thì đóng kín, áp vọt quá mức thì xả ngay để ống phía sau không vỡ."},
+ {id:"may-test-linh-kien", lesson:"l5", name:"Máy test linh kiện", en:"Component tester",
+  def:"Máy cầm tay cắm linh kiện vào là tự nhận diện và đọc thông số: điện trở, tụ điện, transistor kèm hệ số khuếch đại hFE. Tiện khi phân loại linh kiện tháo từ bo cũ; app đọc mã màu trên điện thoại cũng hỗ trợ đối chiếu vòng màu.",
+  like:"Như máy quét mã vạch của linh kiện: cắm vào là hiện tên và thông số, khỏi đoán."}
 
 ];
 
@@ -2320,6 +2662,38 @@ var QUIZZES = {
   {q:"Điện trở cháy đen mất màu nằm ở chân G của MOSFET. Trị số gốc thường khoảng nào?",
    opts:["10–100Ω","Vài trăm kΩ","Đúng 0Ω","1MΩ trở lên"], ans:0,
    ex:"Cháy mất màu không đo được giá trị gốc, đoán theo vị trí: chân G MOSFET thường 10–100Ω; dưới chân S/E thường dưới 10Ω; hồi tiếp nguồn vài kΩ đến vài trăm kΩ."}
+ ],
+ l5: [
+  {q:"Sụt áp qua điện trở nghĩa là gì?",
+   opts:["Điện trở cản điện áp nên áp sau nó bằng 0","Phần điện áp rơi trên điện trở khi có dòng chạy qua","Điện áp nguồn bị tụt vì pin yếu","Áp đo được khi mạch chưa cấp điện"], ans:1,
+   ex:"Điện trở cản dòng điện; phần áp rơi trên nó gọi là sụt áp, U = I × R."},
+  {q:"Nguồn 12V, LED 3V, dòng 20mA. Điện trở hạn dòng tính ra và chọn thế nào?",
+   opts:["450Ω; dãy chuẩn không có nên chọn 430Ω hoặc 470Ω","600Ω; chọn 620Ω","150Ω; chọn 150Ω","9Ω; chọn 10Ω"], ans:0,
+   ex:"20mA = 20 ÷ 1.000 = 0,02A. Sụt áp trên điện trở 12 − 3 = 9V. R = 9 ÷ 0,02 = 450Ω, chọn trị chuẩn gần nhất 430Ω hoặc 470Ω."},
+  {q:"Điện trở sứ ghi 5W 22Ω J. Chữ J nghĩa là gì?",
+   opts:["Công suất 5W","Sai số ±5%","Trị số 22Ω","Loại dùng cho điện 220V"], ans:1,
+   ex:"22Ω là trị số, 5W là công suất chịu nhiệt, J là sai số ±5% — giống vòng vàng kim."},
+  {q:"Trên bo mạch in R260. Điều nào đúng?",
+   opts:["Con điện trở đó trị số 260Ω","R260 là số vị trí, trị số phải đọc vòng màu/mã trên thân","Con đó công suất 260W","Con đó là điện trở 0Ω"], ans:1,
+   ex:"Chữ R kèm số là vị trí trên mạch. Trị số đọc ở vòng màu, mã in trên thân hoặc sơ đồ; chữ nhỏ thì chụp ảnh phóng to."},
+  {q:"Con điện trở ghi 470kΩ, đo thang ×10k kim chỉ 70. Kết luận đúng là:",
+   opts:["Còn tốt, đúng 470kΩ","Đã tăng trị số thành 700kΩ, cần thay","Đã chập, trị số gần 0","Đang đo nhầm hàng số nên không kết luận được"], ans:1,
+   ex:"Giá trị = số kim chỉ × hệ số thang = 70 × 10k = 700kΩ, lớn hơn hẳn trị ghi: tăng trị số."},
+  {q:"Biến trở in mã 104. Trị số tổng và cách đo kiểm đúng là:",
+   opts:["104Ω; đo chân giữa với mát","100kΩ; đo hai chân bìa ra 100kΩ, bìa–giữa vặn thay đổi mượt 0 đến 100kΩ","10kΩ; đo hai chân bìa ra 0Ω","1MΩ; vặn không được thay đổi trị số"], ans:1,
+   ex:"104 = 10 thêm bốn số 0 = 100.000Ω = 100kΩ. Hai chân bìa cho giá trị lớn nhất; bìa–giữa phải thay đổi mượt theo tay vặn."},
+  {q:"Nhận định nào sau đây về NTC là KHÔNG đúng?", neg:true,
+   opts:["Nóng lên thì điện trở giảm","Nằm sau cầu chì, trước cầu diode/tụ lọc","Hạn chế dòng nạp khởi động cho tụ lọc nguồn","Hỏng thì thay bằng dây nối tắt cho mạch chạy tiếp"], ans:3,
+   ex:"Đây là câu phủ định — đáp án cần chọn là điều KHÔNG đúng. Tuyệt đối không nối tắt thay NTC: mất hạn dòng khởi động, cầu diode và tụ lọc sẽ chết dần."},
+  {q:"PTC khác NTC ở điểm nào?",
+   opts:["PTC nóng lên trị số tăng, NTC nóng lên trị số giảm","PTC chỉ dùng cho ánh sáng","PTC là tụ điện, NTC là điện trở","Hai con giống hệt nhau, thay lẫn được"], ans:0,
+   ex:"PTC hệ số dương: nóng tăng trị (khử từ tivi CRT, mồi relay). NTC hệ số âm: nóng giảm trị (hạn dòng nạp nguồn)."},
+  {q:"Varistor mã 10D471 dùng cho máy nào, và đo kiểm con tốt kim thế nào?",
+   opts:["Máy 100V; kim lên hết thang","Máy 220V, ngưỡng 470V; con tốt kim không lên","Máy 12V; kim chỉ 470Ω","Mọi máy; kim chỉ 10Ω"], ans:1,
+   ex:"10D471: đĩa 10mm, ngưỡng 470V cho máy 220V. Bình thường varistor không dẫn nên đo kim không lên; kim lên là đã chập."},
+  {q:"Cầu chì đứt, varistor đo thấy đã chập. Cách sửa đúng là:",
+   opts:["Chỉ thay cầu chì lớn hơn","Chỉ thay varistor, giữ cầu chì cũ nối tắt","Thay cả varistor đúng mã lẫn cầu chì đúng trị, sau khi đo nguội phần còn lại","Tháo bỏ varistor, thay cầu chì là xong"], ans:2,
+   ex:"Varistor nối tắt khi quá áp kéo cầu chì đứt theo. Phải thay cả hai đúng trị/mã, và kiểm tra nguội cầu diode, tụ lọc trước khi cấp điện thử."}
  ]
 
 };
@@ -2377,7 +2751,7 @@ function bindTerms(container){
     b.querySelector(".chev").textContent = open ? "▴" : "▾";
   });
 }
-["l1","l2","l3","l4"].forEach(function(lesson){
+["l1","l2","l3","l4","l5"].forEach(function(lesson){
   var box = document.querySelector('[data-terms="'+lesson+'"]');
   box.innerHTML = TERMS.filter(function(t){return t.lesson===lesson;}).map(termHTML).join("");
   bindTerms(box);
@@ -2538,6 +2912,7 @@ buildQuiz("l1");
 buildQuiz("l2");
 buildQuiz("l3");
 buildQuiz("l4");
+buildQuiz("l5");
 
 /* ================= TIẾN ĐỘ TRANG CHỦ ================= */
 function refreshProgress(){
@@ -2551,26 +2926,26 @@ function refreshProgress(){
     if(k.indexOf("-p") !== -1){ practiceTotal++; if(store.checks[k]) practiceDone++; }
   });
   var lessonsDone = 0;
-  ["l1","l2","l3","l4"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
+  ["l1","l2","l3","l4","l5"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
   var best = null;
-  ["l1","l2","l3","l4"].forEach(function(l){
+  ["l1","l2","l3","l4","l5"].forEach(function(l){
     if(typeof store.scores[l] === "number" && (best === null || store.scores[l] > best)) best = store.scores[l];
   });
-  document.getElementById("stat-lessons").textContent = lessonsDone + "/4";
+  document.getElementById("stat-lessons").textContent = lessonsDone + "/5";
   document.getElementById("stat-practice").textContent = practiceDone + "/" + practiceTotal;
   document.getElementById("stat-quiz").textContent = best === null ? "—" : best + "/10";
 
   var quizPoints = 0;
-  ["l1","l2","l3","l4"].forEach(function(l){
+  ["l1","l2","l3","l4","l5"].forEach(function(l){
     if(typeof store.scores[l] === "number") quizPoints += Math.min(store.scores[l], 8) / 8;
   });
-  var pct = Math.round(((doneChecks / totalChecks) * 0.6 + (quizPoints / 4) * 0.4) * 100);
+  var pct = Math.round(((doneChecks / totalChecks) * 0.6 + (quizPoints / 5) * 0.4) * 100);
   document.getElementById("home-progress").style.width = pct + "%";
   document.getElementById("home-progress-text").textContent =
     "Đã hoàn thành " + pct + "% giai đoạn 1 · " + doneChecks + "/" + totalChecks + " mục học và thực hành đã tick"
     + (best === null ? " · chưa làm trắc nghiệm" : " · điểm cao nhất " + best + "/10");
 
-  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"],["l4","pill-lesson4"]].forEach(function(pair){
+  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"],["l4","pill-lesson4"],["l5","pill-lesson5"]].forEach(function(pair){
     var pill = document.getElementById(pair[1]);
     var s = store.scores[pair[0]];
     if(typeof s === "number"){
@@ -2748,6 +3123,11 @@ var MINDMAPS = {
     {label:"Vòng màu", desc:"Đen 0 đến trắng 9; vòng 3 hệ số nhân, vòng 4 sai số vàng kim ±5%.", goto:"lesson4", gotoLabel:"Thử đọc màu", key:"l4-p1"},
     {label:"Chia áp", desc:"Vout = Vin × R2 ÷ (R1 + R2); R2 càng lớn Vout càng lớn. Chỉ điện áp thấp.", goto:"lesson4", gotoLabel:"Kéo lab chia áp", key:"l4-p4"},
     {label:"Thay đúng công suất", desc:"Đúng trị ôm, công suất bằng hoặc lớn hơn; nhỏ hơn chạy lâu nóng cháy.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Buổi 5 · Điện trở thực hành", desc:"Sụt áp, đo kiểm trên bo, biến trở, quang trở, nhiệt trở NTC/PTC và varistor chống quá áp.", goto:"lesson5", gotoLabel:"Mở buổi 5", key:"l5-video",
+   children:[
+    {label:"Sụt áp", desc:"Điện trở cản dòng, áp rơi trên nó là sụt áp. LED 12V/3V/20mA cần 450Ω, chọn 470Ω.", goto:"lesson5", gotoLabel:"Xem ví dụ LED", key:"l5-sim"},
+    {label:"Biến trở", desc:"3 chân VCC–out–GND, hai đoạn cộng bằng trị ghi trên thân. Mã 104 = 100kΩ.", goto:"lesson5", gotoLabel:"Kéo biến trở", key:"l5-p3"},
+    {label:"NTC · PTC · Varistor", desc:"NTC nóng giảm trị, PTC nóng tăng trị, varistor quá ngưỡng nối tắt nổ cầu chì bảo vệ mạch.", goto:"lesson5", gotoLabel:"Mở buổi 5"}]},
   {label:"Linh kiện", desc:"Điện trở, tụ điện, diode, transistor, LED — bấm vào bo mạch mẫu để tra tên, nhiệm vụ và cách đo sống/chết.", goto:"dict", gotoLabel:"Tra cứu linh kiện",
    children:[
     {label:"Tụ điện", desc:"Tích và phóng điện tích; tụ nguồn giữ điện lâu sau khi rút điện.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
@@ -2825,6 +3205,28 @@ var MINDMAPS = {
   {label:"Hư hỏng & đoán trị", desc:"Cháy đen đứt hẳn hoặc tăng trị số, rất ít khi giảm. Mất màu thì đoán theo vị trí: chân G MOSFET 10–100Ω.", goto:"lesson4", gotoLabel:"Ôn buổi 4", key:"l4-sim",
    children:[
     {label:"Đo kiểm", desc:"Khó phân biệt chiều thì nhấc một chân đo; thang kΩ không chạm tay hai đầu linh kiện.", goto:"lesson4", gotoLabel:"Làm thực hành", key:"l4-p2"}]}
+ ]},
+ l5: {center:"Buổi 5 · Điện trở thực hành", branches:[
+  {label:"Sụt áp", desc:"Điện trở cản dòng, áp rơi trên điện trở là sụt áp U = I × R. LED nguồn 12V, LED 3V, dòng 20mA = 0,02A: R = 9 ÷ 0,02 = 450Ω, chọn 430Ω hoặc 470Ω.", goto:"lesson5", gotoLabel:"Ôn buổi 5", key:"l5-video",
+   children:[
+    {label:"Nhầm 220Ω / 220kΩ", desc:"220kΩ lớn gấp 1.000 lần: dòng gần như không qua, LED không sáng.", goto:"lesson5", gotoLabel:"Xem cảnh báo"},
+    {label:"Điện trở sứ 5W 22Ω J", desc:"J = sai số ±5%; công suất P = U × I là khả năng chịu nhiệt. Thay đúng ôm, công suất bằng hoặc lớn hơn.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Nhận diện & đo kiểm", desc:"R260 là số vị trí; SMD đen, tụ gốm vàng; dây nối J/0Ω; chụp ảnh phóng to để đọc. Dò đường mạch trước khi tháo linh kiện.", goto:"lesson5", gotoLabel:"Ôn buổi 5", key:"l5-p4",
+   children:[
+    {label:"Vòng màu thực tế", desc:"10Ω, 220Ω, 0,1Ω (bạc kim ×0,01); điện trở cầu chì bếp từ 22Ω thường ≤100Ω; đen không đứng vòng đầu.", goto:"lesson5", gotoLabel:"Làm thực hành", key:"l5-p1"},
+    {label:"Đo đồng hồ kim", desc:"Gọi tên hàng Ω, thang ×1/×10, chập que chỉnh 0Ω, giá trị = số kim × hệ số thang. Đứt kim không lên; 470kΩ chỉ 70 ở ×10k là 700kΩ tăng trị.", goto:"lesson5", gotoLabel:"Ôn cách đo"}]},
+  {label:"Biến trở / chiết áp", desc:"3 chân: 1 VCC, 2 giữa ra out, 3 GND. Hai đoạn cộng bằng trị ghi trên thân (100kΩ = 50+50). Mã 104 = 100kΩ, 101 = 100Ω, 501 = 500Ω.", goto:"lesson5", gotoLabel:"Kéo biến trở", key:"l5-sim",
+   children:[
+    {label:"Dạng thường gặp", desc:"Nút áo chỉnh tua vít, loại to vặn tay, biến trở đôi 6 chân volume hai kênh.", goto:"lesson5", gotoLabel:"Ôn buổi 5"},
+    {label:"Đo & hư hỏng", desc:"Hai chân bìa ra giá trị lớn nhất; bìa–giữa vặn mượt 0 đến max. Hư: mòn than, tăng trị, không về 0Ω.", goto:"lesson5", gotoLabel:"Làm thực hành", key:"l5-p3"}]},
+  {label:"Quang trở", desc:"Trị số thay đổi theo ánh sáng; mạch đèn tự động bật khi tối (đèn đường, đèn ngủ). Đo bằng cách che/mở sáng.", goto:"lesson5", gotoLabel:"Ôn buổi 5", children:[]},
+  {label:"NTC & PTC", desc:"NTC nóng trị giảm, sau cầu chì trước cầu diode/tụ lọc, hạn dòng nạp khởi động (5D15 = 15Ω). PTC nóng trị tăng: khử từ tivi CRT, mồi relay máy hàn/sạc xe điện.", goto:"lesson5", gotoLabel:"Ôn buổi 5",
+   children:[
+    {label:"An toàn đầu vào 220V", desc:"Rút điện, xả tụ trước khi đo. Tuyệt đối không thay NTC bằng dây nối tắt.", goto:"glossary", gotoLabel:"Tra thuật ngữ NTC"}]},
+  {label:"Varistor / MOV", desc:"Phi tuyến theo điện áp: bình thường không dẫn, quá ngưỡng nối tắt nổ cầu chì bảo vệ mạch. 10D471 ngưỡng 470V cho máy 220V; 221 ngưỡng 220V cho máy 100V.", goto:"lesson5", gotoLabel:"Xem ví dụ mẫu",
+   children:[
+    {label:"Đo & thay", desc:"Tốt kim không lên, chập kim lên. Thay cả varistor lẫn cầu chì.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
+  {label:"Công cụ hỗ trợ", desc:"App đọc mã màu điện trở; máy test linh kiện đọc điện trở, tụ, transistor hFE.", goto:"glossary", gotoLabel:"Tra thuật ngữ", children:[]}
  ]}
 };
 var mmBoard = document.getElementById("mm-board");
@@ -4090,6 +4492,9 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
 /* thuật ngữ bấm được ngay trong thân bài */
 (function(){
   var PHRASES = [
+    ["máy test linh kiện", "may-test-linh-kien"], ["điện trở sứ", "dien-tro-su"],
+    ["quang trở", "quang-tro"], ["biến trở", "bien-tro"], ["chiết áp", "bien-tro"],
+    ["varistor", "varistor"], ["sụt áp", "sut-ap"], ["NTC", "ntc"], ["PTC", "ptc"],
     ["điện trở cầu chì", "dien-tro-cau-chi"], ["điện trở dán", "dien-tro-dan-smd"],
     ["hệ số nhân", "he-so-nhan"], ["vòng màu", "vong-mau"], ["sai số", "sai-so"],
     ["công suất điện trở", "cong-suat-dien-tro"], ["chia áp", "chia-ap"],
@@ -4145,7 +4550,7 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
       }
     });
   }
-  ["page-lesson1", "page-lesson2", "page-lesson3", "page-lesson4"].forEach(function(id){
+  ["page-lesson1", "page-lesson2", "page-lesson3", "page-lesson4", "page-lesson5"].forEach(function(id){
     var page = document.getElementById(id);
     if(page) wrapIn(page);
   });
@@ -4772,10 +5177,332 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
   update();
 })();
 
+/* ================= BUỔI 5: LAB BIẾN TRỞ ================= */
+(function(){
+  var slider = document.getElementById("l5-pot");
+  var out = document.getElementById("l5-pot-readout");
+  if(!slider || !out) return;
+  function vn(n, d){ return n.toFixed(d).replace(".", ","); }
+  function update(){
+    var pct = parseFloat(slider.value);            /* 0 = chân giữa sát GND, 100 = sát VCC */
+    var rDown = pct;                                /* kΩ, đoạn chân giữa xuống GND */
+    var rUp = 100 - pct;                            /* kΩ, đoạn VCC xuống chân giữa */
+    var vout = 5 * rDown / 100;
+    var vUp = 5 - vout;
+    document.getElementById("l5-pot-out").textContent = vn(pct, 0) + "%";
+    var x = 262 + (pct / 100) * 156;
+    var dot = document.getElementById("l5-pot-dot");
+    var wiper = document.getElementById("l5-pot-wiper");
+    if(dot) dot.setAttribute("cx", x);
+    if(wiper) wiper.setAttribute("d", "M" + x + " 130 L340 84");
+    var bar1 = document.getElementById("l5-pot-bar1"), bar2 = document.getElementById("l5-pot-bar2");
+    bar1.style.flex = String(Math.max(rUp, 2));
+    bar2.style.flex = String(Math.max(rDown, 2));
+    bar1.textContent = "đoạn trên giữ " + vn(vUp, 1) + "V";
+    bar2.textContent = "áp ra " + vn(vout, 1) + "V";
+    out.className = "readout good";
+    out.innerHTML = '<b class="big">Áp ra chân giữa = ' + vn(vout, 2) + ' V</b>'
+      + "Biến trở 100kΩ chia thành đoạn trên <b>" + vn(rUp, 0) + "kΩ</b> + đoạn dưới <b>" + vn(rDown, 0) + "kΩ</b> = 100kΩ. "
+      + "Áp ra = VCC × đoạn dưới ÷ tổng = 5 × " + vn(rDown, 0) + " ÷ 100 = <b>" + vn(vout, 2) + "V</b>. "
+      + (pct === 0 ? "Vặn hết về phía GND: áp ra 0V."
+        : pct === 100 ? "Vặn hết về phía VCC: áp ra đủ 5V."
+        : pct === 50 ? "Đúng giữa: 50kΩ + 50kΩ, áp ra một nửa nguồn."
+        : "Vặn càng về phía VCC, đoạn dưới càng lớn, áp ra càng cao.");
+  }
+  slider.addEventListener("input", update);
+  update();
+})();
+
+/* ================= NGHE LIÊN TỤC (PLAYLIST) ================= */
+(function(){
+  var TRACKS = [
+    {title:"Buổi 1 — An toàn điện · Đại lượng điện · Định luật Ohm", src:"video/bai-giang-buoi1-an-toan-ohm.mp4"},
+    {title:"Buổi 2 — Đồng hồ kim VOM · Đo điện áp · Đọc thang đo", src:"video/bai-giang-buoi2-dong-ho-vom.mp4"},
+    {title:"Buổi 3 — Đo dòng điện · Cầu chì · Đo điện trở", src:"video/bai-giang-buoi3-do-dong-dien-tro.mp4"},
+    {title:"Buổi 4 — Điện trở: vòng màu, công suất, ghép và chia áp", src:"video/bai-giang-buoi4-dien-tro.mp4"},
+    {title:"Buổi 5 — Điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor", src:"video/bai-giang-buoi5-dien-tro.mp4"}
+  ];
+  var audio = document.getElementById("pl-audio");
+  var listEl = document.getElementById("pl-list");
+  if(!audio || !listEl) return;
+  var titleEl = document.getElementById("pl-title");
+  var statusEl = document.getElementById("pl-status");
+  var playBtn = document.getElementById("pl-play");
+  var seek = document.getElementById("pl-seek");
+  var curEl = document.getElementById("pl-cur");
+  var durEl = document.getElementById("pl-dur");
+  var repeatBtn = document.getElementById("pl-repeat");
+
+  if(!store.listen) store.listen = {};
+  if(!store.listen.pos) store.listen.pos = {};
+  var idx = (typeof store.listen.idx === "number" && TRACKS[store.listen.idx]) ? store.listen.idx : 0;
+  var repeatOne = !!store.listen.repeat;
+  var rate = [1, 1.25, 1.5, 2].indexOf(store.listen.rate) !== -1 ? store.listen.rate : 1;
+  var loaded = -1;          /* bài đã nạp vào thẻ audio */
+  var pendingSeek = null;   /* vị trí nghe dở chờ áp dụng khi có metadata */
+  var seeking = false;
+  var lastSaved = -10;
+
+  function fmtTime(s){
+    if(!isFinite(s) || s < 0) return "--:--";
+    s = Math.floor(s);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var mm = h > 0 && m < 10 ? "0" + m : String(m);
+    var ss = sec < 10 ? "0" + sec : String(sec);
+    return (h > 0 ? h + ":" : "") + mm + ":" + ss;
+  }
+  function saveListen(){ saveStore(store); }
+  function savedPos(i){
+    var p = store.listen.pos[TRACKS[i].src];
+    return (typeof p === "number" && p > 3) ? p : 0;
+  }
+
+  function renderList(){
+    listEl.innerHTML = TRACKS.map(function(t, i){
+      var pos = savedPos(i);
+      var sub = i === idx
+        ? (audio.paused ? "Đang chọn — bấm phát để nghe" : "Đang phát")
+        : (pos ? "Nghe dở tới " + fmtTime(pos) + " — bấm để nghe tiếp" : "Bấm để nghe bài này");
+      var state = i === idx ? (audio.paused ? "▶" : "❚❚") : "▶";
+      return '<button type="button" class="pl-track' + (i === idx ? " active" : "") + '" data-track="' + i + '"'
+        + (i === idx ? ' aria-current="true"' : "") + '>'
+        + '<span class="pl-num">' + (i + 1) + '</span>'
+        + '<span class="pl-t"><b>' + t.title + '</b><span>' + sub + '</span></span>'
+        + '<span class="pl-state" aria-hidden="true">' + state + '</span></button>';
+    }).join("");
+  }
+  function renderControls(){
+    titleEl.textContent = TRACKS[idx].title;
+    playBtn.textContent = audio.paused ? "▶" : "❚❚";
+    playBtn.setAttribute("aria-label", audio.paused ? "Phát" : "Tạm dừng");
+    repeatBtn.textContent = "Lặp 1 bài: " + (repeatOne ? "bật" : "tắt");
+    repeatBtn.setAttribute("aria-pressed", repeatOne ? "true" : "false");
+    repeatBtn.classList.toggle("active", repeatOne);
+    document.querySelectorAll(".pl-rate").forEach(function(b){
+      b.classList.toggle("active", parseFloat(b.getAttribute("data-rate")) === rate);
+    });
+    renderList();
+  }
+  function updateTimes(){
+    curEl.textContent = fmtTime(audio.currentTime || 0);
+    durEl.textContent = fmtTime(audio.duration);
+    if(!seeking && isFinite(audio.duration) && audio.duration > 0){
+      seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+    }
+    if("mediaSession" in navigator && navigator.mediaSession.setPositionState
+       && isFinite(audio.duration) && audio.duration > 0){
+      try{
+        navigator.mediaSession.setPositionState({
+          duration: audio.duration,
+          playbackRate: audio.playbackRate,
+          position: Math.min(audio.currentTime, audio.duration)
+        });
+      }catch(e){}
+    }
+  }
+  function setMediaSession(){
+    if(!("mediaSession" in navigator)) return;
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: TRACKS[idx].title,
+        artist: "Học điện tử cơ bản",
+        album: "Bài giảng buổi 1–5"
+      });
+      navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
+    }catch(e){}
+  }
+  function loadTrack(i, autoplay){
+    idx = i;
+    store.listen.idx = i;
+    saveListen();
+    if(loaded !== i){
+      loaded = i;
+      pendingSeek = savedPos(i) || null;
+      audio.src = TRACKS[i].src;
+      audio.load();
+    }
+    audio.playbackRate = rate;
+    statusEl.textContent = autoplay ? "Đang phát — khóa màn hình để nghe khi làm việc."
+      : "Bấm nút phát lớn ở dưới, hoặc chọn một bài trong danh sách.";
+    renderControls();
+    updateTimes();
+    setMediaSession();
+    if(autoplay) playAudio();
+  }
+  function playAudio(){
+    if(loaded !== idx){ loadTrack(idx, false); }
+    audio.playbackRate = rate;
+    var p = audio.play();
+    if(p && p.catch){
+      p.catch(function(){
+        statusEl.textContent = "Chưa phát được. Bấm nút phát một lần nữa giúp anh nhé.";
+        renderControls();
+      });
+    }
+  }
+  function goNext(auto){
+    if(idx < TRACKS.length - 1){ loadTrack(idx + 1, true); }
+    else if(auto){
+      statusEl.textContent = "Đã nghe hết danh sách buổi 1–5. Bấm phát để nghe lại bài cuối, hoặc chọn bài khác.";
+      renderControls();
+    } else {
+      loadTrack(0, true);
+    }
+  }
+  function goPrev(){
+    if(loaded === idx && audio.currentTime > 3){
+      audio.currentTime = 0;
+      statusEl.textContent = "Nghe lại từ đầu bài này.";
+      updateTimes();
+      return;
+    }
+    loadTrack(idx > 0 ? idx - 1 : TRACKS.length - 1, true);
+  }
+
+  listEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-track]");
+    if(!b) return;
+    var i = parseInt(b.getAttribute("data-track"), 10);
+    if(i === idx && loaded === i){
+      if(audio.paused) playAudio(); else audio.pause();
+    } else {
+      loadTrack(i, true);
+    }
+  });
+  playBtn.addEventListener("click", function(){
+    if(audio.paused) playAudio(); else audio.pause();
+  });
+  document.getElementById("pl-next").addEventListener("click", function(){ goNext(false); });
+  document.getElementById("pl-prev").addEventListener("click", goPrev);
+  repeatBtn.addEventListener("click", function(){
+    repeatOne = !repeatOne;
+    store.listen.repeat = repeatOne;
+    saveListen();
+    statusEl.textContent = repeatOne
+      ? "Đã bật lặp 1 bài: hết bài sẽ phát lại bài đang nghe."
+      : "Đã tắt lặp 1 bài: hết bài tự chuyển bài tiếp theo.";
+    renderControls();
+  });
+  document.querySelectorAll(".pl-rate").forEach(function(b){
+    b.addEventListener("click", function(){
+      rate = parseFloat(b.getAttribute("data-rate"));
+      store.listen.rate = rate;
+      saveListen();
+      audio.playbackRate = rate;
+      renderControls();
+    });
+  });
+  seek.addEventListener("input", function(){
+    seeking = true;
+    if(isFinite(audio.duration) && audio.duration > 0){
+      curEl.textContent = fmtTime((seek.value / 1000) * audio.duration);
+    }
+  });
+  seek.addEventListener("change", function(){
+    seeking = false;
+    if(loaded === idx && isFinite(audio.duration) && audio.duration > 0){
+      audio.currentTime = (seek.value / 1000) * audio.duration;
+      store.listen.pos[TRACKS[idx].src] = audio.currentTime;
+      saveListen();
+    }
+    updateTimes();
+  });
+
+  audio.addEventListener("loadedmetadata", function(){
+    audio.playbackRate = rate;
+    if(pendingSeek !== null && isFinite(audio.duration)
+       && pendingSeek < audio.duration - 5){
+      try{ audio.currentTime = pendingSeek; }catch(e){}
+      statusEl.textContent = audio.paused
+        ? "Nghe tiếp từ " + fmtTime(pendingSeek) + " — bấm phát để nghe."
+        : "Đang nghe tiếp từ " + fmtTime(pendingSeek) + ".";
+    }
+    pendingSeek = null;
+    updateTimes();
+  });
+  audio.addEventListener("play", function(){
+    statusEl.textContent = "Đang phát — khóa màn hình để nghe khi làm việc.";
+    renderControls(); setMediaSession();
+  });
+  audio.addEventListener("pause", function(){
+    if(loaded === idx && audio.currentTime > 3 && !audio.ended){
+      store.listen.pos[TRACKS[idx].src] = audio.currentTime;
+      saveListen();
+    }
+    if(!audio.ended) statusEl.textContent = "Đã tạm dừng tại " + fmtTime(audio.currentTime) + ". Bấm phát để nghe tiếp.";
+    renderControls(); setMediaSession();
+  });
+  audio.addEventListener("timeupdate", function(){
+    updateTimes();
+    if(loaded === idx && Math.abs(audio.currentTime - lastSaved) >= 5){
+      lastSaved = audio.currentTime;
+      store.listen.pos[TRACKS[idx].src] = audio.currentTime;
+      saveListen();
+    }
+  });
+  audio.addEventListener("ended", function(){
+    store.listen.pos[TRACKS[idx].src] = 0;
+    saveListen();
+    if(repeatOne){
+      audio.currentTime = 0;
+      statusEl.textContent = "Lặp lại bài này từ đầu.";
+      playAudio();
+    } else {
+      goNext(true);
+    }
+    renderControls();
+  });
+  audio.addEventListener("error", function(){
+    if(loaded === idx){
+      statusEl.textContent = "Chưa tải được bài này. Kiểm tra mạng rồi bấm phát lại giúp anh nhé.";
+      renderControls();
+    }
+  });
+  window.addEventListener("pagehide", function(){
+    if(loaded === idx && audio.currentTime > 3 && !audio.ended){
+      store.listen.pos[TRACKS[idx].src] = audio.currentTime;
+      saveListen();
+    }
+  });
+
+  if("mediaSession" in navigator && navigator.mediaSession.setActionHandler){
+    var handlers = {
+      play: function(){ playAudio(); },
+      pause: function(){ audio.pause(); },
+      previoustrack: function(){ goPrev(); },
+      nexttrack: function(){ goNext(false); },
+      seekbackward: function(d){
+        var skip = (d && d.seekOffset) || 15;
+        audio.currentTime = Math.max(0, audio.currentTime - skip);
+        updateTimes();
+      },
+      seekforward: function(d){
+        var skip = (d && d.seekOffset) || 15;
+        if(isFinite(audio.duration)){
+          audio.currentTime = Math.min(audio.duration, audio.currentTime + skip);
+        } else {
+          audio.currentTime = audio.currentTime + skip;
+        }
+        updateTimes();
+      }
+    };
+    Object.keys(handlers).forEach(function(action){
+      try{ navigator.mediaSession.setActionHandler(action, handlers[action]); }catch(e){}
+    });
+  }
+
+  /* hiện bài đã chọn lần trước và vị trí nghe dở; chỉ nạp file khi bấm phát */
+  renderControls();
+  updateTimes();
+  setMediaSession();
+  var pos0 = savedPos(idx);
+  if(pos0) statusEl.textContent = "Nghe tiếp từ " + fmtTime(pos0) + " — bấm phát để nghe.";
+})();
+
 /* mở đúng trang theo hash khi tải lại */
 (function(){
   var h = (location.hash || "").replace("#","");
-  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
+  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","lesson5","listen","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
     gotoPage(h);
   }
 })();
