@@ -436,7 +436,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <h1>Học điện tử cơ bản</h1>
     <p>Ôn tập theo từng video của khóa: xem video, hiểu thuật ngữ bằng ví dụ đời thường, thực hành với đồ nghề của mình, rồi làm trắc nghiệm như luyện Tokutei Gino 2.</p>
     <div class="hero-stats">
-      <div class="stat"><b id="stat-lessons">0/5</b>buổi đã học</div>
+      <div class="stat"><b id="stat-lessons">0/6</b>buổi đã học</div>
       <div class="stat"><b id="stat-practice">0/0</b>bài thực hành</div>
       <div class="stat"><b id="stat-quiz">—</b>điểm trắc nghiệm tốt nhất</div>
     </div>
@@ -560,7 +560,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <div class="lesson-num">6</div>
       <div>
         <h3>Tụ điện · Lọc nguồn 310V · Đọc mã · Ghép · Đo kiểm</h3>
-        <p class="meta">Buổi 25/12 · Video bài giảng khoảng __DUR__ phút + xả tụ an toàn, phân loại hóa/phim/gốm, mã 102–106 + trắc nghiệm</p>
+        <p class="meta">Buổi 25/12 · Video bài giảng khoảng 59 phút + xả tụ an toàn, phân loại hóa/phim/gốm, mã 102–106 + trắc nghiệm</p>
       </div>
     </div>
     <div class="foot"><span class="tag">Giai đoạn 2</span><span class="score-pill" id="pill-lesson6">Chưa làm trắc nghiệm</span></div>
@@ -594,7 +594,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
         <button class="bigbtn ghost" data-goto="lesson4">Học buổi 4 · Điện trở</button>
         <button class="bigbtn ghost" data-goto="lesson5">Học buổi 5 · Điện trở thực hành</button>
         <button class="bigbtn ghost" data-goto="lesson6">Học buổi 6 · Tụ điện</button>
-        <button class="bigbtn amber" data-goto="listen">Nghe liên tục buổi 1–5</button>
+        <button class="bigbtn amber" data-goto="listen">Nghe liên tục buổi 1–6</button>
       </div>
     </div>
   </div>
@@ -2230,7 +2230,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <!-- ================= NGHE LIÊN TỤC ================= -->
 <section class="page" id="page-listen">
   <h2 class="sec">Nghe liên tục</h2>
-  <p class="lead">Danh sách 5 video bài giảng buổi 1–5 ở chế độ chỉ nghe. Bấm một bài để nghe bài đó, để yên thì hết bài tự chuyển bài tiếp theo, hoặc bật lặp lại một bài.</p>
+  <p class="lead">Danh sách 6 video bài giảng buổi 1–6 ở chế độ chỉ nghe. Bấm một bài để nghe bài đó, để yên thì hết bài tự chuyển bài tiếp theo, hoặc bật lặp lại một bài.</p>
   <div class="note info"><b>Nghe khi làm việc</b>
   Bấm phát rồi khóa màn hình để nghe khi làm việc. Nếu iPhone dừng phát, mở lại trang và bấm phát tiếp.</div>
 
@@ -3121,7 +3121,7 @@ function refreshProgress(){
   ["l1","l2","l3","l4","l5"].forEach(function(l){
     if(typeof store.scores[l] === "number" && (best === null || store.scores[l] > best)) best = store.scores[l];
   });
-  document.getElementById("stat-lessons").textContent = lessonsDone + "/5";
+  document.getElementById("stat-lessons").textContent = lessonsDone + "/6";
   document.getElementById("stat-practice").textContent = practiceDone + "/" + practiceTotal;
   document.getElementById("stat-quiz").textContent = best === null ? "—" : best + "/10";
 
@@ -5514,7 +5514,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
       navigator.mediaSession.metadata = new MediaMetadata({
         title: TRACKS[idx].title,
         artist: "Học điện tử cơ bản",
-        album: "Bài giảng buổi 1–5"
+        album: "Bài giảng buổi 1–6"
       });
       navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
     }catch(e){}
@@ -5551,7 +5551,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
   function goNext(auto){
     if(idx < TRACKS.length - 1){ loadTrack(idx + 1, true); }
     else if(auto){
-      statusEl.textContent = "Đã nghe hết danh sách buổi 1–5. Bấm phát để nghe lại bài cuối, hoặc chọn bài khác.";
+      statusEl.textContent = "Đã nghe hết danh sách buổi 1–6. Bấm phát để nghe lại bài cuối, hoặc chọn bài khác.";
       renderControls();
     } else {
       loadTrack(0, true);
