@@ -452,6 +452,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button data-page="lesson3">Buổi 3</button>
     <button data-page="lesson4">Buổi 4</button>
     <button data-page="lesson5">Buổi 5</button>
+    <button data-page="lesson6">Buổi 6</button>
     <button data-page="listen">Nghe liên tục</button>
     <button data-page="dict">Tra cứu</button>
     <button data-page="lab">Phòng lab</button>
@@ -488,7 +489,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     </a>
   </div>
   <a class="pro-card" href="#" data-goto="listen" style="margin-bottom:16px">
-    <h3>Nghe liên tục buổi 1–5</h3>
+    <h3>Nghe liên tục buổi 1–6</h3>
     <p>Chọn nghe một bài, nghe nối tiếp hết bài này sang bài kia, hoặc lặp lại một bài — bấm phát rồi khóa màn hình để nghe khi làm việc.</p>
     <span class="go">Mở danh sách nghe →</span>
   </a>
@@ -554,6 +555,17 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <div class="foot"><span class="tag">Giai đoạn 1</span><span class="score-pill" id="pill-lesson5">Chưa làm trắc nghiệm</span></div>
   </a>
 
+  <a class="card lesson-card" href="#" data-goto="lesson6">
+    <div class="head">
+      <div class="lesson-num">6</div>
+      <div>
+        <h3>Tụ điện · Lọc nguồn 310V · Đọc mã · Ghép · Đo kiểm</h3>
+        <p class="meta">Buổi 25/12 · Video bài giảng khoảng __DUR__ phút + xả tụ an toàn, phân loại hóa/phim/gốm, mã 102–106 + trắc nghiệm</p>
+      </div>
+    </div>
+    <div class="foot"><span class="tag">Giai đoạn 2</span><span class="score-pill" id="pill-lesson6">Chưa làm trắc nghiệm</span></div>
+  </a>
+
   <div class="note info"><b>Cách học hiệu quả nhất</b>
   Xem video một lượt không cần hiểu hết. Sau đó thử ngay phần mô phỏng bằng hình (kéo thanh trượt, đổi thang đo, xem kim chạy), chạm vào từng thuật ngữ chưa hiểu, rồi mới thực hành trên breadboard và làm trắc nghiệm — sai câu nào đọc kỹ giải thích câu đó.</div>
 </section>
@@ -571,7 +583,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <p>An toàn điện, các đại lượng điện cơ bản, định luật Ohm, đo kiểm bằng đồng hồ kim VOM và đồng hồ số.</p>
       <div class="kv">
         <div><b>Mục tiêu đạt được</b>Giải thích được điện áp, dòng điện, điện trở bằng lời của mình; tính được V = I × R; đo đúng điện áp DC/AC, đo dòng nối tiếp bằng thang mA, đo điện trở có chỉnh 0Ω và nhớ cực tính ngược; thay cầu chì đúng trị; biết xả tụ và dùng bóng đèn nối tiếp khi thử mạch.</div>
-        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 (21/12) — điện trở: vòng màu, công suất, SMD, ghép và chia áp · Buổi 5 (23/12) — điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor</div>
+        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 (21/12) — điện trở: vòng màu, công suất, SMD, ghép và chia áp · Buổi 5 (23/12) — điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor · Buổi 6 (25/12) — tụ điện: lọc nguồn 310V, phân loại, đọc mã, ghép, đo kiểm</div>
         <div><b>Bài thực hành</b>Đo áp hộp pin 4,5V bằng cả hai đồng hồ; mạch LED + điện trở trên breadboard, đo áp từng linh kiện, đo dòng nối tiếp, chỉnh 0Ω đổi thang, kiểm tra LED bằng cực tính ngược thang Ω; đọc và đo kiểm 5 con điện trở vòng màu, tính điện trở hạn dòng cho LED, đo biến trở.</div>
         <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1, buổi 2, buổi 3, buổi 4 và buổi 5 đều đạt từ 8/10; tick đủ bài thực hành đo áp, đo dòng, đo điện trở, đọc vòng màu và đo kiểm điện trở thực tế.</div>
       </div>
@@ -581,6 +593,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
         <button class="bigbtn ghost" data-goto="lesson3">Học buổi 3</button>
         <button class="bigbtn ghost" data-goto="lesson4">Học buổi 4 · Điện trở</button>
         <button class="bigbtn ghost" data-goto="lesson5">Học buổi 5 · Điện trở thực hành</button>
+        <button class="bigbtn ghost" data-goto="lesson6">Học buổi 6 · Tụ điện</button>
         <button class="bigbtn amber" data-goto="listen">Nghe liên tục buổi 1–5</button>
       </div>
     </div>
@@ -2093,6 +2106,127 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 </section>
 
+<!-- ================= BUỔI 6 ================= -->
+<section class="page" id="page-lesson6">
+  <span class="tag">Giai đoạn 2 · Linh kiện</span><span class="tag amber">Buổi 25/12</span>
+  <h2 class="sec">Buổi 6 — Tụ điện: lọc nguồn 310V, phân loại, đọc mã, ghép và đo kiểm</h2>
+  <p class="lead">Sau điện trở là tụ điện — linh kiện tích điện như một bể nước nhỏ. Buổi này học tụ lọc nguồn giữ khoảng 310V DC sau chỉnh lưu 220V, cách xả tụ an toàn bằng bóng đèn sợi đốt, phân biệt tụ hóa / tụ phim / tụ gốm, đọc mã 102–106 và mã điện áp, ghép nối tiếp / song song, và đo kiểm sống chết bằng đồng hồ kim và đồng hồ số. Video bài giảng dài khoảng 59 phút.</p>
+  <div class="btnrow" aria-label="Bắt đầu học buổi 6">
+    <button type="button" class="bigbtn" data-scroll="l6-video-card">▶ Xem video buổi 6</button>
+  </div>
+
+  <div class="card">
+    <h3>Mục tiêu bài học</h3>
+    <ul>
+      <li>Hiểu tụ điện <b>nạp điện, xả điện</b> như bể nước; tụ lọc nguồn nạp ở đỉnh, xả ở đáy để làm phẳng điện áp thành khoảng <b>310V DC</b> từ điện lưới 220V.</li>
+      <li><b>Xả tụ an toàn</b> bằng bóng đèn sợi đốt và đo lại gần 0V trước khi chạm vào bo; tuyệt đối không chập tua vít.</li>
+      <li>Phân biệt <b>tụ hóa</b> (có cực, µF lớn), <b>tụ phim</b> (không cực, bền, bếp từ/quạt), <b>tụ gốm</b> (nhỏ, pF–nF, lọc nhiễu).</li>
+      <li>Đọc mã <b>102 = 1nF, 104 = 0,1µF, 105 = 1µF, 106 = 10µF</b>; mã điện áp 1H/2A/2E/2G/2J; sai số J/K/M.</li>
+      <li>Ghép tụ <b>song song cộng điện dung</b>, <b>nối tiếp giảm</b> — ngược hẳn điện trở; đo kiểm bằng kim vọt rồi về vô cùng.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="l6-video-card">
+    <h3>1 · Xem video bài giảng buổi 6 (khoảng 59 phút)</h3>
+    <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi6-tu-dien.mp4"></video></div>
+    <p>Đây là bản bài giảng đã lọc: giữ trọn phần giảng chính theo đúng trình tự buổi học, giải thích tỉ mỉ từng bước như dạy người mới, bỏ phần trò chuyện ngoài bài. Anh xem theo mạch: <b>tụ là gì và lọc nguồn 310V → xả tụ an toàn → phân loại hóa/phim/gốm → đơn vị và đọc mã → ghép tụ → đo kiểm và tụ bếp từ</b>. Muốn nghe khi làm việc, mở mục <a href="#" data-goto="listen">Nghe liên tục</a> và chọn buổi 6.</p>
+    <p class="vidlink">Ghi hình gốc của buổi học: <a href="https://youtu.be/d8PS4VCGvsc" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <label class="check" data-check="l6-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 6</b><span>Chú ý ba chỗ dễ sai nhất: rút phích rồi tụ lọc nguồn vẫn còn khoảng 310V; mã 104 là 0,1µF chứ không phải 104pF; ghép tụ song song mới cộng, ngược với điện trở.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>2 · Tụ lọc nguồn và con số 310V</h3>
+    <p>Điện lưới <b>220V AC</b> qua cầu chỉnh lưu thành DC nhấp nhô lên xuống. Tụ lọc nguồn <b>nạp điện ở đỉnh sóng, xả điện ở đáy sóng</b>, lấp chỗ lõm lại thành điện áp gần phẳng. Đỉnh của sóng 220V là:</p>
+    <div class="formula">220 × √2 ≈ 311V<small>Điện áp DC sau tụ lọc nguồn khoảng 310V · vì vậy tụ lọc nguồn thường ghi 400V cho dư an toàn</small></div>
+    <div class="note warn"><b>Nguy hiểm: rút phích chưa hết điện</b>
+    Tụ lọc nguồn giữ khoảng 310V rất lâu sau khi rút điện. Trước khi chạm vào bo: nối <b>bóng đèn sợi đốt</b> vào hai chân tụ, đèn sáng rồi tắt dần là điện đã xả. Sau đó đo lại thang DCV, gần 0V mới chạm tay. <b>Không chập hai chân tụ bằng tua vít</b> — tia lửa lớn, hỏng chân tụ và giật mình gây tai nạn.</div>
+  </div>
+
+  <div class="card">
+    <h3>3 · Ba họ tụ chính</h3>
+    <div class="kv">
+      <div><b>Tụ hóa (electrolytic)</b>Hình trụ vỏ nhôm, <b>có cực +/−</b>, vạch dọc là chân âm. Điện dung lớn hàng µF, lọc nguồn. Phồng đầu, xì, rỉ dung dịch là hỏng. Lắp ngược cực sẽ nổ.</div>
+      <div><b>Tụ phim (film)</b>Hộp nhựa hoặc hình kẹo, <b>không cực</b>, bền và ổn định. Tụ quạt, tụ cộng hưởng bếp từ, tụ lọc nhiễu điện áp cao.</div>
+      <div><b>Tụ gốm (ceramic)</b>Đĩa nhỏ hoặc hạt SMD nâu vàng, <b>không cực</b>, điện dung nhỏ pF–nF, lọc nhiễu tần số cao. Nứt, chập là hỏng.</div>
+    </div>
+    <p>Thay tụ: <b>điện dung bằng trị số cũ, điện áp bằng hoặc cao hơn</b>, tụ hóa đúng cực. Điện áp ghi trên tụ là mức chịu tối đa, không phải điện áp nó tự sinh ra.</p>
+  </div>
+
+  <div class="card">
+    <h3>4 · Đơn vị và đọc mã tụ</h3>
+    <div class="formula">1µF = 1.000nF = 1.000.000pF<small>F (fara) rất lớn nên thực tế dùng µF, nF, pF</small></div>
+    <p>Mã 3 số trên tụ gốm/phim đọc theo <b>pF</b>: hai số đầu là trị số, số thứ ba là <b>hệ số nhân</b> (số số 0 thêm vào).</p>
+    <table class="tbl">
+      <thead><tr><th>Mã</th><th>Cách đọc</th><th>Giá trị</th></tr></thead>
+      <tbody>
+        <tr><td data-h="Mã">102</td><td data-h="Cách đọc">10 thêm hai số 0</td><td data-h="Giá trị">1.000pF = 1nF</td></tr>
+        <tr><td data-h="Mã">103</td><td data-h="Cách đọc">10 thêm ba số 0</td><td data-h="Giá trị">10.000pF = 10nF</td></tr>
+        <tr><td data-h="Mã">104</td><td data-h="Cách đọc">10 thêm bốn số 0</td><td data-h="Giá trị">100.000pF = 0,1µF</td></tr>
+        <tr><td data-h="Mã">105</td><td data-h="Cách đọc">10 thêm năm số 0</td><td data-h="Giá trị">1.000.000pF = 1µF</td></tr>
+        <tr><td data-h="Mã">106</td><td data-h="Cách đọc">10 thêm sáu số 0</td><td data-h="Giá trị">10.000.000pF = 10µF</td></tr>
+        <tr><td data-h="Mã">472</td><td data-h="Cách đọc">47 thêm hai số 0</td><td data-h="Giá trị">4.700pF = 4,7nF</td></tr>
+      </tbody>
+    </table>
+    <h4>Mã điện áp và sai số</h4>
+    <div class="kv">
+      <div><b>1H = 50V · 2A = 100V</b>Mã chữ–số sau mã điện dung, ví dụ 104J100V hoặc 105 2A.</div>
+      <div><b>2E = 250V · 2G = 400V · 2J = 630V</b>Chỉ cần nhớ các mã hay gặp này; gặp mã lạ thì tra bảng.</div>
+      <div><b>J = ±5% · K = ±10% · M = ±20%</b>Sai số điện dung cho phép so với trị ghi.</div>
+      <div><b>Tụ hóa in thẳng</b>Ví dụ 470µF 400V, 1000µF 25V, 105°C là nhiệt độ chịu tối đa, vạch dọc là cực âm.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>5 · Ghép tụ — ngược hẳn điện trở</h3>
+    <div class="kv">
+      <div><b>Song song: cộng lại</b>C = C1 + C2. Ví dụ 100µF // 220µF = <b>320µF</b>. Điện áp chịu bằng con thấp nhất. Dùng để tăng lọc nguồn.</div>
+      <div><b>Nối tiếp: giảm đi</b>1/C = 1/C1 + 1/C2. Hai con 100µF nối tiếp còn <b>50µF</b>. Điện áp chịu tăng lên nhưng phải chú ý chia áp cân bằng.</div>
+    </div>
+    <div class="note info"><b>Câu thần chú</b>
+    Điện trở: nối tiếp cộng, song song giảm. <b>Tụ điện ngược lại: song song cộng, nối tiếp giảm.</b> Ví von bể nước: hai bể đặt cạnh nhau chứa được nhiều hơn; hai bể nối đuôi nhau thì sức chứa bị con nhỏ giới hạn.</div>
+  </div>
+
+  <div class="card">
+    <h3>6 · Đo kiểm tụ</h3>
+    <p><b>Trước khi đo luôn xả tụ</b> bằng bóng đèn sợi đốt. Đo trên mạch thường sai vì linh kiện song song — nhấc một chân tụ ra rồi đo.</p>
+    <h4>Đồng hồ kim, thang Ω</h4>
+    <div class="step"><span class="n">1</span><span class="t"><b>Gọi tên hàng Ω, chọn thang theo điện dung</b>Tụ lớn chọn thang thấp ×1/×10, tụ nhỏ chọn thang cao ×1k/×10k. Chập que chỉnh 0Ω trước.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Tụ tốt: kim vọt lên rồi trả về vô cùng</b>Kim vọt là tụ đang nạp điện từ pin đồng hồ; nạp đầy thì kim về ∞. Đổi hai que đo, kim vọt lại lần nữa.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Đọc bệnh</b>Kim đứng yên ở 0Ω: <b>chập</b>. Kim không nhúc nhích: <b>đứt/khô</b>. Kim không về hết vô cùng: <b>rò điện</b>.</span></div>
+    <h4>Đồng hồ số, thang điện dung</h4>
+    <p>Chuyển thang ký hiệu tụ điện, đọc trực tiếp µF/nF rồi so với trị ghi trên thân, tính cả sai số J/K/M. Lệch quá sai số là tụ đã yếu/hỏng. Tụ phồng đầu, xì, rỉ dung dịch, nóng bất thường thì thay ngay, không cần đo.</p>
+    <div class="note warn"><b>Tụ cộng hưởng bếp từ phải đúng giá trị</b>
+    Tụ cộng hưởng bếp từ thường 0,3µF hoặc 0,33µF điện áp cao. Thay sai giá trị làm sai tần số cộng hưởng: bếp yếu, không nhận nồi, nặng hơn là nổ IGBT. Tụ này thay đúng trị số, đúng loại phim chịu dòng cao.</div>
+  </div>
+
+  <div class="card">
+    <h3>7 · Thuật ngữ buổi 6 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <div data-terms="l6"></div>
+  </div>
+
+  <div class="card">
+    <h3>8 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <label class="check" data-check="l6-p1"><input type="checkbox"><span class="t"><b>Nhận diện 3 con tụ trên bo cũ</b><span>Tìm một tụ hóa, một tụ phim, một tụ gốm: đọc trị số, điện áp, cực tính (nếu có) và ghi ra giấy. Tụ hóa chỉ rõ vạch âm.</span></span></label>
+    <label class="check" data-check="l6-p2"><input type="checkbox"><span class="t"><b>Đọc mã 102, 104, 105, 106 thành tiếng</b><span>Đọc từng mã: hai số đầu, hệ số nhân, ra pF rồi đổi sang nF/µF. Kiểm tra: 102 = 1nF, 104 = 0,1µF, 105 = 1µF, 106 = 10µF.</span></span></label>
+    <label class="check" data-check="l6-p3"><input type="checkbox"><span class="t"><b>Đo một con tụ bằng đồng hồ kim</b><span>Xả tụ trước. Gọi tên hàng Ω, chọn thang theo điện dung, chập que chỉnh 0Ω, quan sát kim vọt rồi về vô cùng; đổi que đo lại. Ghi kết quả tốt/chập/đứt/rò.</span></span></label>
+    <label class="check" data-check="l6-p4"><input type="checkbox"><span class="t"><b>Tính ghép tụ</b><span>100µF song song 220µF bằng bao nhiêu? 100µF nối tiếp 100µF còn bao nhiêu? Viết công thức và đáp án: 320µF và 50µF.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h3>9 · Trắc nghiệm buổi 6 (10 câu)</h3>
+    <div data-quiz="l6"></div>
+  </div>
+
+  <div class="card selfq">
+    <h3>10 · Tự kiểm tra cuối buổi</h3>
+    <details><summary>1. Vì sao tụ lọc nguồn bo 220V lại giữ khoảng 310V?</summary><p>Cầu chỉnh lưu đưa điện áp nhấp nhô, tụ nạp tới đỉnh sóng 220 × √2 ≈ 311V và giữ mức đó, xả bớt ở đáy sóng rồi nạp lại.</p></details>
+    <details><summary>2. Rút phích rồi, chạm vào chân tụ lọc nguồn ngay được không?</summary><p>Không. Tụ còn giữ khoảng 310V. Xả bằng bóng đèn sợi đốt, đo lại gần 0V rồi mới chạm.</p></details>
+    <details><summary>3. Tụ ghi 104J630V đọc thế nào?</summary><p>104 = 100.000pF = 0,1µF; J = sai số ±5%; chịu tối đa 630V.</p></details>
+    <details><summary>4. Đo kim tụ tốt kim chạy ra sao?</summary><p>Kim vọt lên khi tụ nạp điện rồi trả về vô cùng. Đổi que, kim vọt lại. Đứng ở 0Ω là chập, không nhúc nhích là đứt/khô, không về hết là rò.</p></details>
+    <details><summary>5. Ghép hai tụ 100µF song song và nối tiếp, kết quả?</summary><p>Song song cộng: 200µF. Nối tiếp còn một nửa: 50µF. Ngược hẳn điện trở.</p></details>
+  </div>
+</section>
+
 <!-- ================= NGHE LIÊN TỤC ================= -->
 <section class="page" id="page-listen">
   <h2 class="sec">Nghe liên tục</h2>
@@ -2305,6 +2439,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button type="button" data-mm="l3" aria-pressed="false">Buổi 3</button>
     <button type="button" data-mm="l4" aria-pressed="false">Buổi 4</button>
     <button type="button" data-mm="l5" aria-pressed="false">Buổi 5</button>
+    <button type="button" data-mm="l6" aria-pressed="false">Buổi 6</button>
   </div>
   <div class="legendrow"><span><i style="background:var(--amber)"></i>Chủ đề trung tâm</span><span><i style="background:var(--navy)"></i>Nhánh lớn — chạm để mở</span><span><i style="background:var(--green-soft);border-color:var(--green)"></i>Đã học / đã thực hành</span><span><i style="background:var(--panel);border-color:var(--blue)"></i>Ý con — chạm để đọc</span></div>
   <div class="mm-board" id="mm-board"></div>
@@ -2316,7 +2451,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <section class="page" id="page-glossary">
   <h2 class="sec">Tra thuật ngữ toàn khóa</h2>
   <p class="lead">Gõ để tìm, chạm vào thuật ngữ để xem giải thích bằng ví dụ đời thường. Danh sách sẽ dài thêm theo từng buổi học.</p>
-  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button><button type="button" class="chipbtn" data-filter="l4">Buổi 4 · Điện trở</button><button type="button" class="chipbtn" data-filter="l5">Buổi 5 · Điện trở thực hành</button></div>
+  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button><button type="button" class="chipbtn" data-filter="l4">Buổi 4 · Điện trở</button><button type="button" class="chipbtn" data-filter="l5">Buổi 5 · Điện trở thực hành</button><button type="button" class="chipbtn" data-filter="l6">Buổi 6 · Tụ điện</button></div>
   <input class="search" id="glossary-search" type="search" placeholder="Tìm thuật ngữ… ví dụ: tụ điện, Ohm, biến áp" aria-label="Tìm thuật ngữ">
   <div id="glossary-list"></div>
   <p id="glossary-empty" style="display:none;color:var(--muted)">Không tìm thấy thuật ngữ này. Thử gõ ngắn hơn, ví dụ "tụ" hoặc "dòng".</p>
@@ -2531,6 +2666,28 @@ var TERMS = [
  {id:"may-test-linh-kien", lesson:"l5", name:"Máy test linh kiện", en:"Component tester",
   def:"Máy cầm tay cắm linh kiện vào là tự nhận diện và đọc thông số: điện trở, tụ điện, transistor kèm hệ số khuếch đại hFE. Tiện khi phân loại linh kiện tháo từ bo cũ; app đọc mã màu trên điện thoại cũng hỗ trợ đối chiếu vòng màu.",
   like:"Như máy quét mã vạch của linh kiện: cắm vào là hiện tên và thông số, khỏi đoán."}
+,
+ {id:"tu-hoa", lesson:"l6", name:"Tụ hóa", en:"Electrolytic capacitor · có cực +/−",
+  def:"Tụ hình trụ vỏ nhôm, điện dung lớn hàng µF, dùng lọc nguồn. Vạch dọc trên thân là cực âm. Phồng đầu, xì, rỉ dung dịch là hỏng; lắp ngược cực sẽ nổ.",
+  like:"Như bể nước lớn có van một chiều: lắp đúng chiều mới chứa được, ngược chiều là bục."},
+ {id:"tu-phim", lesson:"l6", name:"Tụ phim", en:"Film capacitor · không cực",
+  def:"Tụ màng nhựa hộp hoặc hình kẹo, không phân cực, bền và ổn định. Dùng làm tụ quạt, tụ cộng hưởng bếp từ, lọc nhiễu điện áp cao.",
+  like:"Như bình chứa bằng nhựa cứng: bền, chịu áp cao, không kén chiều lắp."},
+ {id:"tu-gom", lesson:"l6", name:"Tụ gốm", en:"Ceramic capacitor · pF–nF",
+  def:"Tụ đĩa nhỏ hoặc hạt SMD nâu vàng, không cực, điện dung nhỏ pF đến nF, lọc nhiễu tần số cao. Mã 104 = 0,1µF.",
+  like:"Như cốc nước nhỏ: chứa ít nhưng rót nhanh, hợp việc lọc nhiễu nhanh."},
+ {id:"dien-dung", lesson:"l6", name:"Điện dung", en:"Capacitance · ký hiệu C · F, µF, nF, pF",
+  def:"Khả năng chứa điện tích của tụ. 1µF = 1.000nF = 1.000.000pF. Mã 3 số đọc theo pF: 102 = 1nF, 104 = 0,1µF, 105 = 1µF, 106 = 10µF.",
+  like:"Như dung tích của bể nước: bể càng to chứa càng nhiều."},
+ {id:"tu-loc-nguon", lesson:"l6", name:"Tụ lọc nguồn 310V", en:"Bulk capacitor · 220V AC → ~310V DC",
+  def:"Tụ hóa lớn sau cầu chỉnh lưu: nạp ở đỉnh sóng 220 × √2 ≈ 311V, xả ở đáy sóng, làm phẳng thành khoảng 310V DC. Rút phích vẫn còn điện, phải xả bằng bóng đèn sợi đốt.",
+  like:"Như bể nước đệm sau máy bơm: bơm chạy giật cục mà nước ra vẫn đều."},
+ {id:"ghep-tu", lesson:"l6", name:"Ghép tụ", en:"Series / parallel capacitors",
+  def:"Song song điện dung cộng lại C = C1 + C2, áp chịu bằng con thấp nhất. Nối tiếp 1/C = 1/C1 + 1/C2, hai con bằng nhau còn một nửa. Ngược hẳn điện trở.",
+  like:"Hai bể cạnh nhau chứa nhiều hơn; hai bể nối đuôi bị con nhỏ giới hạn."},
+ {id:"tu-cong-huong", lesson:"l6", name:"Tụ cộng hưởng bếp từ", en:"Resonant capacitor · 0,3–0,33µF",
+  def:"Tụ phim điện áp cao chạy cùng cuộn dây bếp từ tạo dao động cộng hưởng. Phải thay đúng giá trị: sai trị làm bếp yếu, không nhận nồi, có thể nổ IGBT.",
+  like:"Như dây đàn: sai độ căng là sai nốt, cả cây đàn kêu lệch."}
 
 ];
 
@@ -2694,6 +2851,39 @@ var QUIZZES = {
   {q:"Cầu chì đứt, varistor đo thấy đã chập. Cách sửa đúng là:",
    opts:["Chỉ thay cầu chì lớn hơn","Chỉ thay varistor, giữ cầu chì cũ nối tắt","Thay cả varistor đúng mã lẫn cầu chì đúng trị, sau khi đo nguội phần còn lại","Tháo bỏ varistor, thay cầu chì là xong"], ans:2,
    ex:"Varistor nối tắt khi quá áp kéo cầu chì đứt theo. Phải thay cả hai đúng trị/mã, và kiểm tra nguội cầu diode, tụ lọc trước khi cấp điện thử."}
+ ]
+,
+ l6: [
+  {q:"Tụ lọc nguồn sau cầu chỉnh lưu điện lưới 220V giữ khoảng bao nhiêu vôn DC?",
+   opts:["220V","Khoảng 310V","110V","24V"], ans:1,
+   ex:"Tụ nạp tới đỉnh sóng: 220 × √2 ≈ 311V, nên DC sau lọc khoảng 310V. Vì vậy tụ lọc nguồn thường ghi 400V."},
+  {q:"Rút phích điện rồi, trước khi chạm vào chân tụ lọc nguồn phải làm gì?",
+   opts:["Chập hai chân tụ bằng tua vít cho nhanh","Xả tụ bằng bóng đèn sợi đốt rồi đo lại gần 0V","Thổi cho nguội rồi chạm","Không cần làm gì, rút phích là hết điện"], ans:1,
+   ex:"Tụ giữ khoảng 310V lâu sau khi rút điện. Xả bằng bóng đèn sợi đốt, đo lại thang DCV gần 0V mới chạm. Chập tua vít gây tia lửa và hỏng chân tụ."},
+  {q:"Tụ hóa nhận diện bằng dấu hiệu nào?",
+   opts:["Đĩa nhỏ màu nâu, không cực","Hình trụ vỏ nhôm, có vạch dọc chỉ cực âm","Hộp nhựa vuông, mã 104","Miếng đen SMD in mã số"], ans:1,
+   ex:"Tụ hóa hình trụ, có cực +/−, vạch dọc là chân âm, điện dung lớn hàng µF. Lắp ngược cực sẽ nổ."},
+  {q:"Mã 104 trên tụ gốm nghĩa là bao nhiêu?",
+   opts:["104pF","104µF","0,1µF","10µF"], ans:2,
+   ex:"Mã đọc theo pF: 10 thêm bốn số 0 = 100.000pF = 0,1µF. Số thứ ba là hệ số nhân."},
+  {q:"Mã 105 và 106 lần lượt là:",
+   opts:["1µF và 10µF","105pF và 106pF","10µF và 100µF","1nF và 10nF"], ans:0,
+   ex:"105 = 1.000.000pF = 1µF. 106 = 10.000.000pF = 10µF."},
+  {q:"Tụ ghi 2J và sai số K nghĩa là gì?",
+   opts:["Chịu 630V, sai số ±10%","Chịu 250V, sai số ±5%","Điện dung 2µF, sai số ±20%","Chịu 100V, sai số ±10%"], ans:0,
+   ex:"Mã điện áp: 1H = 50V, 2A = 100V, 2E = 250V, 2G = 400V, 2J = 630V. Sai số J = ±5%, K = ±10%, M = ±20%."},
+  {q:"Hai tụ 100µF và 220µF ghép song song được bao nhiêu?",
+   opts:["69µF","320µF","120µF","220µF"], ans:1,
+   ex:"Song song điện dung cộng lại: 100 + 220 = 320µF. Điện áp chịu bằng con thấp nhất."},
+  {q:"Hai tụ 100µF ghép nối tiếp còn bao nhiêu?",
+   opts:["200µF","100µF","50µF","0µF"], ans:2,
+   ex:"Nối tiếp 1/C = 1/100 + 1/100 nên C = 50µF, còn một nửa. Ghép tụ ngược hẳn điện trở."},
+  {q:"Đo tụ bằng đồng hồ kim thang Ω, tụ tốt kim chạy thế nào?",
+   opts:["Đứng yên ở 0Ω","Vọt lên rồi trả về vô cùng, đổi que vọt lại","Không nhúc nhích","Chỉ đúng trị số µF"], ans:1,
+   ex:"Kim vọt là tụ nạp điện, nạp đầy kim về ∞. Đứng ở 0Ω là chập, không nhúc nhích là đứt/khô, không về hết là rò."},
+  {q:"Nhận định nào sau đây về tụ cộng hưởng bếp từ là KHÔNG đúng?", neg:true,
+   opts:["Thường là tụ phim 0,3–0,33µF điện áp cao","Thay sai giá trị làm sai tần số cộng hưởng","Thay con nào cũng được miễn vừa chân","Sai trị có thể làm bếp yếu, không nhận nồi, nổ IGBT"], ans:2,
+   ex:"Đây là câu phủ định — đáp án cần chọn là điều KHÔNG đúng. Tụ cộng hưởng phải thay đúng giá trị và đúng loại phim chịu dòng cao."}
  ]
 
 };
@@ -2945,7 +3135,7 @@ function refreshProgress(){
     "Đã hoàn thành " + pct + "% giai đoạn 1 · " + doneChecks + "/" + totalChecks + " mục học và thực hành đã tick"
     + (best === null ? " · chưa làm trắc nghiệm" : " · điểm cao nhất " + best + "/10");
 
-  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"],["l4","pill-lesson4"],["l5","pill-lesson5"]].forEach(function(pair){
+  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"],["l4","pill-lesson4"],["l5","pill-lesson5"],["l6","pill-lesson6"]].forEach(function(pair){
     var pill = document.getElementById(pair[1]);
     var s = store.scores[pair[0]];
     if(typeof s === "number"){
@@ -3128,6 +3318,11 @@ var MINDMAPS = {
     {label:"Sụt áp", desc:"Điện trở cản dòng, áp rơi trên nó là sụt áp. LED 12V/3V/20mA cần 450Ω, chọn 470Ω.", goto:"lesson5", gotoLabel:"Xem ví dụ LED", key:"l5-sim"},
     {label:"Biến trở", desc:"3 chân VCC–out–GND, hai đoạn cộng bằng trị ghi trên thân. Mã 104 = 100kΩ.", goto:"lesson5", gotoLabel:"Kéo biến trở", key:"l5-p3"},
     {label:"NTC · PTC · Varistor", desc:"NTC nóng giảm trị, PTC nóng tăng trị, varistor quá ngưỡng nối tắt nổ cầu chì bảo vệ mạch.", goto:"lesson5", gotoLabel:"Mở buổi 5"}]},
+  {label:"Buổi 6 · Tụ điện", desc:"Lọc nguồn 310V, xả tụ an toàn, phân loại hóa/phim/gốm, đọc mã 102–106, ghép và đo kiểm.", goto:"lesson6", gotoLabel:"Mở buổi 6", key:"l6-video",
+   children:[
+    {label:"Xả tụ bằng bóng đèn", desc:"Rút phích tụ vẫn còn ~310V: xả bằng bóng đèn sợi đốt, đo lại gần 0V mới chạm.", goto:"lesson6", gotoLabel:"Xem an toàn", key:"l6-p3"},
+    {label:"Đọc mã 104", desc:"104 = 0,1µF; 105 = 1µF; 106 = 10µF. Mã áp 2J = 630V, sai số K = ±10%.", goto:"lesson6", gotoLabel:"Luyện đọc mã", key:"l6-p2"},
+    {label:"Ghép ngược điện trở", desc:"Tụ song song cộng, nối tiếp giảm. 100 // 220 = 320µF; 100 nối tiếp 100 = 50µF.", goto:"lesson6", gotoLabel:"Tính ghép tụ", key:"l6-p4"}]},
   {label:"Linh kiện", desc:"Điện trở, tụ điện, diode, transistor, LED — bấm vào bo mạch mẫu để tra tên, nhiệm vụ và cách đo sống/chết.", goto:"dict", gotoLabel:"Tra cứu linh kiện",
    children:[
     {label:"Tụ điện", desc:"Tích và phóng điện tích; tụ nguồn giữ điện lâu sau khi rút điện.", goto:"glossary", gotoLabel:"Tra thuật ngữ"},
@@ -3227,6 +3422,18 @@ var MINDMAPS = {
    children:[
     {label:"Đo & thay", desc:"Tốt kim không lên, chập kim lên. Thay cả varistor lẫn cầu chì.", goto:"glossary", gotoLabel:"Tra thuật ngữ"}]},
   {label:"Công cụ hỗ trợ", desc:"App đọc mã màu điện trở; máy test linh kiện đọc điện trở, tụ, transistor hFE.", goto:"glossary", gotoLabel:"Tra thuật ngữ", children:[]}
+ ]},
+ l6: {center:"Buổi 6 · Tụ điện", branches:[
+  {label:"Tụ là bể nước", desc:"Nạp điện, xả điện; chặn DC, cho AC qua ở mức cơ bản. Lọc nguồn nạp ở đỉnh, xả ở đáy thành ~310V DC.", goto:"lesson6", gotoLabel:"Ôn buổi 6", key:"l6-video",
+   children:[
+    {label:"220 × √2 ≈ 311V", desc:"Đỉnh sóng điện lưới 220V; tụ lọc nguồn ghi 400V cho dư an toàn.", goto:"lesson6", gotoLabel:"Xem con số 310V"}]},
+  {label:"An toàn xả tụ", desc:"Rút phích vẫn còn ~310V. Xả bằng bóng đèn sợi đốt sáng rồi tắt, đo lại gần 0V. Cấm chập tua vít.", goto:"lesson6", gotoLabel:"Xem an toàn", key:"l6-p3", children:[]},
+  {label:"Ba họ tụ", desc:"Hóa: trụ, có cực, µF lớn, lọc nguồn. Phim: hộp/kẹo, không cực, quạt/bếp từ. Gốm: đĩa/SMD nhỏ, pF–nF, lọc nhiễu.", goto:"lesson6", gotoLabel:"Nhận diện tụ", key:"l6-p1", children:[]},
+  {label:"Đơn vị & đọc mã", desc:"1µF = 1.000nF = 1.000.000pF. 102 = 1nF, 104 = 0,1µF, 105 = 1µF, 106 = 10µF. Áp 1H/2A/2E/2G/2J = 50/100/250/400/630V. Sai số J/K/M = ±5/10/20%.", goto:"lesson6", gotoLabel:"Luyện đọc mã", key:"l6-p2", children:[]},
+  {label:"Ghép tụ", desc:"Song song cộng C = C1 + C2, áp chịu bằng con thấp nhất. Nối tiếp 1/C = 1/C1 + 1/C2. Ngược hẳn điện trở.", goto:"lesson6", gotoLabel:"Tính ghép tụ", key:"l6-p4", children:[]},
+  {label:"Đo kiểm", desc:"Kim thang Ω: tốt vọt rồi về ∞, chập đứng 0Ω, đứt không nhúc nhích, rò không về hết. Số: thang điện dung so trị ghi. Nhấc một chân khi đo trên mạch.", goto:"lesson6", gotoLabel:"Đo thử tụ", key:"l6-p3",
+   children:[
+    {label:"Tụ bếp từ đúng trị", desc:"Cộng hưởng 0,3/0,33µF phải đúng giá trị, sai trị bếp yếu/không nhận nồi/nổ IGBT.", goto:"lesson6", gotoLabel:"Xem cảnh báo"}]}
  ]}
 };
 var mmBoard = document.getElementById("mm-board");
@@ -4550,7 +4757,7 @@ document.querySelectorAll("[data-quick]").forEach(function(box){
       }
     });
   }
-  ["page-lesson1", "page-lesson2", "page-lesson3", "page-lesson4", "page-lesson5"].forEach(function(id){
+  ["page-lesson1", "page-lesson2", "page-lesson3", "page-lesson4", "page-lesson5", "page-lesson6"].forEach(function(id){
     var page = document.getElementById(id);
     if(page) wrapIn(page);
   });
@@ -5220,7 +5427,8 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
     {title:"Buổi 2 — Đồng hồ kim VOM · Đo điện áp · Đọc thang đo", src:"video/bai-giang-buoi2-dong-ho-vom.mp4"},
     {title:"Buổi 3 — Đo dòng điện · Cầu chì · Đo điện trở", src:"video/bai-giang-buoi3-do-dong-dien-tro.mp4"},
     {title:"Buổi 4 — Điện trở: vòng màu, công suất, ghép và chia áp", src:"video/bai-giang-buoi4-dien-tro.mp4"},
-    {title:"Buổi 5 — Điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor", src:"video/bai-giang-buoi5-dien-tro.mp4"}
+    {title:"Buổi 5 — Điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor", src:"video/bai-giang-buoi5-dien-tro.mp4"},
+    {title:"Buổi 6 — Tụ điện: lọc nguồn 310V, phân loại, đọc mã, ghép, đo kiểm", src:"video/bai-giang-buoi6-tu-dien.mp4"}
   ];
   var audio = document.getElementById("pl-audio");
   var listEl = document.getElementById("pl-list");
@@ -5502,7 +5710,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
 /* mở đúng trang theo hash khi tải lại */
 (function(){
   var h = (location.hash || "").replace("#","");
-  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","lesson5","listen","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
+  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","lesson5","lesson6","listen","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
     gotoPage(h);
   }
 })();
