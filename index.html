@@ -436,7 +436,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <h1>Học điện tử cơ bản</h1>
     <p>Ôn tập theo từng video của khóa: xem video, hiểu thuật ngữ bằng ví dụ đời thường, thực hành với đồ nghề của mình, rồi làm trắc nghiệm như luyện Tokutei Gino 2.</p>
     <div class="hero-stats">
-      <div class="stat"><b id="stat-lessons">0/6</b>buổi đã học</div>
+      <div class="stat"><b id="stat-lessons">0/7</b>buổi đã học</div>
       <div class="stat"><b id="stat-practice">0/0</b>bài thực hành</div>
       <div class="stat"><b id="stat-quiz">—</b>điểm trắc nghiệm tốt nhất</div>
     </div>
@@ -607,7 +607,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
         <button class="bigbtn ghost" data-goto="lesson5">Học buổi 5 · Điện trở thực hành</button>
         <button class="bigbtn ghost" data-goto="lesson6">Học buổi 6 · Tụ điện</button>
         <button class="bigbtn ghost" data-goto="lesson7">Học buổi 7 · Cuộn dây</button>
-        <button class="bigbtn amber" data-goto="listen">Nghe liên tục buổi 1–6</button>
+        <button class="bigbtn amber" data-goto="listen">Nghe liên tục buổi 1–7</button>
       </div>
     </div>
   </div>
@@ -2387,7 +2387,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <!-- ================= NGHE LIÊN TỤC ================= -->
 <section class="page" id="page-listen">
   <h2 class="sec">Nghe liên tục</h2>
-  <p class="lead">Danh sách 6 video bài giảng buổi 1–6 ở chế độ chỉ nghe. Bấm một bài để nghe bài đó, để yên thì hết bài tự chuyển bài tiếp theo, hoặc bật lặp lại một bài.</p>
+  <p class="lead">Danh sách 7 video bài giảng buổi 1–7 ở chế độ chỉ nghe. Bấm một bài để nghe bài đó, để yên thì hết bài tự chuyển bài tiếp theo, hoặc bật lặp lại một bài.</p>
   <div class="note info"><b>Nghe khi làm việc</b>
   Bấm phát rồi khóa màn hình để nghe khi làm việc. Nếu iPhone dừng phát, mở lại trang và bấm phát tiếp.</div>
 
@@ -3158,8 +3158,8 @@ function bindTerms(container){
     b.querySelector(".chev").textContent = open ? "▴" : "▾";
   });
 }
-["l1","l2","l3","l4","l5"].forEach(function(lesson){
-  var box = document.querySelector('[data-terms="'+lesson+'"]');
+document.querySelectorAll("[data-terms]").forEach(function(box){
+  var lesson = box.getAttribute("data-terms");
   box.innerHTML = TERMS.filter(function(t){return t.lesson===lesson;}).map(termHTML).join("");
   bindTerms(box);
 });
@@ -3315,11 +3315,9 @@ function buildQuiz(lesson){
 
   render();
 }
-buildQuiz("l1");
-buildQuiz("l2");
-buildQuiz("l3");
-buildQuiz("l4");
-buildQuiz("l5");
+Object.keys(QUIZZES).forEach(function(lesson){
+  if(document.querySelector('[data-quiz="'+lesson+'"]')) buildQuiz(lesson);
+});
 
 /* ================= TIẾN ĐỘ TRANG CHỦ ================= */
 function refreshProgress(){
@@ -3333,12 +3331,12 @@ function refreshProgress(){
     if(k.indexOf("-p") !== -1){ practiceTotal++; if(store.checks[k]) practiceDone++; }
   });
   var lessonsDone = 0;
-  ["l1","l2","l3","l4","l5"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
+  ["l1","l2","l3","l4","l5","l6","l7"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
   var best = null;
-  ["l1","l2","l3","l4","l5"].forEach(function(l){
+  ["l1","l2","l3","l4","l5","l6","l7"].forEach(function(l){
     if(typeof store.scores[l] === "number" && (best === null || store.scores[l] > best)) best = store.scores[l];
   });
-  document.getElementById("stat-lessons").textContent = lessonsDone + "/6";
+  document.getElementById("stat-lessons").textContent = lessonsDone + "/7";
   document.getElementById("stat-practice").textContent = practiceDone + "/" + practiceTotal;
   document.getElementById("stat-quiz").textContent = best === null ? "—" : best + "/10";
 
@@ -5741,7 +5739,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
       navigator.mediaSession.metadata = new MediaMetadata({
         title: TRACKS[idx].title,
         artist: "Học điện tử cơ bản",
-        album: "Bài giảng buổi 1–6"
+        album: "Bài giảng buổi 1–7"
       });
       navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
     }catch(e){}
@@ -5778,7 +5776,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
   function goNext(auto){
     if(idx < TRACKS.length - 1){ loadTrack(idx + 1, true); }
     else if(auto){
-      statusEl.textContent = "Đã nghe hết danh sách buổi 1–6. Bấm phát để nghe lại bài cuối, hoặc chọn bài khác.";
+      statusEl.textContent = "Đã nghe hết danh sách buổi 1–7. Bấm phát để nghe lại bài cuối, hoặc chọn bài khác.";
       renderControls();
     } else {
       loadTrack(0, true);
@@ -5937,7 +5935,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
 /* mở đúng trang theo hash khi tải lại */
 (function(){
   var h = (location.hash || "").replace("#","");
-  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","lesson5","lesson6","listen","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
+  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","lesson5","lesson6","lesson7","listen","dict","lab","mindmap","glossary","books","tools"].indexOf(h) !== -1 && h !== "home"){
     gotoPage(h);
   }
 })();
