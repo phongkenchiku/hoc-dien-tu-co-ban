@@ -426,9 +426,39 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 .pl-track .pl-state{flex:0 0 auto;font-weight:800;color:var(--blue);font-size:20px}
 .pl-track.active{border-color:var(--amber);background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
 .pl-track.active .pl-num{background:var(--amber);color:#2a1d00}
+
+/* ---------- trình phát nghe cố định (không nằm trong section nào) ---------- */
+#mini-player{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:200;
+  max-width:860px;margin:0 auto;background:var(--navy);color:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.35);
+  padding:10px 12px;display:none;align-items:center;gap:10px}
+#mini-player.show{display:flex}
+#mini-player .mp-title{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini-player .mp-title small{display:block;font-weight:500;color:#bcd6ec;font-size:13px}
+#mini-player button{flex:0 0 auto;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;
+  font:inherit;font-weight:800;min-width:48px;min-height:48px;padding:0 12px;cursor:pointer}
+#mini-player #mp-play{background:var(--amber);color:#2a1d00;font-size:20px;min-width:56px}
+body.mp-on{padding-bottom:110px}
+.kh-play{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;border:0;border-radius:14px;
+  background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:13px 16px;cursor:pointer;text-align:left}
+.kh-play .kh-ic{flex:0 0 auto;width:42px;height:42px;border-radius:999px;background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;font-size:19px}
+.kh-play .kh-state{flex:1;min-width:0}
+.kh-play .kh-state small{display:block;font-weight:500;font-size:14px;opacity:.88}
+.kh-play.playing{background:var(--green)}
+.kh-seek{width:100%;margin-top:10px;accent-color:var(--blue);min-height:32px}
 </style>
 </head>
 <body>
+<!-- Trình phát duy nhất, nằm ngoài mọi section: chuyển mục/bấm thuật ngữ/tick/cuộn đều không ẩn hay thay thế thẻ này nên tiếng không tắt -->
+<audio id="global-audio" preload="metadata" playsinline></audio>
+<div id="mini-player" role="region" aria-label="Đang nghe">
+  <button type="button" id="mp-back" aria-label="Lùi 15 giây">−15s</button>
+  <button type="button" id="mp-play" aria-label="Tạm dừng">❚❚</button>
+  <div class="mp-title"><span id="mp-name">Đang nghe</span><small id="mp-time">0:00</small></div>
+  <button type="button" id="mp-fwd" aria-label="Tiến 15 giây">+15s</button>
+  <button type="button" id="mp-close" aria-label="Dừng nghe và đóng thanh phát">✕</button>
+</div>
 
 <header class="hero">
   <div class="wrap">
@@ -454,6 +484,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button data-page="lesson5">Buổi 5</button>
     <button data-page="lesson6">Buổi 6</button>
     <button data-page="lesson7">Buổi 7</button>
+    <button data-page="lesson8">Buổi 8</button>
     <button data-page="listen">Nghe liên tục</button>
     <button data-page="dict">Tra cứu</button>
     <button data-page="lab">Phòng lab</button>
@@ -491,7 +522,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     </a>
   </div>
   <a class="pro-card" href="#" data-goto="listen" style="margin-bottom:16px">
-    <h3>Nghe liên tục buổi 1–7</h3>
+    <h3>Nghe liên tục buổi 1–8</h3>
     <p>Chọn nghe một bài, nghe nối tiếp hết bài này sang bài kia, hoặc lặp lại một bài — bấm phát rồi khóa màn hình để nghe khi làm việc.</p>
     <span class="go">Mở danh sách nghe →</span>
   </a>
@@ -584,6 +615,17 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <div class="foot"><span class="tag">Giai đoạn 2</span><span class="score-pill" id="pill-lesson7">Chưa làm trắc nghiệm</span></div>
   </a>
 
+  <a class="card lesson-card" href="#" data-goto="lesson8">
+    <div class="head">
+      <div class="lesson-num">8</div>
+      <div>
+        <h3>Diode · Chỉnh lưu · Zener · LED</h3>
+        <p class="meta">Buổi 30/12 · Video bài giảng khoảng 40 phút + van một chiều, đo diode đồng hồ kim, cầu 4 diode ra 310V + trắc nghiệm</p>
+      </div>
+    </div>
+    <div class="foot"><span class="tag">Giai đoạn 2</span><span class="score-pill" id="pill-lesson8">Chưa làm trắc nghiệm</span></div>
+  </a>
+
   <div class="note info"><b>Cách học hiệu quả nhất</b>
   Xem video một lượt không cần hiểu hết. Sau đó thử ngay phần mô phỏng bằng hình (kéo thanh trượt, đổi thang đo, xem kim chạy), chạm vào từng thuật ngữ chưa hiểu, rồi mới thực hành trên breadboard và làm trắc nghiệm — sai câu nào đọc kỹ giải thích câu đó.</div>
 </section>
@@ -601,7 +643,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <p>An toàn điện, các đại lượng điện cơ bản, định luật Ohm, đo kiểm bằng đồng hồ kim VOM và đồng hồ số.</p>
       <div class="kv">
         <div><b>Mục tiêu đạt được</b>Giải thích được điện áp, dòng điện, điện trở bằng lời của mình; tính được V = I × R; đo đúng điện áp DC/AC, đo dòng nối tiếp bằng thang mA, đo điện trở có chỉnh 0Ω và nhớ cực tính ngược; thay cầu chì đúng trị; biết xả tụ và dùng bóng đèn nối tiếp khi thử mạch.</div>
-        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 (21/12) — điện trở: vòng màu, công suất, SMD, ghép và chia áp · Buổi 5 (23/12) — điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor · Buổi 6 (25/12) — tụ điện: lọc nguồn 310V, phân loại, đọc mã, ghép, đo kiểm · Buổi 7 (28/12) — cuộn dây, máy biến áp, rơ le, biến áp xung</div>
+        <div><b>Buổi học</b>Buổi 1 (14/12) · Buổi 2 (16/12) · Buổi 3 (18/12) · Buổi 4 (21/12) — điện trở: vòng màu, công suất, SMD, ghép và chia áp · Buổi 5 (23/12) — điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor · Buổi 6 (25/12) — tụ điện: lọc nguồn 310V, phân loại, đọc mã, ghép, đo kiểm · Buổi 7 (28/12) — cuộn dây, máy biến áp, rơ le, biến áp xung · Buổi 8 (30/12) — diode, chỉnh lưu, Zener, LED</div>
         <div><b>Bài thực hành</b>Đo áp hộp pin 4,5V bằng cả hai đồng hồ; mạch LED + điện trở trên breadboard, đo áp từng linh kiện, đo dòng nối tiếp, chỉnh 0Ω đổi thang, kiểm tra LED bằng cực tính ngược thang Ω; đọc và đo kiểm 5 con điện trở vòng màu, tính điện trở hạn dòng cho LED, đo biến trở.</div>
         <div><b>Điều kiện qua giai đoạn</b>Trắc nghiệm buổi 1, buổi 2, buổi 3, buổi 4 và buổi 5 đều đạt từ 8/10; tick đủ bài thực hành đo áp, đo dòng, đo điện trở, đọc vòng màu và đo kiểm điện trở thực tế.</div>
       </div>
@@ -613,7 +655,8 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
         <button class="bigbtn ghost" data-goto="lesson5">Học buổi 5 · Điện trở thực hành</button>
         <button class="bigbtn ghost" data-goto="lesson6">Học buổi 6 · Tụ điện</button>
         <button class="bigbtn ghost" data-goto="lesson7">Học buổi 7 · Cuộn dây</button>
-        <button class="bigbtn amber" data-goto="listen">Nghe liên tục buổi 1–7</button>
+        <button class="bigbtn ghost" data-goto="lesson8">Học buổi 8 · Diode</button>
+        <button class="bigbtn amber" data-goto="listen">Nghe liên tục buổi 1–8</button>
       </div>
     </div>
   </div>
@@ -2390,10 +2433,120 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
   </div>
 </section>
 
+<!-- ================= BUỔI 8 ================= -->
+<section class="page" id="page-lesson8">
+  <span class="tag">Giai đoạn 2 · Linh kiện</span><span class="tag amber">Buổi 30/12</span>
+  <h2 class="sec">Buổi 8 — Diode: van một chiều, chỉnh lưu, Zener và LED</h2>
+  <p class="lead">Diode là linh kiện bán dẫn chỉ cho dòng điện đi một chiều, như van nước một chiều. Buổi này học nhận diện anốt A và catốt K, tra mã 1N4007 và M7, phân biệt diode thường với diode xung, đo sống chết bằng đồng hồ kim, chỉnh lưu nửa chu kỳ và cầu 4 diode ra khoảng 310V, rồi Zener, LED, hồng ngoại và diode kép. Video bài giảng dài khoảng 40 phút.</p>
+  <div class="btnrow" aria-label="Bắt đầu học buổi 8">
+    <button type="button" class="bigbtn" data-scroll="l8-video-card">▶ Xem video buổi 8</button>
+  </div>
+  <div class="card">
+    <h3>Mục tiêu bài học</h3>
+    <ul>
+      <li>Nhớ câu thần chú: <b>dòng chỉ đi từ anốt A sang catốt K</b>; vạch trắng trên thân thường là phía <b>K</b>.</li>
+      <li>Tra mã trước khi thay: <b>1N4007 chịu 1A, áp ngược 1000V</b>; bản dán <b>M7</b> tương đương; thay bằng hoặc lớn hơn về dòng và áp.</li>
+      <li><b>Diode thường 50Hz không thay diode xung</b> ở ngõ ra biến áp xung tần số cao, và ngược lại phải đúng loại.</li>
+      <li>Diode mắc ngược song song cuộn rơ le để <b>dập xung ngược</b>, bảo vệ transistor và IC.</li>
+      <li>Đo đồng hồ kim thang <b>Ω×1</b>: tốt lên một chiều, đảo que không lên; lên cả hai chiều là chạm, lên yếu chiều ngược là rò.</li>
+      <li>Chỉnh lưu: nửa chu kỳ khoảng <b>0,45×VAC</b>; cầu 4 diode <b>0,9×VAC</b> trước tụ, <b>√2×VAC</b> sau tụ — 220VAC thành khoảng <b>310VDC</b>.</li>
+      <li><b>Zener</b> ghim áp ở phân cực ngược; <b>LED</b> khoảng 2,6–3V; hồng ngoại remote; diode kép tản nhiệt dòng lớn.</li>
+    </ul>
+  </div>
+  <div class="card" id="l8-video-card">
+    <h3>1 · Xem video bài giảng buổi 8 (khoảng 40 phút)</h3>
+    <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi8-diode.mp4"></video></div>
+    <p>Đây là bản bài giảng đã lọc: giữ trọn phần giảng chính theo đúng trình tự buổi học, giải thích tỉ mỉ từng bước như dạy người mới, bỏ phần trò chuyện ngoài bài. Anh xem theo mạch: <b>van một chiều A/K → tra mã và thay thế → diode thường và diode xung → dập xung rơ le → đo đồng hồ kim → chỉnh lưu và cầu diode 310V → Zener, LED, hồng ngoại, diode kép → thực hành</b>. Muốn nghe khi làm việc, mở mục <a href="#" data-goto="listen">Nghe liên tục</a> và chọn buổi 8.</p>
+    <p class="vidlink">Ghi hình gốc của buổi học: <a href="https://youtu.be/xo0_TmaQVW0" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <label class="check" data-check="l8-video"><input type="checkbox"><span class="t"><b>Đã xem hết video buổi 8</b><span>Chú ý ba chỗ dễ sai nhất: vạch trắng là catốt K; que đen đồng hồ kim là cực dương của pin trong máy khi đo Ω; diode thường 1N4007 không thay được diode xung.</span></span></label>
+  </div>
+  <div class="card">
+    <h3>2 · Diode là van một chiều</h3>
+    <p>Diode gồm bán dẫn loại <b>P</b> và loại <b>N</b> tiếp giáp nhau. Cực <b>anốt A</b> là phía dương, <b>catốt K</b> là phía âm, thường có <b>vạch trắng hoặc xám</b> trên thân. Dòng điện chỉ đi từ A sang K, ngược lại bị chặn — như van nước một chiều chỉ cho nước chảy một hướng.</p>
+    <div class="formula">A ──▶|── K · dòng chỉ đi A → K<small>Nhiệm vụ chính: biến điện xoay chiều AC thành điện một chiều DC cho bo mạch</small></div>
+    <div class="kv">
+      <div><b>Nhận diện trên bo</b>Ký hiệu <b>D1, D2…</b> in trên mạch. Dạng cắm chân xuyên lỗ và dạng dán SMD nhỏ trên mặt bo.</div>
+      <div><b>Đảo chiều là hỏng việc</b>Lắp ngược diode chỉnh lưu thì mạch không ra điện, có thể chập và đứt cầu chì. Nhìn vạch K trước khi hàn.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>3 · Tra mã và thay thế đúng thông số</h3>
+    <table class="tbl">
+      <thead><tr><th>Mã</th><th>Thông số</th><th>Ghi nhớ</th></tr></thead>
+      <tbody>
+        <tr><td data-h="Mã">1N4007</td><td data-h="Thông số">Dòng 1A, áp ngược tối đa 1000V</td><td data-h="Ghi nhớ">Diode chỉnh lưu thường 50Hz, rất hay gặp ở đầu vào nguồn</td></tr>
+        <tr><td data-h="Mã">M7</td><td data-h="Thông số">Bản dán SMD tương đương 1N4007</td><td data-h="Ghi nhớ">Cùng ruột, khác vỏ: M7 dán mặt, 1N4007 cắm chân</td></tr>
+        <tr><td data-h="Mã">Diode xung / Schottky</td><td data-h="Thông số">Đóng ngắt nhanh, tần số chục kHz trở lên</td><td data-h="Ghi nhớ">Ở ngõ ra biến áp xung; không lấy 1N4007 thay vào</td></tr>
+      </tbody>
+    </table>
+    <p>Thay diode phải <b>cùng loại</b>, dòng và áp chịu đựng <b>bằng hoặc lớn hơn một chút</b>. Thay nhỏ hơn sẽ nóng và chết. Không đoán theo hình dạng: đọc mã trên thân, tra thông số rồi mới thay.</p>
+    <div class="note warn"><b>Diode thường và diode xung không thay chéo</b>
+    Diode thường chậm, chỉ hợp tần số lưới 50Hz. Đặt vào vị trí diode xung tần số cao, nó không kịp đóng ngắt, nóng và hỏng, kéo theo hỏng mạch phía sau.</div>
+  </div>
+  <div class="card">
+    <h3>4 · Diode dập xung ngược cho rơ le</h3>
+    <p>Cuộn dây rơ le khi ngắt điện sinh <b>điện áp ngược</b> rất cao, đủ đánh thủng transistor điều khiển. Diode mắc <b>ngược song song</b> với cuộn dây: lúc rơ le chạy diode không dẫn; lúc ngắt, xung ngược đi vòng qua diode và tắt dần, bảo vệ transistor và IC.</p>
+    <div class="kv">
+      <div><b>Chiều mắc</b>Catốt K về phía nguồn dương của cuộn, anốt A về phía transistor. Mắc xuôi là chập nguồn ngay khi cấp điện.</div>
+      <div><b>Nối tiếp buổi 7</b>Đây chính là cuộn dây chống dòng thay đổi: dòng bị ngắt đột ngột, cuộn sinh xung ngược để níu dòng lại.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>5 · Đo diode bằng đồng hồ kim</h3>
+    <div class="step"><span class="n">1</span><span class="t"><b>Gọi tên hàng Ω, thang ×1, chỉnh 0Ω</b>Nhớ: que đen của đồng hồ kim là cực dương của pin trong máy khi đo điện trở, ngược với màu que.</span></div>
+    <div class="step"><span class="n">2</span><span class="t"><b>Đo chiều thuận: kim lên</b>Que đen chạm anốt A, que đỏ chạm catốt K thì kim lên. Đây cũng là cách tìm chân A/K khi mất vạch dấu.</span></div>
+    <div class="step"><span class="n">3</span><span class="t"><b>Đảo que: kim không lên là tốt</b>Lên cả hai chiều là diode chạm, nối tắt. Lên yếu ở chiều ngược là rò. Cả hai đều hỏng, phải thay.</span></div>
+    <div class="note warn"><b>Đo trên mạch dễ sai</b>
+    Linh kiện khác nối song song làm kim lên cả hai chiều dù diode tốt. Nghi ngờ thì nhấc một chân diode lên khỏi mạch rồi đo lại.</div>
+  </div>
+  <div class="card">
+    <h3>6 · Chỉnh lưu nửa chu kỳ và cầu 4 diode</h3>
+    <div class="formula">Nửa chu kỳ ≈ 0,45 × VAC · Cầu 4 diode ≈ 0,9 × VAC<small>Sau tụ lọc đạt đỉnh sóng ≈ √2 × VAC · 220VAC → khoảng 310VDC, tụ ghi 400V</small></div>
+    <div class="kv">
+      <div><b>Nửa chu kỳ</b>Một diode chỉ cho bán kỳ dương qua, bỏ bán kỳ âm. Điện ra nhấp nhô, hợp mạch không đòi hỏi phẳng.</div>
+      <div><b>Cầu 4 diode</b>Cả hai bán kỳ đều được lật thành một chiều. Khối cầu tích hợp: hai chân ký hiệu ~ là AC vào, chân + ra tụ lọc, chân − xuống mass.</div>
+      <div><b>Đo nhanh cầu diode</b>Hai chân AC không được thông với nhau; thông hoặc rò là cầu hỏng. Đo từng diode trong cầu như đo diode thường.</div>
+      <div><b>Đo sau tụ chỉ khoảng 200V</b>Điện lưới 220V qua cầu và tụ phải khoảng 310VDC. Chỉ còn khoảng 198–200V thì nghi tụ lọc khô, mất dung lượng. Điện trở xả mắc song song tụ để xả điện sau khi rút phích.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>7 · Zener, LED, hồng ngoại, diode kép</h3>
+    <div class="kv">
+      <div><b>Diode Zener</b>Mắc phân cực ngược để ghim áp ở mức ghi trên thân, ví dụ nguồn 12V ghim ra 5V. Nguồn cấp phải cao hơn mức ghim vừa phải, không lấy 220V ghim thẳng xuống 5V.</div>
+      <div><b>LED</b>Diode phát quang, báo nguồn và trang trí, điện áp làm việc khoảng 2,6–3V tùy màu. Phải có điện trở hạn dòng nối tiếp như buổi 4 và buổi 5.</div>
+      <div><b>Hồng ngoại</b>Diode phát trong remote, mắt thu 3 chân trong TV. Kiểm tra phát bằng camera điện thoại: bấm remote thấy đèn nháy trên màn hình là còn phát.</div>
+      <div><b>Diode kép</b>Hai diode trong một vỏ có lá nhôm tản nhiệt, chịu dòng lớn, hay gặp ở ngõ ra nguồn xung và nguồn máy tính.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>8 · Thuật ngữ buổi 8 <span style="color:var(--muted);font-size:15px;font-weight:500">(chạm để xem giải thích)</span></h3>
+    <div data-terms="l8"></div>
+  </div>
+  <div class="card">
+    <h3>9 · Bài tập thực hành <span style="color:var(--muted);font-size:15px;font-weight:500">(tick khi làm xong)</span></h3>
+    <label class="check" data-check="l8-p1"><input type="checkbox"><span class="t"><b>Đo một diode hai chiều bằng đồng hồ kim</b><span>Hàng Ω, thang ×1, chỉnh 0Ω. Que đen vào A, que đỏ vào K: kim lên. Đảo que: kim không lên. Ghi lại kết quả và chỉ đúng vạch K trên thân.</span></span></label>
+    <label class="check" data-check="l8-p2"><input type="checkbox"><span class="t"><b>Tìm diode trên bo cũ và đọc mã</b><span>Tìm ký hiệu D trên bo, đọc mã trên thân diode, tra dòng và áp chịu đựng. Phân biệt diode thường ở đầu vào với diode xung ở ngõ ra biến áp xung.</span></span></label>
+    <label class="check" data-check="l8-p3"><input type="checkbox"><span class="t"><b>Lắp mạch diode và LED trên breadboard</b><span>Nguồn 4,5V, điện trở 330Ω, diode nối tiếp LED đúng chiều A sang K: LED sáng. Đảo diode: LED tắt. Đó là van một chiều nhìn thấy bằng mắt.</span></span></label>
+    <label class="check" data-check="l8-p4"><input type="checkbox"><span class="t"><b>Tính điện áp sau cầu diode</b><span>Tính thành tiếng: 220 × 0,9 = 198V trước tụ; 220 × 1,41 ≈ 310V sau tụ. Giải thích vì sao tụ lọc ghi 400V.</span></span></label>
+  </div>
+  <div class="card">
+    <h3>10 · Trắc nghiệm buổi 8 (10 câu)</h3>
+    <div data-quiz="l8"></div>
+  </div>
+  <div class="card selfq">
+    <h3>11 · Tự kiểm tra cuối buổi</h3>
+    <details><summary>1. Vạch trắng trên thân diode là cực nào?</summary><p>Catốt K, phía âm. Dòng chỉ đi từ anốt A sang catốt K.</p></details>
+    <details><summary>2. 1N4007 chịu dòng và áp bao nhiêu, bản dán tên gì?</summary><p>Dòng 1A, áp ngược tối đa 1000V. Bản dán SMD tương đương là M7.</p></details>
+    <details><summary>3. Vì sao không lấy 1N4007 thay diode xung?</summary><p>1N4007 là diode thường chậm, chỉ hợp 50Hz. Vị trí diode xung đóng ngắt chục kHz, diode thường không kịp, nóng và hỏng.</p></details>
+    <details><summary>4. Đo diode kim lên cả hai chiều, kết luận gì?</summary><p>Diode chạm, nối tắt, đã hỏng. Tốt là lên một chiều, đảo que không lên. Đo trên mạch thì nhấc một chân lên đo lại để tránh linh kiện song song làm sai.</p></details>
+    <details><summary>5. Điện lưới 220V qua cầu diode và tụ lọc ra bao nhiêu?</summary><p>Khoảng 310VDC, bằng 220 nhân căn hai. Trước tụ khoảng 198V. Đo sau tụ chỉ khoảng 200V thì nghi tụ lọc khô.</p></details>
+  </div>
+</section>
+
 <!-- ================= NGHE LIÊN TỤC ================= -->
 <section class="page" id="page-listen">
   <h2 class="sec">Nghe liên tục</h2>
-  <p class="lead">Danh sách 7 video bài giảng buổi 1–7 ở chế độ chỉ nghe. Bấm một bài để nghe bài đó, để yên thì hết bài tự chuyển bài tiếp theo, hoặc bật lặp lại một bài.</p>
+  <p class="lead">Danh sách 8 video bài giảng buổi 1–8 ở chế độ chỉ nghe. Bấm một bài để nghe bài đó, để yên thì hết bài tự chuyển bài tiếp theo, hoặc bật lặp lại một bài.</p>
   <div class="note info"><b>Nghe khi làm việc</b>
   Bấm phát rồi khóa màn hình để nghe khi làm việc. Nếu iPhone dừng phát, mở lại trang và bấm phát tiếp.</div>
 
@@ -2401,7 +2554,6 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <p class="pl-kicker">Đang chọn</p>
     <h3 id="pl-title">Buổi 1 — An toàn điện · Đại lượng điện · Định luật Ohm</h3>
     <p class="pl-status" id="pl-status" role="status">Bấm nút phát lớn ở dưới, hoặc chọn một bài trong danh sách.</p>
-    <audio id="pl-audio" preload="metadata"></audio>
     <div class="slider-row">
       <label for="pl-seek" style="font-weight:800">Tiến trình bài nghe</label>
       <input type="range" id="pl-seek" min="0" max="1000" step="1" value="0" aria-label="Tua bài đang nghe">
@@ -2604,6 +2756,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
     <button type="button" data-mm="l5" aria-pressed="false">Buổi 5</button>
     <button type="button" data-mm="l6" aria-pressed="false">Buổi 6</button>
     <button type="button" data-mm="l7" aria-pressed="false">Buổi 7</button>
+    <button type="button" data-mm="l8" aria-pressed="false">Buổi 8</button>
   </div>
   <div class="legendrow"><span><i style="background:var(--amber)"></i>Chủ đề trung tâm</span><span><i style="background:var(--navy)"></i>Nhánh lớn — chạm để mở</span><span><i style="background:var(--green-soft);border-color:var(--green)"></i>Đã học / đã thực hành</span><span><i style="background:var(--panel);border-color:var(--blue)"></i>Ý con — chạm để đọc</span></div>
   <div class="mm-board" id="mm-board"></div>
@@ -2615,7 +2768,7 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
 <section class="page" id="page-glossary">
   <h2 class="sec">Tra thuật ngữ toàn khóa</h2>
   <p class="lead">Gõ để tìm, chạm vào thuật ngữ để xem giải thích bằng ví dụ đời thường. Danh sách sẽ dài thêm theo từng buổi học.</p>
-  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button><button type="button" class="chipbtn" data-filter="l4">Buổi 4 · Điện trở</button><button type="button" class="chipbtn" data-filter="l5">Buổi 5 · Điện trở thực hành</button><button type="button" class="chipbtn" data-filter="l6">Buổi 6 · Tụ điện</button><button type="button" class="chipbtn" data-filter="l7">Buổi 7 · Cuộn dây</button></div>
+  <div class="chiprow" id="glossary-filter" role="group" aria-label="Lọc thuật ngữ theo buổi"><button type="button" class="chipbtn active" data-filter="all">Tất cả</button><button type="button" class="chipbtn" data-filter="l1">Buổi 1 · An toàn &amp; Ohm</button><button type="button" class="chipbtn" data-filter="l2">Buổi 2 · Đồng hồ kim</button><button type="button" class="chipbtn" data-filter="l3">Buổi 3 · Dòng, trở, cầu chì</button><button type="button" class="chipbtn" data-filter="l4">Buổi 4 · Điện trở</button><button type="button" class="chipbtn" data-filter="l5">Buổi 5 · Điện trở thực hành</button><button type="button" class="chipbtn" data-filter="l6">Buổi 6 · Tụ điện</button><button type="button" class="chipbtn" data-filter="l7">Buổi 7 · Cuộn dây</button><button type="button" class="chipbtn" data-filter="l8">Buổi 8 · Diode</button></div>
   <input class="search" id="glossary-search" type="search" placeholder="Tìm thuật ngữ… ví dụ: tụ điện, Ohm, biến áp" aria-label="Tìm thuật ngữ">
   <div id="glossary-list"></div>
   <p id="glossary-empty" style="display:none;color:var(--muted)">Không tìm thấy thuật ngữ này. Thử gõ ngắn hơn, ví dụ "tụ" hoặc "dòng".</p>
@@ -2645,119 +2798,119 @@ footer{color:var(--muted);font-size:15px;text-align:center;padding:26px 16px 10p
       <div class="lesson-num" style="flex:0 0 46px;height:46px">1</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 1: Trời không tạo ra người đứng trên người</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="1"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="1" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-01.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="1" data-kh-src="audio-khuyen-hoc/chuong-01.mp3" aria-label="Nghe chương 1"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 1<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="1" min="0" max="1000" step="1" value="0" aria-label="Tua chương 1">
       <div style="color:var(--muted);font-size:14px">Thời lượng 14:09</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">2</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 2: Người chịu thiệt thòi nhất là những kẻ vô học</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="2"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="2" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-02.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="2" data-kh-src="audio-khuyen-hoc/chuong-02.mp3" aria-label="Nghe chương 2"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 2<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="2" min="0" max="1000" step="1" value="0" aria-label="Tua chương 2">
       <div style="color:var(--muted);font-size:14px">Thời lượng 12:28</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">3</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 3: Hun đúc nuôi dưỡng chí khí độc lập ra sao</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="3"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="3" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-03.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="3" data-kh-src="audio-khuyen-hoc/chuong-03.mp3" aria-label="Nghe chương 3"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 3<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="3" min="0" max="1000" step="1" value="0" aria-label="Tua chương 3">
       <div style="color:var(--muted);font-size:14px">Thời lượng 12:08</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">4</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 4: Trách nhiệm của người đứng trên người</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="4"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="4" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-04.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="4" data-kh-src="audio-khuyen-hoc/chuong-04.mp3" aria-label="Nghe chương 4"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 4<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="4" min="0" max="1000" step="1" value="0" aria-label="Tua chương 4">
       <div style="color:var(--muted);font-size:14px">Thời lượng 16:37</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">5</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 5: Lòng quả cảm của người sinh ra từ đâu</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="5"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="5" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-05.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="5" data-kh-src="audio-khuyen-hoc/chuong-05.mp3" aria-label="Nghe chương 5"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 5<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="5" min="0" max="1000" step="1" value="0" aria-label="Tua chương 5">
       <div style="color:var(--muted);font-size:14px">Thời lượng 11:56</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">6</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 6: Luật pháp quý giá như thế nào</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="6"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="6" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-06.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="6" data-kh-src="audio-khuyen-hoc/chuong-06.mp3" aria-label="Nghe chương 6"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 6<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="6" min="0" max="1000" step="1" value="0" aria-label="Tua chương 6">
       <div style="color:var(--muted);font-size:14px">Thời lượng 14:08</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">7</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 7: Trách nhiệm của quốc dân</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="7"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="7" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-07.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="7" data-kh-src="audio-khuyen-hoc/chuong-07.mp3" aria-label="Nghe chương 7"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 7<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="7" min="0" max="1000" step="1" value="0" aria-label="Tua chương 7">
       <div style="color:var(--muted);font-size:14px">Thời lượng 14:56</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">8</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 8: Đừng đánh giá người khác bằng suy xét chủ quan của mình</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="8"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="8" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-08.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="8" data-kh-src="audio-khuyen-hoc/chuong-08.mp3" aria-label="Nghe chương 8"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 8<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="8" min="0" max="1000" step="1" value="0" aria-label="Tua chương 8">
       <div style="color:var(--muted);font-size:14px">Thời lượng 13:48</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">9</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 9: Mục đích của học vấn là gì</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="9"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="9" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-09.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="9" data-kh-src="audio-khuyen-hoc/chuong-09.mp3" aria-label="Nghe chương 9"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 9<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="9" min="0" max="1000" step="1" value="0" aria-label="Tua chương 9">
       <div style="color:var(--muted);font-size:14px">Thời lượng 11:57</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">10</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 10: Hãy sống và hy vọng ở tương lai</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="10"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="10" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-10.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="10" data-kh-src="audio-khuyen-hoc/chuong-10.mp3" aria-label="Nghe chương 10"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 10<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="10" min="0" max="1000" step="1" value="0" aria-label="Tua chương 10">
       <div style="color:var(--muted);font-size:14px">Thời lượng 10:55</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">11</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 11: Đẳng cấp địa vị đẻ ra các chí sĩ ròm</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="11"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="11" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-11.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="11" data-kh-src="audio-khuyen-hoc/chuong-11.mp3" aria-label="Nghe chương 11"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 11<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="11" min="0" max="1000" step="1" value="0" aria-label="Tua chương 11">
       <div style="color:var(--muted);font-size:14px">Thời lượng 11:47</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">12</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 12: Cách diễn thuyết có hiệu quả</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="12"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="12" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-12.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="12" data-kh-src="audio-khuyen-hoc/chuong-12.mp3" aria-label="Nghe chương 12"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 12<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="12" min="0" max="1000" step="1" value="0" aria-label="Tua chương 12">
       <div style="color:var(--muted);font-size:14px">Thời lượng 12:20</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">13</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 13: Tệ hại nhất là tham lam</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="13"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="13" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-13.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="13" data-kh-src="audio-khuyen-hoc/chuong-13.mp3" aria-label="Nghe chương 13"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 13<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="13" min="0" max="1000" step="1" value="0" aria-label="Tua chương 13">
       <div style="color:var(--muted);font-size:14px">Thời lượng 12:47</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">14</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 14: Phải luôn xem lại tinh thần của bản thân</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="14"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="14" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-14.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="14" data-kh-src="audio-khuyen-hoc/chuong-14.mp3" aria-label="Nghe chương 14"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 14<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="14" min="0" max="1000" step="1" value="0" aria-label="Tua chương 14">
       <div style="color:var(--muted);font-size:14px">Thời lượng 13:49</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">15</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 15: Tiếp thu có chọn lọc văn minh phương Tây</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="15"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="15" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-15.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="15" data-kh-src="audio-khuyen-hoc/chuong-15.mp3" aria-label="Nghe chương 15"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 15<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="15" min="0" max="1000" step="1" value="0" aria-label="Tua chương 15">
       <div style="color:var(--muted);font-size:14px">Thời lượng 15:29</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">16</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 16: Chạy theo độc lập vật chất sẽ đánh mất độc lập tinh thần</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="16"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="16" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-16.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="16" data-kh-src="audio-khuyen-hoc/chuong-16.mp3" aria-label="Nghe chương 16"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 16<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="16" min="0" max="1000" step="1" value="0" aria-label="Tua chương 16">
       <div style="color:var(--muted);font-size:14px">Thời lượng 11:45</div></div>
     </div>
     <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px">
       <div class="lesson-num" style="flex:0 0 46px;height:46px">17</div>
       <div style="flex:1;min-width:0"><h3 style="margin:0 0 4px">Chương 17: Bàn về sự tín nhiệm</h3>
       <label style="color:var(--muted);font-size:14px"><input type="checkbox" data-kh-heard="17"> Đã nghe chương này</label>
-      <audio class="kh-audio" data-kh-audio="17" controls preload="none" style="width:100%;margin-top:8px" src="audio-khuyen-hoc/chuong-17.mp3"></audio>
+      <button type="button" class="kh-play" data-kh-play="17" data-kh-src="audio-khuyen-hoc/chuong-17.mp3" aria-label="Nghe chương 17"><span class="kh-ic" aria-hidden="true">▶</span><span class="kh-state">Nghe chương 17<small data-kh-note>Bấm để nghe — chuyển mục khác vẫn phát tiếp</small></span></button><input type="range" class="kh-seek" data-kh-seek="17" min="0" max="1000" step="1" value="0" aria-label="Tua chương 17">
       <div style="color:var(--muted);font-size:14px">Thời lượng 13:26</div></div>
     </div>
 </section>
@@ -3010,6 +3163,31 @@ var TERMS = [
  {id:"bien-ap-xung", lesson:"l7", name:"Biến áp xung", en:"Switching transformer · lõi ferrite",
   def:"Biến áp lõi ferrite chạy tần số cao vài chục kHz đến MHz trong nguồn xung: cuộn chính nhận khoảng 300V DC đóng ngắt bởi MOSFET, cuộn hồi tiếp nuôi IC, thứ cấp ra AC qua diode nắn thành DC. Không cấp DC phẳng hay AC 50Hz thẳng vào.",
   like:"Như trái tim đập rất nhanh: đập càng nhanh, mỗi nhịp truyền ít mà tổng năng lượng vẫn lớn, nên máy nhỏ gọn."}
+,
+ {id:"diode", lesson:"l8", name:"Diode", en:"Diode · ký hiệu D · A/K",
+  def:"Linh kiện bán dẫn P–N chỉ cho dòng đi một chiều từ anốt A sang catốt K. Nhiệm vụ chính là chỉnh lưu AC thành DC, ngoài ra dập xung, ghim áp, phát sáng tùy loại.",
+  like:"Như van nước một chiều: nước chảy xuôi qua được, chảy ngược bị chặn đứng."},
+ {id:"anot-catod", lesson:"l8", name:"Anốt A / Catốt K", en:"Anode / Cathode",
+  def:"Anốt A là cực dương, catốt K là cực âm của diode, thường đánh dấu bằng vạch trắng hoặc xám trên thân. Dòng thuận đi A sang K.",
+  like:"Như mũi tên trên ống nước: đầu nhọn chỉ hướng chảy, vạch K là cửa ra."},
+ {id:"diode-xung", lesson:"l8", name:"Diode xung / Schottky", en:"Fast recovery / Schottky diode",
+  def:"Diode đóng ngắt rất nhanh cho tần số chục kHz trở lên ở ngõ ra biến áp xung. Không thay bằng diode thường 50Hz như 1N4007.",
+  like:"Như cửa tự động mở đóng liên tục: cửa thường chậm chạp sẽ kẹt và cháy mô tơ."},
+ {id:"chinh-luu", lesson:"l8", name:"Chỉnh lưu", en:"Rectification · AC thành DC",
+  def:"Biến điện xoay chiều thành một chiều bằng diode. Nửa chu kỳ khoảng 0,45×VAC, cầu 4 diode 0,9×VAC trước tụ và √2×VAC sau tụ lọc.",
+  like:"Như lật cả hai nửa sóng nước về cùng một hướng chảy."},
+ {id:"cau-diode", lesson:"l8", name:"Cầu diode", en:"Bridge rectifier · 4 diode",
+  def:"Bốn diode mắc cầu cho cả hai bán kỳ AC thành DC. Khối tích hợp có hai chân ~ vào AC, chân + ra tụ, chân − xuống mass. Hai chân AC không được thông nhau.",
+  like:"Như vòng xoay giao thông: xe từ hai hướng ngược nhau đều được dẫn ra cùng một đường một chiều."},
+ {id:"diode-zener", lesson:"l8", name:"Diode Zener", en:"Zener diode · ghim áp",
+  def:"Diode mắc phân cực ngược để giữ điện áp cố định ở mức ghi trên thân, ví dụ ghim 5V. Nguồn cấp phải cao hơn mức ghim vừa phải và có điện trở hạn dòng.",
+  like:"Như van xả áp của nồi áp suất: quá mức là xả bớt để giữ áp không đổi."},
+ {id:"dap-xung-nguoc", lesson:"l8", name:"Diode dập xung ngược", en:"Flyback diode",
+  def:"Diode mắc ngược song song cuộn dây rơ le. Khi ngắt điện, xung áp ngược của cuộn đi vòng qua diode tắt dần, bảo vệ transistor và IC điều khiển.",
+  like:"Như đường vòng cho xe đang đà: không có đường vòng, xe đâm thẳng vào cổng."},
+ {id:"diode-kep", lesson:"l8", name:"Diode kép", en:"Dual diode · tản nhiệt",
+  def:"Hai diode trong một vỏ có lá nhôm tản nhiệt, chịu dòng lớn, hay gặp ở ngõ ra nguồn xung và nguồn máy tính ATX.",
+  like:"Như hai van lớn ghép chung một thân, có cánh tản nhiệt để làm việc nặng không quá nóng."}
 
 ];
 
@@ -3238,6 +3416,38 @@ var QUIZZES = {
   {q:"Nhận định nào sau đây về biến áp xung là KHÔNG đúng?", neg:true,
    opts:["Lõi ferrite, chạy tần số cao vài chục kHz","Cấp thẳng 300V DC phẳng vào sơ cấp là chạy tốt","Thứ cấp ra AC, qua diode nắn mới thành DC","Thay sai độ tự cảm có thể làm nổ mạch"], ans:1,
    ex:"Đây là câu phủ định — chọn điều KHÔNG đúng. DC phẳng không biến thiên, cuộn sơ cấp chỉ nóng lên, chập, cháy nổ. Phải có MOSFET đóng ngắt tần số cao."}
+ ],
+ l8: [
+  {q:"Dòng điện qua diode đi theo chiều nào?",
+   opts:["Từ catốt K sang anốt A","Từ anốt A sang catốt K","Cả hai chiều như nhau","Không đi qua được"], ans:1,
+   ex:"Diode là van một chiều: dòng thuận đi từ anốt A sang catốt K, chiều ngược bị chặn."},
+  {q:"Vạch trắng trên thân diode đánh dấu cực nào?",
+   opts:["Anốt A","Catốt K","Chân mass","Không có ý nghĩa"], ans:1,
+   ex:"Vạch trắng hoặc xám trên thân là phía catốt K. Lắp ngược diode chỉnh lưu mạch không ra điện, có thể chập."},
+  {q:"Diode 1N4007 có thông số nào?",
+   opts:["1A, áp ngược 1000V","10A, áp ngược 50V","1mA, áp ngược 5V","100A, áp ngược 1000V"], ans:0,
+   ex:"1N4007 chịu dòng 1A, điện áp ngược tối đa 1000V. Bản dán SMD tương đương là M7."},
+  {q:"Thay diode hỏng, chọn con thay thế thế nào?",
+   opts:["Nhỏ hơn cho mát mạch","Cùng loại, dòng và áp bằng hoặc lớn hơn","Hình giống là được","Loại nào cũng thay được"], ans:1,
+   ex:"Thay cùng loại, thông số dòng và áp bằng hoặc lớn hơn một chút. Thay nhỏ hơn sẽ nóng và chết."},
+  {q:"Vì sao không lấy 1N4007 thay vào vị trí diode xung?",
+   opts:["Vì 1N4007 quá đắt","Vì diode thường chậm, không kịp đóng ngắt tần số cao","Vì khác màu thân","Vì 1N4007 không dẫn điện"], ans:1,
+   ex:"Ngõ ra biến áp xung đóng ngắt chục kHz. Diode thường 50Hz không kịp phục hồi, nóng và hỏng."},
+  {q:"Diode mắc song song cuộn rơ le có nhiệm vụ gì?",
+   opts:["Tăng điện áp cuộn dây","Dập xung áp ngược khi ngắt, bảo vệ transistor","Làm rơ le kêu to hơn","Lọc nhiễu nguồn"], ans:1,
+   ex:"Khi ngắt, cuộn dây sinh xung ngược rất cao. Diode mắc ngược cho xung đi vòng tắt dần, bảo vệ transistor và IC."},
+  {q:"Đo diode bằng đồng hồ kim thang Ω×1, diode tốt thì:",
+   opts:["Kim lên cả hai chiều","Kim lên một chiều, đảo que không lên","Kim không lên chiều nào","Kim lên hết thang cả hai chiều"], ans:1,
+   ex:"Tốt: thuận lên, ngược không lên. Lên cả hai chiều là chạm; lên yếu chiều ngược là rò. Que đen đồng hồ kim là cực dương pin trong máy."},
+  {q:"Điện lưới 220VAC qua cầu 4 diode và tụ lọc ra khoảng bao nhiêu?",
+   opts:["220VDC","198VDC","310VDC","110VDC"], ans:2,
+   ex:"Sau tụ đạt đỉnh sóng: 220 × √2 ≈ 310VDC. Trước tụ khoảng 0,9 × 220 = 198V. Tụ lọc ghi 400V cho dư an toàn."},
+  {q:"Đo sau tụ lọc nguồn chỉ khoảng 200V thay vì 310V, nghi ngờ gì trước?",
+   opts:["Cầu diode quá tốt","Tụ lọc khô, mất dung lượng","Điện lưới quá cao","Diode lắp ngược"], ans:1,
+   ex:"Không còn tụ lọc tốt, điện áp chỉ quanh mức 0,9×VAC ≈ 198V. Kiểm tra tụ lọc nguồn trước."},
+  {q:"Nhận định nào sau đây về diode Zener là KHÔNG đúng?", neg:true,
+   opts:["Zener mắc phân cực ngược để ghim áp","Mức ghim ghi trên thân diode","Lấy 220V ghim thẳng xuống 5V bằng Zener là cách dùng đúng","Nguồn cấp phải cao hơn mức ghim vừa phải"], ans:2,
+   ex:"Đây là câu phủ định — chọn điều KHÔNG đúng. Zener chỉ ghim khi nguồn cao hơn mức ghim vừa phải, có điện trở hạn dòng; không ghim thẳng 220V xuống 5V."}
  ]
 
 };
@@ -3256,6 +3466,16 @@ if(!store.scores) store.scores = {};
 
 /* ================= ĐIỀU HƯỚNG ================= */
 function gotoPage(name){
+  /* Video bài học đang phát mà chuyển mục: đưa vào cửa sổ nổi (PiP) để tiếng không tắt.
+     Trình phát nghe (global-audio) nằm ngoài section nên không cần xử lý gì ở đây. */
+  document.querySelectorAll("section.page.active video").forEach(function(v){
+    if(!v.paused && !v.ended && v.closest("section.page").id !== "page-"+name){
+      try{
+        if(document.pictureInPictureEnabled && v.requestPictureInPicture) v.requestPictureInPicture().catch(function(){});
+        else if(v.webkitSetPresentationMode) v.webkitSetPresentationMode("picture-in-picture");
+      }catch(e){}
+    }
+  });
   var pages = document.querySelectorAll("section.page");
   for(var i=0;i<pages.length;i++) pages[i].classList.toggle("active", pages[i].id === "page-"+name);
   var btns = document.querySelectorAll("#tabrow button");
@@ -3468,12 +3688,12 @@ function refreshProgress(){
     if(k.indexOf("-p") !== -1){ practiceTotal++; if(store.checks[k]) practiceDone++; }
   });
   var lessonsDone = 0;
-  ["l1","l2","l3","l4","l5","l6","l7"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
+  ["l1","l2","l3","l4","l5","l6","l7","l8"].forEach(function(l){ if(store.checks[l+"-video"]) lessonsDone++; });
   var best = null;
-  ["l1","l2","l3","l4","l5","l6","l7"].forEach(function(l){
+  ["l1","l2","l3","l4","l5","l6","l7","l8"].forEach(function(l){
     if(typeof store.scores[l] === "number" && (best === null || store.scores[l] > best)) best = store.scores[l];
   });
-  document.getElementById("stat-lessons").textContent = lessonsDone + "/7";
+  document.getElementById("stat-lessons").textContent = lessonsDone + "/8";
   document.getElementById("stat-practice").textContent = practiceDone + "/" + practiceTotal;
   document.getElementById("stat-quiz").textContent = best === null ? "—" : best + "/10";
 
@@ -3487,7 +3707,7 @@ function refreshProgress(){
     "Đã hoàn thành " + pct + "% giai đoạn 1 · " + doneChecks + "/" + totalChecks + " mục học và thực hành đã tick"
     + (best === null ? " · chưa làm trắc nghiệm" : " · điểm cao nhất " + best + "/10");
 
-  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"],["l4","pill-lesson4"],["l5","pill-lesson5"],["l6","pill-lesson6"],["l7","pill-lesson7"]].forEach(function(pair){
+  [["l1","pill-lesson1"],["l2","pill-lesson2"],["l3","pill-lesson3"],["l4","pill-lesson4"],["l5","pill-lesson5"],["l6","pill-lesson6"],["l7","pill-lesson7"],["l8","pill-lesson8"]].forEach(function(pair){
     var pill = document.getElementById(pair[1]);
     var s = store.scores[pair[0]];
     if(typeof s === "number"){
@@ -3795,6 +4015,15 @@ var MINDMAPS = {
   {label:"Máy biến áp", desc:"Sơ cấp vào, thứ cấp ra, số vòng quyết định áp. Đo nguội chạm vỏ/chạm sơ–thứ trước khi cấp điện. Cách ly an toàn hơn tự ngẫu.", goto:"lesson7", gotoLabel:"Đo biến áp", key:"l7-p4", children:[]},
   {label:"Rơ le", desc:"Cuộn hút tiếp điểm NO/NC/COM; tín hiệu nhỏ đóng tải lớn. Đọc vỏ phân biệt áp cuộn và áp tiếp điểm; cấp điện nghe cạch.", goto:"lesson7", gotoLabel:"Đo rơ le", key:"l7-p3", children:[]},
   {label:"Biến áp xung", desc:"Lõi ferrite tần số cao, 300V DC đóng ngắt bởi MOSFET, cuộn hồi tiếp nuôi IC, thứ cấp AC qua diode thành DC. Cấp DC phẳng thẳng vào là cháy.", goto:"lesson7", gotoLabel:"Xem cảnh báo", children:[]}
+ ]},
+ l8: {center:"Buổi 8 · Diode", branches:[
+  {label:"Van một chiều A/K", desc:"Dòng chỉ đi anốt A sang catốt K; vạch trắng là K. Bán dẫn P–N, ký hiệu D trên bo.", goto:"lesson8", gotoLabel:"Ôn buổi 8", key:"l8-video", children:[]},
+  {label:"Tra mã & thay thế", desc:"1N4007: 1A, 1000V; M7 là bản dán tương đương. Thay cùng loại, dòng/áp bằng hoặc lớn hơn.", goto:"lesson8", gotoLabel:"Tra mã diode", children:[]},
+  {label:"Diode thường vs xung", desc:"Diode thường 50Hz không thay diode xung/Schottky chục kHz ở ngõ ra biến áp xung.", goto:"lesson8", gotoLabel:"Xem cảnh báo", children:[]},
+  {label:"Dập xung rơ le", desc:"Diode mắc ngược song song cuộn dây, cho xung ngược đi vòng tắt dần, bảo vệ transistor/IC.", goto:"lesson8", gotoLabel:"Xem mạch dập xung", children:[]},
+  {label:"Đo đồng hồ kim", desc:"Thang Ω×1: tốt lên một chiều, đảo que không lên; chạm lên cả hai, rò lên yếu chiều ngược. Que đen là cực dương pin trong máy.", goto:"lesson8", gotoLabel:"Đo thử diode", key:"l8-p1", children:[]},
+  {label:"Chỉnh lưu & cầu diode", desc:"Nửa chu kỳ 0,45×VAC; cầu 4 diode 0,9×VAC trước tụ, √2×VAC sau tụ; 220VAC thành khoảng 310VDC.", goto:"lesson8", gotoLabel:"Tính 310V", key:"l8-p4", children:[]},
+  {label:"Zener · LED · hồng ngoại", desc:"Zener ghim áp ngược; LED 2,6–3V có điện trở hạn dòng; hồng ngoại remote kiểm tra bằng camera; diode kép tản nhiệt dòng lớn.", goto:"lesson8", gotoLabel:"Xem diode đặc biệt", children:[]}
  ]}
 };
 var mmBoard = document.getElementById("mm-board");
@@ -5790,9 +6019,10 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
     {title:"Buổi 4 — Điện trở: vòng màu, công suất, ghép và chia áp", src:"video/bai-giang-buoi4-dien-tro.mp4"},
     {title:"Buổi 5 — Điện trở thực hành: sụt áp, đo kiểm, biến trở, quang trở, NTC, PTC, varistor", src:"video/bai-giang-buoi5-dien-tro.mp4"},
     {title:"Buổi 6 — Tụ điện: lọc nguồn 310V, phân loại, đọc mã, ghép, đo kiểm", src:"video/bai-giang-buoi6-tu-dien.mp4"},
-    {title:"Buổi 7 — Cuộn dây, máy biến áp, rơ le, biến áp xung", src:"video/bai-giang-buoi7-cuon-day.mp4"}
+    {title:"Buổi 7 — Cuộn dây, máy biến áp, rơ le, biến áp xung", src:"video/bai-giang-buoi7-cuon-day.mp4"},
+    {title:"Buổi 8 — Diode: chỉnh lưu, Zener, LED, đo kiểm", src:"video/bai-giang-buoi8-diode.mp4"}
   ];
-  var audio = document.getElementById("pl-audio");
+  var audio = document.getElementById("global-audio");
   var listEl = document.getElementById("pl-list");
   if(!audio || !listEl) return;
   var titleEl = document.getElementById("pl-title");
@@ -5876,16 +6106,21 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
       navigator.mediaSession.metadata = new MediaMetadata({
         title: TRACKS[idx].title,
         artist: "Học điện tử cơ bản",
-        album: "Bài giảng buổi 1–7"
+        album: "Bài giảng buổi 1–8"
       });
       navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
     }catch(e){}
+  }
+  function claimPlayer(){
+    window.__playerOwner = "listen";
+    if(window.__miniPlayer) window.__miniPlayer.show(TRACKS[idx].title);
+    document.dispatchEvent(new CustomEvent("player-owner", {detail:"listen"}));
   }
   function loadTrack(i, autoplay){
     idx = i;
     store.listen.idx = i;
     saveListen();
-    if(loaded !== i){
+    if(loaded !== i || audio.src.indexOf(TRACKS[i].src) === -1){
       loaded = i;
       pendingSeek = savedPos(i) || null;
       audio.src = TRACKS[i].src;
@@ -5900,7 +6135,8 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
     if(autoplay) playAudio();
   }
   function playAudio(){
-    if(loaded !== idx){ loadTrack(idx, false); }
+    claimPlayer();
+    if(loaded !== idx || audio.src.indexOf(TRACKS[idx].src) === -1){ loadTrack(idx, false); }
     audio.playbackRate = rate;
     var p = audio.play();
     if(p && p.catch){
@@ -5913,7 +6149,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
   function goNext(auto){
     if(idx < TRACKS.length - 1){ loadTrack(idx + 1, true); }
     else if(auto){
-      statusEl.textContent = "Đã nghe hết danh sách buổi 1–7. Bấm phát để nghe lại bài cuối, hoặc chọn bài khác.";
+      statusEl.textContent = "Đã nghe hết danh sách buổi 1–8. Bấm phát để nghe lại bài cuối, hoặc chọn bài khác.";
       renderControls();
     } else {
       loadTrack(0, true);
@@ -5979,6 +6215,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
   });
 
   audio.addEventListener("loadedmetadata", function(){
+    if(window.__playerOwner !== "listen") return;
     audio.playbackRate = rate;
     if(pendingSeek !== null && isFinite(audio.duration)
        && pendingSeek < audio.duration - 5){
@@ -5991,10 +6228,12 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
     updateTimes();
   });
   audio.addEventListener("play", function(){
+    if(window.__playerOwner !== "listen") return;
     statusEl.textContent = "Đang phát — khóa màn hình để nghe khi làm việc.";
     renderControls(); setMediaSession();
   });
   audio.addEventListener("pause", function(){
+    if(window.__playerOwner !== "listen") return;
     if(loaded === idx && audio.currentTime > 3 && !audio.ended){
       store.listen.pos[TRACKS[idx].src] = audio.currentTime;
       saveListen();
@@ -6003,6 +6242,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
     renderControls(); setMediaSession();
   });
   audio.addEventListener("timeupdate", function(){
+    if(window.__playerOwner !== "listen") return;
     updateTimes();
     if(loaded === idx && Math.abs(audio.currentTime - lastSaved) >= 5){
       lastSaved = audio.currentTime;
@@ -6011,6 +6251,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
     }
   });
   audio.addEventListener("ended", function(){
+    if(window.__playerOwner !== "listen") return;
     store.listen.pos[TRACKS[idx].src] = 0;
     saveListen();
     if(repeatOne){
@@ -6023,6 +6264,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
     renderControls();
   });
   audio.addEventListener("error", function(){
+    if(window.__playerOwner !== "listen") return;
     if(loaded === idx){
       statusEl.textContent = "Chưa tải được bài này. Kiểm tra mạng rồi bấm phát lại giúp anh nhé.";
       renderControls();
@@ -6037,10 +6279,10 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
 
   if("mediaSession" in navigator && navigator.mediaSession.setActionHandler){
     var handlers = {
-      play: function(){ playAudio(); },
-      pause: function(){ audio.pause(); },
-      previoustrack: function(){ goPrev(); },
-      nexttrack: function(){ goNext(false); },
+      play: function(){ if(window.__playerOwner === "listen") playAudio(); },
+      pause: function(){ if(window.__playerOwner === "listen") audio.pause(); },
+      previoustrack: function(){ if(window.__playerOwner === "listen") goPrev(); },
+      nexttrack: function(){ if(window.__playerOwner === "listen") goNext(false); },
       seekbackward: function(d){
         var skip = (d && d.seekOffset) || 15;
         audio.currentTime = Math.max(0, audio.currentTime - skip);
@@ -6061,6 +6303,7 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
     });
   }
 
+  window.__listenPlayer = {play: playAudio, title: function(){ return TRACKS[idx].title; }};
   /* hiện bài đã chọn lần trước và vị trí nghe dở; chỉ nạp file khi bấm phát */
   renderControls();
   updateTimes();
@@ -6072,13 +6315,53 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
 /* mở đúng trang theo hash khi tải lại */
 (function(){
   var h = (location.hash || "").replace("#","");
-  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","lesson5","lesson6","lesson7","listen","dict","lab","mindmap","glossary","books","khuyenhoc","tools"].indexOf(h) !== -1 && h !== "home"){
+  if(["home","roadmap","lesson1","lesson2","lesson3","lesson4","lesson5","lesson6","lesson7","lesson8","listen","dict","lab","mindmap","glossary","books","khuyenhoc","tools"].indexOf(h) !== -1 && h !== "home"){
     gotoPage(h);
   }
 })();
 </script>
 
 <script>
+/* ===== Thanh phát cố định + Khuyến học dùng chung một thẻ global-audio =====
+   Thẻ audio nằm ngoài mọi section nên bấm chuyển mục, mở thuật ngữ,
+   tick Đã nghe hay cuộn trang đều không ẩn/thay thế nó -> tiếng phát tiếp. */
+(function(){
+  var audio = document.getElementById("global-audio");
+  var bar = document.getElementById("mini-player");
+  var nameEl = document.getElementById("mp-name");
+  var timeEl = document.getElementById("mp-time");
+  var playBtn = document.getElementById("mp-play");
+  function fmt(s){ if(!isFinite(s)||s<0) return "0:00"; s=Math.floor(s);
+    var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), x=s%60;
+    return (h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x; }
+  window.__miniPlayer = {
+    show: function(title){
+      nameEl.textContent = title;
+      bar.classList.add("show"); document.body.classList.add("mp-on");
+      playBtn.textContent = audio.paused ? "▶" : "❚❚";
+      playBtn.setAttribute("aria-label", audio.paused ? "Phát tiếp" : "Tạm dừng");
+    },
+    hide: function(){ bar.classList.remove("show"); document.body.classList.remove("mp-on"); }
+  };
+  playBtn.addEventListener("click", function(){
+    if(audio.paused){ var p=audio.play(); if(p&&p.catch)p.catch(function(){}); }
+    else audio.pause();
+  });
+  document.getElementById("mp-back").addEventListener("click", function(){
+    audio.currentTime = Math.max(0, audio.currentTime - 15); });
+  document.getElementById("mp-fwd").addEventListener("click", function(){
+    audio.currentTime = isFinite(audio.duration) ? Math.min(audio.duration, audio.currentTime + 15)
+                                                  : audio.currentTime + 15; });
+  document.getElementById("mp-close").addEventListener("click", function(){
+    audio.pause(); window.__miniPlayer.hide(); });
+  audio.addEventListener("play", function(){
+    if(bar.classList.contains("show")) window.__miniPlayer.show(nameEl.textContent); });
+  audio.addEventListener("pause", function(){
+    playBtn.textContent = "▶"; playBtn.setAttribute("aria-label","Phát tiếp"); });
+  audio.addEventListener("timeupdate", function(){
+    timeEl.textContent = fmt(audio.currentTime) + (isFinite(audio.duration) ? " / " + fmt(audio.duration) : ""); });
+})();
+
 (function(){
   var KEY="khuyenhoc-heard-v1", heard={};
   try{ heard=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
@@ -6092,37 +6375,136 @@ document.querySelectorAll(".card > h3").forEach(function(h3){
   });
   var POSKEY="khuyenhoc-pos-v1", pos={};
   try{ pos=JSON.parse(localStorage.getItem(POSKEY))||{}; }catch(e){}
-  var audios=Array.prototype.slice.call(document.querySelectorAll("[data-kh-audio]"));
-  audios.forEach(function(au){
-    var n=au.getAttribute("data-kh-audio");
-    au.addEventListener("loadedmetadata",function(){
-      var t=pos[n];
-      if(t && t>3 && isFinite(au.duration) && t<au.duration-5){ try{ au.currentTime=t; }catch(e){} }
+  function savePos(){ try{ localStorage.setItem(POSKEY,JSON.stringify(pos)); }catch(e){} }
+  function saveHeard(){ try{ localStorage.setItem(KEY,JSON.stringify(heard)); }catch(e){} }
+
+  var audio = document.getElementById("global-audio");
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-kh-play]"));
+  var current = null;      /* chương đang nạp vào global-audio */
+  var pendingSeek = null;
+  var seeking = false;
+  function fmt(s){ if(!isFinite(s)||s<0) return "0:00"; s=Math.floor(s);
+    var m=Math.floor(s/60), x=s%60; return m+":"+(x<10?"0":"")+x; }
+  function btn(n){ return document.querySelector('[data-kh-play="'+n+'"]'); }
+  function seekEl(n){ return document.querySelector('[data-kh-seek="'+n+'"]'); }
+  function render(){
+    buttons.forEach(function(b){
+      var n=b.getAttribute("data-kh-play");
+      var mine = (window.__playerOwner==="khuyenhoc" && current===n);
+      b.classList.toggle("playing", mine && !audio.paused);
+      b.querySelector(".kh-ic").textContent = (mine && !audio.paused) ? "❚❚" : "▶";
+      var note=b.querySelector("[data-kh-note]");
+      if(mine && !audio.paused) note.textContent="Đang phát — bấm đi đâu trên trang cũng nghe tiếp";
+      else if(mine && audio.currentTime>3) note.textContent="Đã dừng tại "+fmt(audio.currentTime)+" — bấm để nghe tiếp";
+      else if(pos[n]>3) note.textContent="Nghe dở tới "+fmt(pos[n])+" — bấm để nghe tiếp";
+      else note.textContent="Bấm để nghe — chuyển mục khác vẫn phát tiếp";
     });
-    au.addEventListener("play",function(){
-      audios.forEach(function(o){ if(o!==au && !o.paused) o.pause(); });
-      if("mediaSession" in navigator && window.MediaMetadata){
-        try{ navigator.mediaSession.metadata=new MediaMetadata({title:"Khuyến học — Chương "+n, artist:"Fukuzawa Yukichi", album:"Khuyến học"}); }catch(e){}
-      }
+  }
+  function setMedia(n){
+    if(!("mediaSession" in navigator)) return;
+    try{
+      navigator.mediaSession.metadata=new MediaMetadata({
+        title:"Khuyến học — Chương "+n, artist:"Fukuzawa Yukichi", album:"Khuyến học · Thư Viện Gol"});
+      navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
+      var H={
+        play:function(){ if(window.__playerOwner==="khuyenhoc"){ var p=audio.play(); if(p&&p.catch)p.catch(function(){}); } },
+        pause:function(){ if(window.__playerOwner==="khuyenhoc") audio.pause(); },
+        previoustrack:function(){ if(window.__playerOwner==="khuyenhoc" && +current>1) playChapter(String(+current-1)); },
+        nexttrack:function(){ if(window.__playerOwner==="khuyenhoc" && +current<17) playChapter(String(+current+1)); },
+        seekbackward:function(d){ audio.currentTime=Math.max(0,audio.currentTime-((d&&d.seekOffset)||15)); },
+        seekforward:function(d){ var sk=(d&&d.seekOffset)||15;
+          audio.currentTime=isFinite(audio.duration)?Math.min(audio.duration,audio.currentTime+sk):audio.currentTime+sk; }
+      };
+      Object.keys(H).forEach(function(a){ try{ navigator.mediaSession.setActionHandler(a,H[a]); }catch(e){} });
+    }catch(e){}
+  }
+  function playChapter(n){
+    var b=btn(n); if(!b) return;
+    window.__playerOwner="khuyenhoc";
+    document.dispatchEvent(new CustomEvent("player-owner",{detail:"khuyenhoc"}));
+    if(current!==n || audio.src.indexOf(b.getAttribute("data-kh-src"))===-1){
+      current=n;
+      pendingSeek=(pos[n]>3)?pos[n]:null;
+      audio.src=b.getAttribute("data-kh-src");
+      audio.load();
+    }
+    audio.playbackRate=1;
+    if(window.__miniPlayer) window.__miniPlayer.show("Khuyến học — Chương "+n);
+    setMedia(n);
+    var p=audio.play(); if(p&&p.catch)p.catch(function(){});
+    render();
+  }
+  buttons.forEach(function(b){
+    b.addEventListener("click",function(){
+      var n=b.getAttribute("data-kh-play");
+      if(window.__playerOwner==="khuyenhoc" && current===n && audio.src.indexOf(b.getAttribute("data-kh-src"))!==-1){
+        if(audio.paused){ var p=audio.play(); if(p&&p.catch)p.catch(function(){}); }
+        else audio.pause();
+        render();
+      } else playChapter(n);
     });
-    var lastSave=0;
-    au.addEventListener("timeupdate",function(){
-      if(Math.abs(au.currentTime-lastSave)>=5){
-        lastSave=au.currentTime; pos[n]=au.currentTime;
-        try{ localStorage.setItem(POSKEY,JSON.stringify(pos)); }catch(e){}
-      }
-    });
-    au.addEventListener("ended",function(){
-      pos[n]=0;
-      try{ localStorage.setItem(POSKEY,JSON.stringify(pos)); }catch(e){}
-      heard[n]=true;
-      try{ localStorage.setItem(KEY,JSON.stringify(heard)); }catch(e){}
-      var cb=document.querySelector('[data-kh-heard="'+n+'"]');
-      if(cb) cb.checked=true;
-      var next=document.querySelector('[data-kh-audio="'+(parseInt(n,10)+1)+'"]');
-      if(next){ var pr=next.play(); if(pr && pr.catch) pr.catch(function(){}); }
-    });
+    var sk=seekEl(b.getAttribute("data-kh-play"));
+    if(sk){
+      sk.addEventListener("input",function(){ seeking=true; });
+      sk.addEventListener("change",function(){
+        seeking=false;
+        var n=b.getAttribute("data-kh-play");
+        if(window.__playerOwner==="khuyenhoc" && current===n
+           && isFinite(audio.duration) && audio.duration>0){
+          audio.currentTime=(sk.value/1000)*audio.duration;
+          pos[n]=audio.currentTime; savePos();
+        }
+      });
+    }
   });
+  document.addEventListener("player-owner",function(e){
+    if(e.detail!=="khuyenhoc") render();
+  });
+  audio.addEventListener("loadedmetadata",function(){
+    if(window.__playerOwner!=="khuyenhoc" || !current) return;
+    if(pendingSeek!==null && isFinite(audio.duration) && pendingSeek<audio.duration-5){
+      try{ audio.currentTime=pendingSeek; }catch(e){}
+    }
+    pendingSeek=null; render();
+  });
+  audio.addEventListener("play",function(){
+    if(window.__playerOwner!=="khuyenhoc") return;
+    setMedia(current); render();
+  });
+  audio.addEventListener("pause",function(){
+    if(window.__playerOwner!=="khuyenhoc" || !current) return;
+    if(audio.currentTime>3 && !audio.ended){ pos[current]=audio.currentTime; savePos(); }
+    setMedia(current); render();
+  });
+  var lastSave=0;
+  audio.addEventListener("timeupdate",function(){
+    if(window.__playerOwner!=="khuyenhoc" || !current) return;
+    if(Math.abs(audio.currentTime-lastSave)>=5){
+      lastSave=audio.currentTime; pos[current]=audio.currentTime; savePos();
+    }
+    var sk=seekEl(current);
+    if(sk && !seeking && isFinite(audio.duration) && audio.duration>0)
+      sk.value=String(Math.round((audio.currentTime/audio.duration)*1000));
+    if("mediaSession" in navigator && navigator.mediaSession.setPositionState
+       && isFinite(audio.duration) && audio.duration>0){
+      try{ navigator.mediaSession.setPositionState({duration:audio.duration,
+        playbackRate:audio.playbackRate, position:Math.min(audio.currentTime,audio.duration)}); }catch(e){}
+    }
+  });
+  audio.addEventListener("ended",function(){
+    if(window.__playerOwner!=="khuyenhoc" || !current) return;
+    var n=current;
+    pos[n]=0; savePos();
+    heard[n]=true; saveHeard();
+    var cb=document.querySelector('[data-kh-heard="'+n+'"]');
+    if(cb) cb.checked=true;
+    if(+n<17) playChapter(String(+n+1)); else render();
+  });
+  window.addEventListener("pagehide",function(){
+    if(window.__playerOwner==="khuyenhoc" && current
+       && audio.currentTime>3 && !audio.ended){ pos[current]=audio.currentTime; savePos(); }
+  });
+  render();
 })();
 </script>
 </body>
