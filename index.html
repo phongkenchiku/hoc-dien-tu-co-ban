@@ -263,6 +263,11 @@ table.tbl th{background:var(--chip)}
 .readalong{background:var(--amber-soft);border:1px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
 .readalong b:first-child{display:block;margin-bottom:6px}
 .readalong ul{margin:6px 0;padding-left:22px}
+.excerpt{background:var(--amber-soft);border:1px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
+.excerpt blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--amber);background:rgba(255,255,255,.45);border-radius:0 10px 10px 0;line-height:1.65}
+.excerpt .src{font-size:14.5px;color:var(--muted)}
+.excerpt details{margin:6px 0}
+
 
 /* ---------- hình minh họa & mô phỏng ---------- */
 .fig{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
@@ -727,14 +732,13 @@ body.mp-on{padding-bottom:110px}
     </ul>
   </div>
 
-  <div class="readalong">
-    <b>Đọc kèm sách — buổi 1</b>
-    <ul>
-      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần an toàn điện và các đại lượng điện cơ bản — đọc trước khi xem video.</li>
-      <li><b>Getting Started in Electronics (Forrest M. Mims III):</b> phần đầu về pin, LED, điện trở và định luật Ohm — đọc kèm bài thực hành mạch LED.</li>
-      <li><b>Practical Electronics for Inventors:</b> phần nền tảng điện học (điện áp, dòng, điện trở, công suất) — đọc thêm khi muốn hiểu sâu vì sao V = I × R.</li>
-    </ul>
-    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  <div class="excerpt" id="l1-excerpt">
+    <b>Trích đoạn cần đọc cho bài này — buổi 1: An toàn điện và định luật Ohm</b>
+    <blockquote>Trước khi chạm vào bo mạch, hãy coi mọi tụ lọc nguồn vẫn còn điện. Rút phích chỉ cắt điện vào, không làm điện tích trong tụ tự biến mất. Xả tụ bằng bóng đèn sợi đốt, đo lại gần 0V rồi mới chạm tay. Trong mạch, điện áp là sức đẩy, dòng điện là lượng điện chạy qua, điện trở là sức cản. Ba đại lượng khóa chặt nhau bằng V = I × R: biết hai, tính được cái còn lại.</blockquote>
+    <p class="src">Nguồn: Giáo trình tự biên soạn của trang, chương 1 · tham chiếu chủ đề: Điện Tử Căn Bản, phần an toàn điện và đại lượng điện. Trích đoạn do trang tự biên soạn ngắn gọn đúng chủ đề buổi học, không sao chép nguyên văn sách có bản quyền.</p>
+    <p><b>Vì sao đọc đoạn này:</b> Đoạn này là cửa an toàn của cả nghề và công thức dùng suốt mọi buổi sau.</p>
+    <p><b>Tự kiểm tra sau khi đọc:</b></p><details><summary>1. Rút phích rồi chạm bo ngay được chưa?</summary><p>Chưa. Tụ lọc nguồn có thể giữ khoảng 310V, phải xả và đo lại gần 0V.</p></details><details><summary>2. Nguồn 4,5V, điện trở 330Ω thì dòng khoảng bao nhiêu?</summary><p>I = 4,5 ÷ 330 ≈ 0,0136A = 13,6mA (chưa trừ sụt áp LED).</p></details><details><summary>3. Điện trở tăng gấp đôi, dòng thay đổi thế nào?</summary><p>Giảm một nửa nếu điện áp giữ nguyên.</p></details>
+    <div class="btnrow"><button type="button" class="bigbtn ghost" data-goto="listen">▶ Nghe bài giảng buổi 1</button></div>
   </div>
 
   <div class="card" id="l1-video-card">
@@ -952,14 +956,13 @@ body.mp-on{padding-bottom:110px}
     </ul>
   </div>
 
-  <div class="readalong">
-    <b>Đọc kèm sách — buổi 2</b>
-    <ul>
-      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần đồng hồ vạn năng và cách đo điện áp — đọc trước khi xem video.</li>
-      <li><b>Beginner's Guide to Reading Schematics:</b> phần ký hiệu linh kiện và cách đọc sơ đồ mạch — bắt đầu làm quen để các buổi sau đọc sơ đồ bo.</li>
-      <li><b>Giáo trình Sửa chữa Điện tử Dân dụng:</b> phần dụng cụ đo kiểm và quy trình kiểm tra cơ bản — đọc thêm về thói quen đo an toàn của người thợ.</li>
-    </ul>
-    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  <div class="excerpt" id="l2-excerpt">
+    <b>Trích đoạn cần đọc cho bài này — buổi 2: Đồng hồ kim và đo điện áp</b>
+    <blockquote>Đo điện áp là đứng bên ngoài nhìn sức đẩy giữa hai điểm, nên đồng hồ mắc song song với vật cần đo. Trước khi chạm que, gọi tên hàng thang và chọn dải lớn hơn giá trị dự kiến. Kim chỉ số nào phải quy đổi theo dải đã chọn, không đọc số in gần kim nhất. Chọn dải quá nhỏ, kim đập mạnh vào chốt chặn và có thể cong kim, cháy cuộn dây trong máy.</blockquote>
+    <p class="src">Nguồn: Giáo trình tự biên soạn của trang, chương 2 · tham chiếu chủ đề: Điện Tử Căn Bản, phần đồng hồ vạn năng. Trích đoạn do trang tự biên soạn ngắn gọn đúng chủ đề buổi học, không sao chép nguyên văn sách có bản quyền.</p>
+    <p><b>Vì sao đọc đoạn này:</b> Đọc đúng hàng thang là lỗi Phong từng gặp; đoạn này khóa thói quen gọi tên thang trước khi đọc số.</p>
+    <p><b>Tự kiểm tra sau khi đọc:</b></p><details><summary>1. Đo điện áp mắc song song hay nối tiếp?</summary><p>Song song, hai que vào hai điểm cần biết hiệu điện thế.</p></details><details><summary>2. Đo pin 4,5V nên chọn dải DCV nào?</summary><p>Dải 10V, lớn hơn 4,5V nhưng kim lên đủ rõ.</p></details><details><summary>3. Vì sao không chọn dải nhỏ nhất cho chính xác?</summary><p>Giá trị thật vượt dải sẽ làm kim đập chốt, hỏng máy.</p></details>
+    <div class="btnrow"><button type="button" class="bigbtn ghost" data-goto="listen">▶ Nghe bài giảng buổi 2</button></div>
   </div>
 
   <div class="card" id="l2-video-card">
@@ -1243,14 +1246,13 @@ body.mp-on{padding-bottom:110px}
     </ul>
   </div>
 
-  <div class="readalong">
-    <b>Đọc kèm sách — buổi 3</b>
-    <ul>
-      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần đồng hồ vạn năng — đo dòng điện, đo điện trở, thông mạch; đọc trước khi xem video.</li>
-      <li><b>Giáo trình Sửa chữa Điện tử Dân dụng:</b> phần dụng cụ đo kiểm, cầu chì và quy trình kiểm tra an toàn — đọc kèm phần đo nguội/đo nóng.</li>
-      <li><b>Getting Started in Electronics:</b> các thí nghiệm LED + điện trở — làm lại bằng nguồn 12V trong lab cuối bài.</li>
-    </ul>
-    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  <div class="excerpt" id="l3-excerpt">
+    <b>Trích đoạn cần đọc cho bài này — buổi 3: Đo dòng, đo ôm và chỉnh 0Ω</b>
+    <blockquote>Đo dòng là bắt dòng điện chạy xuyên qua đồng hồ, nên phải cắt mạch và mắc nối tiếp. Hạ thang đo dòng khi mạch đang chạy là mời cầu chì cháy. Đo điện trở thì ngược lại: cắt điện hoàn toàn, chỉnh 0Ω mỗi lần đổi thang, lấy số kim nhân hệ số. Trên thang Ω của đồng hồ kim, que đen là cực dương của pin trong máy. Đo linh kiện còn trên mạch, đường song song xung quanh có thể nói dối thay cho linh kiện.</blockquote>
+    <p class="src">Nguồn: Giáo trình tự biên soạn của trang, chương 3 · tham chiếu chủ đề: Điện Tử Căn Bản, phần đo dòng và điện trở. Trích đoạn do trang tự biên soạn ngắn gọn đúng chủ đề buổi học, không sao chép nguyên văn sách có bản quyền.</p>
+    <p><b>Vì sao đọc đoạn này:</b> Ba thói quen này quyết định số đo có đáng tin hay không.</p>
+    <p><b>Tự kiểm tra sau khi đọc:</b></p><details><summary>1. Đo dòng mắc thế nào?</summary><p>Nối tiếp, dòng chạy xuyên qua đồng hồ.</p></details><details><summary>2. Đổi thang Ω xong làm gì đầu tiên?</summary><p>Chập hai que, chỉnh kim về 0Ω.</p></details><details><summary>3. Que đen đồng hồ kim ở thang Ω là cực gì?</summary><p>Cực dương của pin trong máy.</p></details>
+    <div class="btnrow"><button type="button" class="bigbtn ghost" data-goto="listen">▶ Nghe bài giảng buổi 3</button></div>
   </div>
 
   <div class="card" id="l3-video-card">
@@ -1653,14 +1655,13 @@ body.mp-on{padding-bottom:110px}
     </ul>
   </div>
 
-  <div class="readalong">
-    <b>Đọc kèm sách — buổi 4</b>
-    <ul>
-      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần điện trở — vòng màu, công suất, ghép điện trở; đọc trước khi xem video.</li>
-      <li><b>Giáo trình Sửa chữa Điện tử Dân dụng:</b> phần linh kiện thụ động và cách thay thế điện trở trên bo mạch.</li>
-      <li><b>Getting Started in Electronics:</b> các thí nghiệm chia áp và hạn dòng LED — làm lại trong lab cuối bài.</li>
-    </ul>
-    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  <div class="excerpt" id="l4-excerpt">
+    <b>Trích đoạn cần đọc cho bài này — buổi 4: Điện trở, vòng màu và công suất</b>
+    <blockquote>Điện trở có hai thông số phải đúng cùng lúc: trị số ôm và công suất oát. Vòng màu đọc từ phía xa vòng sai số: hai vòng đầu là hai chữ số, vòng thứ ba là hệ số nhân. Thay điện trở đúng ôm nhưng thiếu oát, nó vẫn nóng, tăng trị số rồi cháy. Ghép nối tiếp điện trở cộng lại; ghép song song trị số chung nhỏ hơn con nhỏ nhất. Mạch chia áp lấy một phần điện áp theo tỉ lệ hai điện trở.</blockquote>
+    <p class="src">Nguồn: Giáo trình tự biên soạn của trang, chương 4 · tham chiếu chủ đề: Điện Tử Căn Bản, phần điện trở. Trích đoạn do trang tự biên soạn ngắn gọn đúng chủ đề buổi học, không sao chép nguyên văn sách có bản quyền.</p>
+    <p><b>Vì sao đọc đoạn này:</b> Đoạn này gói kỹ năng đọc và thay điện trở dùng hằng ngày trên bo.</p>
+    <p><b>Tự kiểm tra sau khi đọc:</b></p><details><summary>1. 330Ω vòng màu là gì?</summary><p>Cam, cam, nâu, sai số thường vàng kim.</p></details><details><summary>2. Thay 330Ω 1W bằng 330Ω 0,25W được không?</summary><p>Không, thiếu công suất, sẽ nóng và cháy.</p></details><details><summary>3. Hai điện trở 10kΩ song song ra bao nhiêu?</summary><p>5kΩ.</p></details>
+    <div class="btnrow"><button type="button" class="bigbtn ghost" data-goto="listen">▶ Nghe bài giảng buổi 4</button></div>
   </div>
 
   <div class="card" id="l4-video-card">
@@ -1952,13 +1953,13 @@ body.mp-on{padding-bottom:110px}
     </ul>
   </div>
 
-  <div class="readalong">
-    <b>Đọc kèm sách — buổi 5</b>
-    <ul>
-      <li><b>Điện Tử Căn Bản (sách tham khảo):</b> phần điện trở đặc biệt — biến trở, quang trở, nhiệt trở; đọc sau khi xem video để hệ thống lại.</li>
-      <li><b>Giáo trình Sửa chữa Điện tử Dân dụng:</b> phần đo kiểm linh kiện trên bo mạch và đầu vào nguồn (cầu chì, NTC, varistor).</li>
-    </ul>
-    <span>Chạm mục <a href="#" data-goto="books">Sách</a> để xem giới thiệu từng cuốn.</span>
+  <div class="excerpt" id="l5-excerpt">
+    <b>Trích đoạn cần đọc cho bài này — buổi 5: Điện trở đặc biệt: biến trở, NTC, PTC, varistor</b>
+    <blockquote>Không phải điện trở nào cũng đứng yên. Biến trở cho người dùng vặn đổi trị số, chân giữa lấy điện áp chia. Quang trở đổi theo ánh sáng. NTC nóng lên trị số giảm, thường đứng ở cửa nguồn để hạn dòng nạp tụ lúc mới cắm. PTC nóng lên trị số tăng, tự hạn dòng khi quá tải. Varistor bình thường gần như hở mạch, gặp xung áp cao thì dẫn mạnh để dập xung, thường chết cùng cầu chì.</blockquote>
+    <p class="src">Nguồn: Giáo trình tự biên soạn của trang, chương 5 · tham chiếu chủ đề: Điện Tử Căn Bản, phần điện trở đặc biệt. Trích đoạn do trang tự biên soạn ngắn gọn đúng chủ đề buổi học, không sao chép nguyên văn sách có bản quyền.</p>
+    <p><b>Vì sao đọc đoạn này:</b> Nhận diện đúng họ điện trở giúp đoán vị trí và bệnh ngay ở cửa nguồn.</p>
+    <p><b>Tự kiểm tra sau khi đọc:</b></p><details><summary>1. NTC nóng lên trị số tăng hay giảm?</summary><p>Giảm.</p></details><details><summary>2. Varistor hỏng thường kéo theo linh kiện nào?</summary><p>Cầu chì đứt; thay cả hai và tìm nguyên nhân xung.</p></details><details><summary>3. Chân giữa biến trở dùng làm gì?</summary><p>Lấy điện áp chia thay đổi theo vị trí vặn.</p></details>
+    <div class="btnrow"><button type="button" class="bigbtn ghost" data-goto="listen">▶ Nghe bài giảng buổi 5</button></div>
   </div>
 
   <div class="card" id="l5-video-card">
@@ -2188,6 +2189,15 @@ body.mp-on{padding-bottom:110px}
     </ul>
   </div>
 
+  <div class="excerpt" id="l6-excerpt">
+    <b>Trích đoạn cần đọc cho bài này — buổi 6: Tụ điện và lọc nguồn 310V</b>
+    <blockquote>Tụ điện là bể chứa điện tích: nạp khi điện áp dâng, xả khi điện áp tụt. Sau cầu chỉnh lưu, tụ lọc nạp ở đỉnh sóng và xả ở đáy, lấp chỗ lõm thành điện áp gần phẳng. Đỉnh của 220V xoay chiều là 220 × √2, khoảng 310V một chiều, nên tụ lọc ghi 400V để dư an toàn. Mã 104 đọc theo pF: 10 thêm bốn số 0, bằng 0,1µF. Ghép song song tụ cộng điện dung, ngược hẳn điện trở.</blockquote>
+    <p class="src">Nguồn: Giáo trình tự biên soạn của trang, chương 6 · tham chiếu chủ đề: Điện Tử Căn Bản, phần tụ điện. Trích đoạn do trang tự biên soạn ngắn gọn đúng chủ đề buổi học, không sao chép nguyên văn sách có bản quyền.</p>
+    <p><b>Vì sao đọc đoạn này:</b> Con số 310V và mã 104 là hai thứ gặp trong mọi bo nguồn xung.</p>
+    <p><b>Tự kiểm tra sau khi đọc:</b></p><details><summary>1. 220VAC qua cầu diode và tụ ra khoảng bao nhiêu?</summary><p>Khoảng 310VDC.</p></details><details><summary>2. Mã 104 là bao nhiêu?</summary><p>0,1µF.</p></details><details><summary>3. Tụ hóa lắp ngược cực hậu quả gì?</summary><p>Nóng, phồng và có thể nổ.</p></details>
+    <div class="btnrow"><button type="button" class="bigbtn ghost" data-goto="listen">▶ Nghe bài giảng buổi 6</button></div>
+  </div>
+
   <div class="card" id="l6-video-card">
     <h3>1 · Xem video bài giảng buổi 6 (khoảng 59 phút)</h3>
     <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi6-tu-dien.mp4"></video></div>
@@ -2310,6 +2320,15 @@ body.mp-on{padding-bottom:110px}
       <li>Rơ le: cuộn hút tiếp điểm <b>NO / NC / COM</b>, đọc thông số vỏ, đo nguội và cấp điện nghe tiếng cạch.</li>
       <li>Biến áp xung: lõi ferrite, tần số cao, <b>không cấp DC phẳng hay AC 50Hz thẳng vào</b>; thay sai độ tự cảm có thể nổ mạch.</li>
     </ul>
+  </div>
+
+  <div class="excerpt" id="l7-excerpt">
+    <b>Trích đoạn cần đọc cho bài này — buổi 7: Cuộn dây, biến áp và rơ le</b>
+    <blockquote>Cuộn dây chống lại sự thay đổi dòng điện: dòng muốn vọt lên, nó níu lại; dòng muốn tắt đột ngột, nó sinh xung ngược để giữ dòng. Nhờ vậy cuộn dây lọc nhiễu giỏi và cùng tụ thành mạch lọc LC. Từ trường biến thiên của cuộn này sinh điện trong cuộn bên cạnh, đó là máy biến áp: số vòng quyết định điện áp, hai phía cách ly nhau. Rơ le là nam châm điện hút tiếp điểm, tín hiệu nhỏ đóng tải lớn qua NO, NC và COM.</blockquote>
+    <p class="src">Nguồn: Giáo trình tự biên soạn của trang, chương 7 · tham chiếu chủ đề: Điện Tử Căn Bản, phần cuộn dây và biến áp. Trích đoạn do trang tự biên soạn ngắn gọn đúng chủ đề buổi học, không sao chép nguyên văn sách có bản quyền.</p>
+    <p><b>Vì sao đọc đoạn này:</b> Một câu thần chú này giải thích lọc nhiễu, biến áp, rơ le và cả xung ngược buổi diode.</p>
+    <p><b>Tự kiểm tra sau khi đọc:</b></p><details><summary>1. Cuộn dây chống cái gì?</summary><p>Chống sự thay đổi của dòng điện.</p></details><details><summary>2. Thang ôm đo cuộn dây biết được gì, không biết gì?</summary><p>Biết đứt hay thông, không biết đúng Henry.</p></details><details><summary>3. NO và NC khác nhau thế nào?</summary><p>NO thường hở, có điện mới đóng; NC thường đóng, có điện mới hở.</p></details>
+    <div class="btnrow"><button type="button" class="bigbtn ghost" data-goto="listen">▶ Nghe bài giảng buổi 7</button></div>
   </div>
 
   <div class="card" id="l7-video-card">
@@ -2453,6 +2472,15 @@ body.mp-on{padding-bottom:110px}
       <li><b>Zener</b> ghim áp ở phân cực ngược; <b>LED</b> khoảng 2,6–3V; hồng ngoại remote; diode kép tản nhiệt dòng lớn.</li>
     </ul>
   </div>
+  <div class="excerpt" id="l8-excerpt">
+    <b>Trích đoạn cần đọc cho bài này — buổi 8: Diode: van một chiều và chỉnh lưu</b>
+    <blockquote>Diode là van một chiều của điện: dòng chỉ đi từ anốt A sang catốt K, vạch trắng trên thân thường là phía K. Một diode cho qua nửa chu kỳ, điện áp ra khoảng 0,45 lần điện áp xoay chiều. Bốn diode xếp thành cầu cho qua cả hai nửa, ra 0,9 lần trước tụ và đạt đỉnh khoảng 1,41 lần sau tụ lọc. Thay diode phải đúng loại: diode thường 50Hz như 1N4007 không thay được diode xung ở ngõ ra biến áp xung.</blockquote>
+    <p class="src">Nguồn: Giáo trình tự biên soạn của trang, chương 8 · tham chiếu chủ đề: Điện Tử Căn Bản, phần diode và chỉnh lưu. Trích đoạn do trang tự biên soạn ngắn gọn đúng chủ đề buổi học, không sao chép nguyên văn sách có bản quyền.</p>
+    <p><b>Vì sao đọc đoạn này:</b> Đoạn này nối thẳng sang nguồn xung: cầu diode và tụ lọc là cửa vào của mọi bo.</p>
+    <p><b>Tự kiểm tra sau khi đọc:</b></p><details><summary>1. Vạch trắng trên thân diode là cực nào?</summary><p>Catốt K.</p></details><details><summary>2. Đo diode kim lên cả hai chiều là gì?</summary><p>Diode chạm, đã hỏng; đo trên mạch thì nhấc một chân đo lại.</p></details><details><summary>3. 1N4007 thay diode xung được không?</summary><p>Không, diode thường quá chậm cho tần số chục kHz.</p></details>
+    <div class="btnrow"><button type="button" class="bigbtn ghost" data-goto="listen">▶ Nghe bài giảng buổi 8</button></div>
+  </div>
+
   <div class="card" id="l8-video-card">
     <h3>1 · Xem video bài giảng buổi 8 (khoảng 40 phút)</h3>
     <div class="video"><video controls preload="metadata" playsinline src="video/bai-giang-buoi8-diode.mp4"></video></div>
